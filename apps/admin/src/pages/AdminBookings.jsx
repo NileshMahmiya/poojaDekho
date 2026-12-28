@@ -81,9 +81,6 @@ const AdminBookings = () => {
     setLoading(true);
     setErrorMsg("");
 
-    const token =
-      localStorage.getItem("token") || sessionStorage.getItem("token");
-
     try {
       const response = await axios.get(
         `${API_BASE_URL}/booking/get-all-booking`,
@@ -94,9 +91,7 @@ const AdminBookings = () => {
             search: searchQuery,
             status: activeStatus,
           },
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          withCredentials: true,
         }
       );
 
@@ -161,18 +156,11 @@ const AdminBookings = () => {
     setErrorMsg("");
     setSuccessMsg("");
 
-    const token =
-      localStorage.getItem("token") || sessionStorage.getItem("token");
-
     try {
       const response = await axios.put(
         `${API_BASE_URL}/booking/update-booking/${bookingId}`,
         { status: normTarget },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        { withCredentials: true }
       );
 
       if (response.data && response.data.success) {

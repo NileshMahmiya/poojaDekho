@@ -64,3 +64,10 @@
 - Test suite result: **33/33 passing across 9 suites (601ms)**.
 - Updated `docs/API_DOCUMENTATION.md` to reflect all implemented Phase 3B/8 contracts.
 - **Next:** Phase 9 — React Admin restructuring, cookie auth migration, and bug fixes (`apps/admin`).
+
+## 2026-12-28 — Phase 9: React Admin Restructuring & Fixes (`apps/admin`)
+- Added `src/services/apiClient.js` (`withCredentials: true` + single-flight refresh interceptor), `src/utils/media.js`, `src/context/AuthContext.jsx` (cookie-based `/auth/me`), and `src/components/auth/ProtectedRoute.jsx` (`ProtectedRoute` & `ProtectedAdminRoute`).
+- Updated `src/main.jsx` with `axios.defaults.withCredentials = true` and a targeted API `fetch` `credentials: "include"` shim so legacy CRUD pages work seamlessly with HttpOnly cookies without risky rewrites.
+- Fixed Linux casing (`import Home from "./pages/home"`), normalized `/admin/*` kebab-case routes (with backwards-compatible redirects), updated `index.html` title, `AdminLayout` (real user, logout button, sidebar toggle, active state, PoojaDekho brand), `Navbar` (`useAuth()`, `<Link>`), `Login` (Remember Me, password toggle, role redirect), `ForgotPassword` (`resetToken`), `ChangePassword` (cookie auth, no email field), `MyProfile` (`PUT /user/update-me`), `DashboardHome` broken links, `AdminBookings`/`MyBookings` credentials, and `ManageSamagriList` GET delete fallback.
+- Verified `cd apps/admin && npm run build` succeeded in **406ms**.
+- **Next:** Phase 10 — Cross-app integration & build/lint verification.

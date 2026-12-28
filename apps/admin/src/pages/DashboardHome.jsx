@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+import apiClient from "../services/apiClient";
 
 const DashboardHome = () => {
   const navigate = useNavigate();
@@ -20,15 +17,8 @@ const DashboardHome = () => {
     setLoading(true);
     setError("");
 
-    const token =
-      localStorage.getItem("token") || sessionStorage.getItem("token");
-
     try {
-      const response = await axios.get(`${API_BASE_URL}/admin/`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await apiClient.get("/admin/");
 
       if (response.data && response.data.status) {
         setData(response.data);
@@ -52,7 +42,7 @@ const DashboardHome = () => {
       icon: "📜",
       count: data?.totalBookings ?? 0,
       label: "Total Bookings",
-      path: "/admin/Admin-Bookings",
+      path: "/admin/bookings",
     },
     {
       id: 2,
@@ -66,21 +56,21 @@ const DashboardHome = () => {
       icon: "🪔",
       count: data?.totalPooja ?? 0,
       label: "Available Poojas",
-      path: "/admin/add-pooja",
+      path: "/admin/poojas",
     },
     {
       id: 4,
       icon: "📖",
       count: data?.totalBook ?? 0,
       label: "Total Books Count",
-      path: "/admin/add-book",
+      path: "/admin/books",
     },
     {
       id: 5,
       icon: "📞",
       count: data?.totalContacts ?? 0,
       label: "Total Inquiries",
-      path: "/admin/contacts",
+      path: "/admin/inquiries",
     },
   ];
 

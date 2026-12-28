@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import axios from "axios";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+import apiClient from "../services/apiClient";
+import { useAuth } from "../context/AuthContext";
 
 const MyProfile = () => {
+  const { user: authUser, loading: authLoading, setUser: setAuthUser } = useAuth();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -13,31 +13,20 @@ const MyProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  
+
   // Feedback Banners
   const [updating, setUpdating] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  // Load User Data on Mount
   useEffect(() => {
-    loadUserFromSession();
-  }, []);
-
-  const loadUserFromSession = () => {
-    const storedUser = localStorage.getItem("user") || sessionStorage.getItem("user");
-    if (storedUser) {
-      try {
-        const parsed = JSON.parse(storedUser);
-        setUser(parsed);
-        setFullName(parsed.fullName || "");
-        setEmail(parsed.email || "");
-      } catch (e) {
-        console.error("Failed to parse user session");
-      }
+    if (!authLoading) {
+      setUser(authUser);
+      setFullName(authUser?.fullName || "");
+      setEmail(authUser?.email || "");
+      setLoading(false);
     }
-    setLoading(false);
-  };
+  }, [authUser, authLoading]);
 
   // Helper: Get Initials
   const getInitials = (name) => {
@@ -71,47 +60,23 @@ const MyProfile = () => {
       return;
     }
 
-    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-
-    if (!token) {
-      setErrorMsg("Authentication token not found. Please login again.");
-      return;
-    }
-
     setUpdating(true);
 
     try {
-      // API Request to PUT /api/v1/user/update-user
-      const response = await axios.put(
-        `${API_BASE_URL}/user/update-user`,
-        {
-          fullName: fullName.trim(),
-          email: email.trim(),
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await apiClient.put("/user/update-me", {
+        fullName: fullName.trim(),
+        email: email.trim(),
+      });
 
-      if (response.data && response.data.status) {
+      if (response.data && (response.data.status || response.data.success)) {
         const updatedUser = {
           ...user,
           fullName: response.data.user?.fullName || fullName.trim(),
           email: response.data.user?.email || email.trim(),
         };
 
-        // Update Local State
         setUser(updatedUser);
-
-        // Sync local storage & session storage so Navbar & App state update automatically
-        if (localStorage.getItem("user")) {
-          localStorage.setItem("user", JSON.stringify(updatedUser));
-        }
-        if (sessionStorage.getItem("user")) {
-          sessionStorage.setItem("user", JSON.stringify(updatedUser));
-        }
+        setAuthUser(updatedUser);
 
         setSuccessMsg(response.data.message || "Profile updated successfully!");
         setIsEditing(false);

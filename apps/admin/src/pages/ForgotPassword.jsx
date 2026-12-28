@@ -11,6 +11,7 @@ const ForgotPassword = () => {
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
+  const [resetToken, setResetToken] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
 
@@ -40,6 +41,7 @@ const ForgotPassword = () => {
     setMessage({ text: "", type: "" });
     try {
       const res = await axios.post(`${API_BASE_URL}/auth/verify-otp`, { email: email.trim().toLowerCase(), otp });
+      setResetToken(res.data.resetToken || "");
       setMessage({ text: res.data.message || "OTP verified successfully!", type: "success" });
       setStep(3);
     } catch (err) {
@@ -74,7 +76,7 @@ const ForgotPassword = () => {
     setMessage({ text: "", type: "" });
     try {
       const res = await axios.post(`${API_BASE_URL}/auth/reset-password`, {
-        email: email.trim().toLowerCase(),
+        resetToken,
         newPassword,
         confirmNewPassword,
       });

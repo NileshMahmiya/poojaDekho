@@ -1,72 +1,152 @@
 import React, { useState } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+const MENU_GROUPS = [
+  {
+    key: "bookings",
+    label: "🪔 Manage Bookings",
+    links: [{ to: "/admin/bookings", label: "✦ View All Bookings" }],
+  },
+  {
+    key: "inquiry",
+    label: "📞 Manage Inquiries",
+    links: [{ to: "/admin/inquiries", label: "✦ View Contact Inquiries" }],
+  },
+  {
+    key: "users",
+    label: "👥 Manage Users",
+    links: [{ to: "/admin/users", label: "✦ View All Devotees" }],
+  },
+  {
+    key: "samagri",
+    label: "🌿 Manage Samagri",
+    links: [
+      { to: "/admin/samagri-items", label: "✦ Samagri Items" },
+      { to: "/admin/quantity-types", label: "✦ Quantity Types" },
+      { to: "/admin/manage-samagri", label: "✦ Samagri Lists" },
+    ],
+  },
+  {
+    key: "pooja",
+    label: "✨ Manage Pooja",
+    links: [
+      { to: "/admin/pooja-categories", label: "✦ Pooja Categories" },
+      { to: "/admin/poojas", label: "✦ Pooja Packages" },
+    ],
+  },
+  {
+    key: "mantra",
+    label: "🕉️ Manage Mantra",
+    links: [{ to: "/admin/mantras", label: "✦ Daily Mantras" }],
+  },
+  {
+    key: "books",
+    label: "📖 Devotional Books",
+    links: [{ to: "/admin/books", label: "✦ Manage Books" }],
+  },
+  {
+    key: "pandits",
+    label: "🙏 Pandits (Soon)",
+    links: [{ to: "/admin/pandits", label: "✦ Panditji Profiles" }],
+  },
+];
+
+const getInitials = (name = "") => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return name.slice(0, 2).toUpperCase() || "AD";
+};
 
 const AdminLayout = () => {
-  // Track open state for dropdown menus
-  const [openMenus, setOpenMenus] = useState({
-    samagri: false,
-    pandit: false,
-    pooja: false,
-    books: false,
-    users: false,
-    mantra: false,
-    bookings: false,
-    inquiry: false,
-  });
-
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const [openMenus, setOpenMenus] = useState({
+    bookings: true,
+    pooja: true,
+  });
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const toggleDropdown = (menuKey) => {
-    setOpenMenus((prev) => ({
-      ...prev,
-      [menuKey]: !prev[menuKey],
-    }));
+    setOpenMenus((prev) => ({ ...prev, [menuKey]: !prev[menuKey] }));
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/login");
   };
 
   return (
     <div style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
       {/* Top Navbar */}
-      <header className="admin-navbar" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.8rem 1.5rem" }}>
-        <Link to="/admin" className="nav-brand" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-          <span className="symbol" style={{ fontSize: "1.5rem" }}>🕉️</span>
-          <span className="title" style={{ fontFamily: "Cinzel, serif", fontSize: "1.3rem", fontWeight: 700, color: "var(--gold-bright, #fbbf24)" }}>
-            Divine Pooja Admin
-          </span>
-        </Link>
+      <header
+        className="admin-navbar"
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "0.8rem 1.5rem",
+          gap: "1rem",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.9rem" }}>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            aria-label="Toggle sidebar"
+            style={{
+              background: "transparent",
+              border: "1px solid rgba(212, 175, 55, 0.45)",
+              color: "var(--gold-bright, #fbbf24)",
+              borderRadius: "6px",
+              padding: "0.3rem 0.55rem",
+              cursor: "pointer",
+            }}
+          >
+            ☰
+          </button>
+
+          <Link
+            to="/admin"
+            className="nav-brand"
+            style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.5rem" }}
+          >
+            <span className="symbol" style={{ fontSize: "1.4rem" }}>🪔</span>
+            <span
+              className="title"
+              style={{
+                fontFamily: "Cinzel, serif",
+                fontSize: "1.25rem",
+                fontWeight: 700,
+                color: "var(--gold-bright, #fbbf24)",
+              }}
+            >
+              PoojaDekho Admin
+            </span>
+          </Link>
+        </div>
 
         {/* Right Action Bar */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1.2rem" }}>
-          {/* Main User Website Button */}
+        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
           <Link
             to="/"
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              padding: "0.45rem 1rem",
-              background: "rgba(251, 191, 36, 0.15)",
+              padding: "0.42rem 0.95rem",
+              background: "rgba(251, 191, 36, 0.12)",
               border: "1px solid var(--gold-border, #d4af37)",
               color: "var(--gold-bright, #fbbf24)",
               borderRadius: "20px",
               textDecoration: "none",
-              fontSize: "0.85rem",
+              fontSize: "0.82rem",
               fontWeight: 600,
-              transition: "all 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "var(--saffron-gold, #f59e0b)";
-              e.currentTarget.style.color = "#2b0006";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "rgba(251, 191, 36, 0.15)";
-              e.currentTarget.style.color = "var(--gold-bright, #fbbf24)";
             }}
           >
-            🌐 View Public Website
+            🌐 Portal
           </Link>
 
-          {/* Admin Badge */}
-          <div className="admin-profile-badge" style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
+          <div className="admin-profile-badge" style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
             <div
               className="admin-avatar"
               style={{
@@ -79,159 +159,98 @@ const AdminLayout = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "0.85rem",
+                fontSize: "0.82rem",
               }}
             >
-              AD
+              {getInitials(user?.fullName)}
             </div>
             <div>
-              <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "#fff" }}>Acharya Administrator</div>
-              <div style={{ fontSize: "0.75rem", color: "var(--gold-bright, #fbbf24)" }}>Super Admin</div>
+              <div style={{ fontSize: "0.84rem", fontWeight: 600, color: "#fff" }}>
+                {user?.fullName || "Administrator"}
+              </div>
+              <div style={{ fontSize: "0.72rem", color: "var(--gold-bright, #fbbf24)" }}>
+                {user?.email || "Admin"}
+              </div>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            style={{
+              padding: "0.42rem 0.9rem",
+              background: "rgba(220, 38, 38, 0.16)",
+              border: "1px solid rgba(248, 113, 113, 0.5)",
+              color: "#fca5a5",
+              borderRadius: "6px",
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            Logout
+          </button>
         </div>
       </header>
 
       {/* Main Admin Layout */}
       <div className="admin-layout" style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-        {/* Left Sidebar */}
-        <aside className="sidebar" style={{ width: "260px", overflowY: "auto" }}>
-          <ul className="sidebar-menu">
-            {/* Dashboard Overview */}
-            <li className="sidebar-item">
-              <Link
-                to="/admin"
-                className={`sidebar-link ${location.pathname === "/admin" ? "active" : ""}`}
-              >
-                <span>📊 Dashboard Overview</span>
-              </Link>
-            </li>
+        {sidebarOpen && (
+          <aside className="sidebar" style={{ width: "260px", overflowY: "auto", flexShrink: 0 }}>
+            <ul className="sidebar-menu">
+              <li className="sidebar-item">
+                <Link
+                  to="/admin"
+                  className={`sidebar-link ${location.pathname === "/admin" ? "active" : ""}`}
+                >
+                  <span>📊 Dashboard Overview</span>
+                </Link>
+              </li>
 
-            {/* 1. MANAGE BOOKINGS */}
-            <li className={`sidebar-item ${openMenus.bookings ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("bookings")}>
-                <span>🪔 Manage Bookings</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/Admin-bookings" className="submenu-link">
-                    ✦ View All Bookings
-                  </Link>
-                </li>
-              </ul>
-            </li>
+              {MENU_GROUPS.map((group) => {
+                const hasActiveChild = group.links.some(
+                  (link) => location.pathname === link.to
+                );
+                const isOpen = openMenus[group.key] || hasActiveChild;
+                return (
+                  <li
+                    key={group.key}
+                    className={`sidebar-item ${isOpen ? "open" : ""}`}
+                  >
+                    <div
+                      className="sidebar-link"
+                      onClick={() => toggleDropdown(group.key)}
+                    >
+                      <span>{group.label}</span>
+                      <span className="arrow">▼</span>
+                    </div>
+                    <ul className="submenu">
+                      {group.links.map((link) => {
+                        const isActive = location.pathname === link.to;
+                        return (
+                          <li key={link.to} className="submenu-item">
+                            <Link
+                              to={link.to}
+                              className={`submenu-link ${isActive ? "active" : ""}`}
+                              style={
+                                isActive
+                                  ? { color: "var(--gold-bright, #fbbf24)", fontWeight: 600 }
+                                  : undefined
+                              }
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
+        )}
 
-            {/* 2. MANAGE INQUIRIES */}
-            <li className={`sidebar-item ${openMenus.inquiry ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("inquiry")}>
-                <span>📞 Manage Inquiries</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/manage-Inquiries" className="submenu-link">
-                    ✦ View Contact Inquiries
-                  </Link>
-                </li>
-              </ul>
-            </li>
-
-            {/* 3. MANAGE USERS */}
-            <li className={`sidebar-item ${openMenus.users ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("users")}>
-                <span>👥 Manage Users</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/manage-users" className="submenu-link">
-                    ✦ View All Devotees
-                  </Link>
-                </li>
-              </ul>
-            </li>
-
-            {/* 4. MANAGE SAMAGRI LIST */}
-            <li className={`sidebar-item ${openMenus.samagri ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("samagri")}>
-                <span>🌿 Manage Samagri List</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/add-samagri-item" className="submenu-link">
-                    ✦ Add List Items
-                  </Link>
-                </li>
-                <li className="submenu-item">
-                  <Link to="/admin/add-qt-type" className="submenu-link">
-                    ✦ Add List Item Qty Type
-                  </Link>
-                </li>
-                <li className="submenu-item">
-                  <Link to="/admin/manage-samagri" className="submenu-link">
-                    ✦ Add List / View Samagri
-                  </Link>
-                </li>
-              </ul>
-            </li>
-
-          
-
-            {/* 6. MANAGE POOJA */}
-            <li className={`sidebar-item ${openMenus.pooja ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("pooja")}>
-                <span>✨ Manage Pooja</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/add-pooja-category" className="submenu-link">
-                    ✦ Add Pooja Category
-                  </Link>
-                </li>
-                <li className="submenu-item">
-                  <Link to="/admin/add-pooja" className="submenu-link">
-                    ✦ Add New Pooja
-                  </Link>
-                </li>
-              </ul>
-            </li>
-
-            {/* 7. MANAGE DAILY MANTRA */}
-            <li className={`sidebar-item ${openMenus.mantra ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("mantra")}>
-                <span>🕉️ Manage Mantra</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/Add-mantra" className="submenu-link">
-                    ✦ Add / View Daily Mantra
-                  </Link>
-                </li>
-              </ul>
-            </li>
-
-            {/* 8. DEVOTIONAL BOOKS */}
-            <li className={`sidebar-item ${openMenus.books ? "open" : ""}`}>
-              <div className="sidebar-link" onClick={() => toggleDropdown("books")}>
-                <span>📖 Devotional Books</span>
-                <span className="arrow">▼</span>
-              </div>
-              <ul className="submenu">
-                <li className="submenu-item">
-                  <Link to="/admin/add-book" className="submenu-link">
-                    ✦ Add Devotional Book Page
-                  </Link>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </aside>
-
-        {/* Dynamic Route Content Area */}
         <main className="main-content" style={{ flex: 1, padding: "2rem", overflowY: "auto" }}>
           <Outlet />
         </main>

@@ -1,30 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const dropdownRef = useRef(null);
+  const { user, isAdmin, logout } = useAuth();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
 
-  // Read Logged-In User from localStorage / sessionStorage
-  useEffect(() => {
-    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-    const storedUser = localStorage.getItem("user") || sessionStorage.getItem("user");
-
-    if (token && storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (e) {
-        console.error("Failed to parse user session");
-      }
-    } else {
-      setUser(null);
-    }
-  }, []);
-
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -35,47 +19,35 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Helper: Get Initials from Full Name
   const getInitials = (name) => {
     if (!name) return "U";
-    const parts = name.trim().split(" ");
-    if (parts.length >= 2) {
-      return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-    }
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
     return name.slice(0, 2).toUpperCase();
   };
 
-  // Logout Handler
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("user");
-    setUser(null);
+  const handleLogout = async () => {
+    await logout();
     setIsMenuOpen(false);
     navigate("/login");
   };
 
-  // Helper: Check if current user is an Admin
-  const isAdmin = user && (user.userType === "admin" || user.role === "admin");
-
   return (
     <nav className="navbar" style={{ position: "relative" }}>
       <Link to="/" className="nav-brand">
-        <span className="symbol">🕉️</span>
-        <span className="title">Divine Pooja</span>
+        <span className="symbol">🪔</span>
+        <span className="title">PoojaDekho</span>
       </Link>
 
       <ul className="nav-links">
         <li><Link to="/view-book">Books</Link></li>
-        <li><a href="/samagri-list">Samagri List</a></li>
+        <li><Link to="/samagri-list">Samagri List</Link></li>
         <li><Link to="/view-pooja">Book Pooja</Link></li>
         <li><Link to="/contact-us">Consult Panditji</Link></li>
         <li><Link to="/gift-pooja">Gift a Pooja</Link></li>
         <li><Link to="/about-us">About Us</Link></li>
       </ul>
 
-      {/* PROFILE AVATAR & DROPDOWN MENU */}
       <div ref={dropdownRef} style={{ position: "relative" }}>
         <div
           className="profile-avatar"
@@ -94,13 +66,12 @@ const Navbar = () => {
             justifyContent: "center",
             fontSize: "0.9rem",
             boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-            userSelect: "none"
+            userSelect: "none",
           }}
         >
           {user ? getInitials(user.fullName) : "👤"}
         </div>
 
-        {/* DROPDOWN CONTAINER */}
         {isMenuOpen && (
           <div
             style={{
@@ -114,11 +85,10 @@ const Navbar = () => {
               boxShadow: "0 10px 25px rgba(0,0,0,0.8)",
               zIndex: 1000,
               overflow: "hidden",
-              padding: "0.5rem 0"
+              padding: "0.5rem 0",
             }}
           >
             {user ? (
-              // LOGGED IN MENU
               <>
                 <div style={{ padding: "0.8rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.2)" }}>
                   <div style={{ color: "var(--gold-bright, #fbbf24)", fontWeight: "bold", fontSize: "0.95rem" }}>
@@ -129,7 +99,6 @@ const Navbar = () => {
                   </div>
                 </div>
 
-                {/* SHOW ADMIN PANEL LINK IF USER IS ADMIN */}
                 {isAdmin && (
                   <Link
                     to="/admin"
@@ -137,39 +106,26 @@ const Navbar = () => {
                     style={{
                       ...dropdownItemStyle,
                       color: "var(--gold-bright, #fbbf24)",
-                      fontWeight: "bold"
+                      fontWeight: "bold",
                     }}
                   >
                     🛡️ Admin Panel
                   </Link>
                 )}
 
-                <Link
-                  to="/my-profile"
-                  onClick={() => setIsMenuOpen(false)}
-                  style={dropdownItemStyle}
-                >
+                <Link to="/my-profile" onClick={() => setIsMenuOpen(false)} style={dropdownItemStyle}>
                   👤 My Profile
                 </Link>
-
-                <Link
-                  to="/my-bookings"
-                  onClick={() => setIsMenuOpen(false)}
-                  style={dropdownItemStyle}
-                >
+                <Link to="/my-bookings" onClick={() => setIsMenuOpen(false)} style={dropdownItemStyle}>
                   🪔 My Bookings
                 </Link>
-
-                <Link
-                  to="/change-password"
-                  onClick={() => setIsMenuOpen(false)}
-                  style={dropdownItemStyle}
-                >
+                <Link to="/change-password" onClick={() => setIsMenuOpen(false)} style={dropdownItemStyle}>
                   🔑 Change Password
                 </Link>
 
                 <div style={{ borderTop: "1px solid rgba(212, 175, 55, 0.2)", marginTop: "0.3rem" }}>
                   <button
+                    type="button"
                     onClick={handleLogout}
                     style={{
                       ...dropdownItemStyle,
@@ -178,7 +134,7 @@ const Navbar = () => {
                       background: "transparent",
                       border: "none",
                       color: "#f87171",
-                      cursor: "pointer"
+                      cursor: "pointer",
                     }}
                   >
                     🚪 Logout
@@ -186,21 +142,11 @@ const Navbar = () => {
                 </div>
               </>
             ) : (
-              // LOGGED OUT MENU
               <>
-                <Link
-                  to="/login"
-                  onClick={() => setIsMenuOpen(false)}
-                  style={dropdownItemStyle}
-                >
+                <Link to="/login" onClick={() => setIsMenuOpen(false)} style={dropdownItemStyle}>
                   🔑 Login
                 </Link>
-
-                <Link
-                  to="/track-booking"
-                  onClick={() => setIsMenuOpen(false)}
-                  style={dropdownItemStyle}
-                >
+                <Link to="/track-booking" onClick={() => setIsMenuOpen(false)} style={dropdownItemStyle}>
                   📍 Track Booking
                 </Link>
               </>
@@ -212,7 +158,6 @@ const Navbar = () => {
   );
 };
 
-// Inline Style Helper for Dropdown Items
 const dropdownItemStyle = {
   display: "block",
   padding: "0.7rem 1rem",

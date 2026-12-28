@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-28
-- **Current Phase:** Phase 8 Completed (HTTP integration & RBAC testing — 33/33 tests passing)
-- **Next Task:** **Phase 9 — React Admin Restructuring & Fixes (`apps/admin`)**
+- **Current Phase:** Phase 9 Completed (`apps/admin` cookie auth migration, RBAC route guards, bug fixes)
+- **Next Task:** **Phase 10 — Cross-App Integration & E2E Testing (all 3 apps)**
 
 ---
 
@@ -92,21 +92,21 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 6:** Built `/login` and `/register` pages inside the shared heritage `AuthShell`, using Formik + Yup, reusable `FormInput`/`PasswordInput` (with visibility toggles), `AlertBanner`, toast notifications, warm password strength meter on registration, and **Remember Me exclusively on `/login`** (wired to HttpOnly cookie session TTL). `next build` verified cleanly (2.3s).
 - **Phase 7:** Built `/forgot-password` (2-step email → 6-digit OTP verification with 60s resend cooldown, step indicator, anti-enumeration copy, in-memory `resetToken` handoff) and `/reset-password` (guarded against direct access without `resetToken`, password strength meter, visibility toggles, clears sessions & redirects to `/login`). All 5 initial Next.js website pages + themed 404 verified cleanly with `next build` (2.0s).
 - **Phase 8:** Added `apps/api/tests/http-rbac.test.js` covering health, structured `404`, CORS allowlist (`403` on evil origin), auth validation & logout cookie clearing, **19-route RBAC matrix (`401` unauth / `403` normal user / admin passthrough)**, privilege-escalation protection, and real Panchang computation for Ujjain. **33/33 tests passing (601ms)**; updated `docs/API_DOCUMENTATION.md` to match verified implementation.
+- **Phase 9:** Upgraded `apps/admin` to HttpOnly cookie auth without breaking working CRUD: added `services/apiClient.js` (Axios `withCredentials: true` + single-flight refresh), `utils/media.js`, `context/AuthContext.jsx`, `components/auth/ProtectedRoute.jsx` (`ProtectedRoute` & `ProtectedAdminRoute`), and cookie-forwarding shim in `main.jsx`. Fixed `home.jsx` Linux casing crash, normalized `/admin/*` kebab-case routes (with backwards-compatible redirects), updated `AdminLayout` (real user, working Logout, sidebar toggle, active states, PoojaDekho branding), `Navbar`, `Login` (Remember Me + password toggle + role redirect), `ForgotPassword` (`resetToken`), `ChangePassword` (cookie auth, no email field), `MyProfile` (`PUT /user/update-me`), `DashboardHome` broken links, `AdminBookings`/`MyBookings` credentials, `ManageSamagriList` broken GET delete fallback, and `index.html` title. `vite build` verified cleanly (406ms).
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).
 
 ## 9. Pending Features (Upcoming Phases)
-- **Phase 9:** React Admin refactoring into `features/*`, centralized Axios client (`withCredentials: true`), route guards, broken-link fixes.
 - **Phase 10:** Cross-app integration & E2E testing.
 - **Phase 11:** Security hardening, performance, SEO & production readiness.
 
-## 10. Known Issues (Remaining — Tracked for Phase 9 & Phase 11)
-1. **Admin/frontend integration & bugs (Phase 9):** `apps/admin` still uses legacy `localStorage` Bearer token auth (switch to Axios `withCredentials: true` + cookie auth in Phase 9); `home.jsx` imported as `Home` in `apps/admin/src/App.jsx` (Linux build crash); `ChangePassword.jsx` omits auth & sends `email`; `MyProfile.jsx` calls `PUT /user/update-user` without `:id` (should use `PUT /user/update-me`); `ForgotPassword.jsx` needs update for `resetToken`; `DashboardHome.jsx` has broken links (`/admin/Admin-Bookings`, `/admin/users`, `/admin/contacts`); zero route guards on `/admin`; 50/50 split between raw `fetch()` and `axios`.
+## 10. Known Issues (Remaining — Tracked for Phase 10 & Phase 11)
+1. **Admin modularization backlog (non-blocking):** Existing large CRUD pages (`AddPooja.jsx`, `ManageSamagriList.jsx`, etc.) work with HttpOnly cookies via `main.jsx` shim; splitting them into `features/*` with shared `DataTable`/`Modal` primitives can proceed incrementally post-MVP without blocking launch.
 2. **Database & schema improvements (future):** `pooja.price` is still `String`; `Book` does not yet reference `BookCategory`.
 3. **Production hardening (Phase 11):** Add `helmet`, `express-rate-limit` on `/auth/*`, `/contact/add-enquiry`, `/search/search`, `/trace/trace`, and migrate local `uploads/` to cloud storage for scaling.
-4. **Live MongoDB Atlas verification:** Run `apps/api` outside the offline sandbox to confirm Atlas IP allowlist & connection string work end-to-end.
-5. **Frontend tests:** No automated tests in `apps/admin` or `apps/website` yet.
+4. **Live MongoDB Atlas verification:** Run `apps/api` locally against Atlas to confirm IP allowlist & live CRUD end-to-end.
+5. **Frontend tests:** No automated UI tests in `apps/admin` or `apps/website` yet.
 
 ## 11. Workflow Checklist for Every Task
 **Before starting:** Read `PROJECT_CONTEXT.md` → relevant `docs/*.md` → inspect affected source files.  

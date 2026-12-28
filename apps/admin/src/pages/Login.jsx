@@ -1,19 +1,30 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+import { useAuth } from "../context/AuthContext";
+import { extractErrorMessage } from "../utils/media";
 
 const Login = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ email: "", password: "" });
+  const location = useLocation();
+  const { login } = useAuth();
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    rememberMe: false,
+  });
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -23,23 +34,20 @@ const Login = () => {
     setSuccessMessage("");
 
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/login`, {
-        email: formData.email.trim().toLowerCase(),
+      const data = await login({
+        email: formData.email,
         password: formData.password,
+        rememberMe: formData.rememberMe,
       });
 
-      if (response.data.token) {
-        localStorage.setItem("token", response.data.token);
-        localStorage.setItem("user", JSON.stringify(response.data.user));
-        setSuccessMessage("Login Successful! Redirecting...");
-        setTimeout(() => {
-          navigate("/");
-          window.location.reload();
-        }, 1200);
-      }
+      setSuccessMessage("Login successful! Redirecting…");
+      const fromPath = location.state?.from?.pathname;
+      const target =
+        fromPath || (data?.user?.userType === "admin" ? "/admin" : "/");
+      setTimeout(() => navigate(target, { replace: true }), 400);
     } catch (err) {
       setErrorMessage(
-        err.response?.data?.message || "Login failed. Please check your credentials."
+        extractErrorMessage(err, "Login failed. Please check your credentials.")
       );
     } finally {
       setLoading(false);
@@ -49,26 +57,36 @@ const Login = () => {
   return (
     <div style={{ background: "var(--main-bg, #120003)", minHeight: "100vh", color: "#fff" }}>
       <Navbar />
-      <div style={{ maxWidth: "440px", margin: "4rem auto", padding: "2rem", background: "var(--card-bg, #1f0206)", borderRadius: "16px", border: "2px solid var(--gold-border, rgba(212, 175, 55, 0.5))", boxShadow: "0 15px 35px rgba(0,0,0,0.7)" }}>
+      <div
+        style={{
+          maxWidth: "440px",
+          margin: "4rem auto",
+          padding: "2rem",
+          background: "var(--card-bg, #1f0206)",
+          borderRadius: "16px",
+          border: "2px solid var(--gold-border, rgba(212, 175, 55, 0.5))",
+          boxShadow: "0 15px 35px rgba(0,0,0,0.7)",
+        }}
+      >
         <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-          <div style={{ fontSize: "3rem" }}>🕉️</div>
+          <div style={{ fontSize: "2.4rem" }}>🪔</div>
           <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", margin: "0.5rem 0" }}>
-            Welcome Back
+            PoojaDekho Login
           </h2>
           <p style={{ color: "var(--text-gold, #d1d5db)", fontSize: "0.88rem" }}>
-            Login to manage your bookings & sacred offerings
+            Sign in to access the admin panel &amp; manage bookings
           </p>
         </div>
 
         {errorMessage && (
           <div style={{ background: "rgba(239, 68, 68, 0.15)", border: "1px solid #f87171", color: "#fca5a5", padding: "0.75rem", borderRadius: "8px", fontSize: "0.85rem", marginBottom: "1rem", textAlign: "center" }}>
-            ⚠️ {errorMessage}
+            {errorMessage}
           </div>
         )}
 
         {successMessage && (
           <div style={{ background: "rgba(74, 222, 128, 0.15)", border: "1px solid #4ade80", color: "#4ade80", padding: "0.75rem", borderRadius: "8px", fontSize: "0.85rem", marginBottom: "1rem", textAlign: "center" }}>
-            ✅ {successMessage}
+            {successMessage}
           </div>
         )}
 
@@ -83,7 +101,7 @@ const Login = () => {
               required
               value={formData.email}
               onChange={handleChange}
-              placeholder="e.g. rahul@example.com"
+              placeholder="e.g. admin@poojadekho.com"
               style={inputStyle}
             />
           </div>
@@ -97,28 +115,68 @@ const Login = () => {
                 Forgot Password?
               </Link>
             </div>
-            <input
-              type="password"
-              name="password"
-              required
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              style={inputStyle}
-            />
+            <div style={{ position: "relative" }}>
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                required
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="••••••••"
+                style={{ ...inputStyle, paddingRight: "3.5rem" }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                style={{
+                  position: "absolute",
+                  right: "0.6rem",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  background: "transparent",
+                  border: "none",
+                  color: "#fbbf24",
+                  fontSize: "0.75rem",
+                  cursor: "pointer",
+                }}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
+
+          <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem", color: "#f3e5ab", cursor: "pointer", marginBottom: "0.8rem" }}>
+            <input
+              type="checkbox"
+              name="rememberMe"
+              checked={formData.rememberMe}
+              onChange={handleChange}
+            />
+            Remember me
+          </label>
 
           <button
             type="submit"
             disabled={loading}
-            style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #d4af37, #b8860b)", border: "none", color: "#000", fontWeight: "800", fontSize: "1rem", borderRadius: "8px", cursor: loading ? "not-allowed" : "pointer", marginTop: "1rem" }}
+            style={{
+              width: "100%",
+              padding: "0.85rem",
+              background: "linear-gradient(135deg, #d4af37, #b8860b)",
+              border: "none",
+              color: "#000",
+              fontWeight: "800",
+              fontSize: "1rem",
+              borderRadius: "8px",
+              cursor: loading ? "not-allowed" : "pointer",
+              marginTop: "0.5rem",
+            }}
           >
-            {loading ? "Logging in..." : "Login to Account"}
+            {loading ? "Signing in…" : "Login to Account"}
           </button>
         </form>
 
         <div style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.85rem", color: "var(--text-gold, #d1d5db)" }}>
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link to="/signup" style={{ color: "var(--gold-bright, #fbbf24)", fontWeight: "bold" }}>
             Create Account
           </Link>

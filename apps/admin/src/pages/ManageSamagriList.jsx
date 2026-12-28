@@ -313,19 +313,11 @@ const ManageSamagriList = () => {
     setErrorMessage("");
 
     try {
-      // Sends ID via both URL param and query param for complete compatibility
-      const res = await fetch(`${SAMAGRI_LIST_API}/delete-list/${deletingList._id}?id=${deletingList._id}`, {
+      const res = await fetch(`${SAMAGRI_LIST_API}/delete-list/${deletingList._id}`, {
         method: "DELETE",
+        credentials: "include",
       });
-      
-      // Fallback check if your route uses GET for delete
-      let data;
-      if (res.status === 404 || res.status === 405) {
-        const fallbackRes = await fetch(`${SAMAGRI_LIST_API}/delete-list?id=${deletingList._id}`);
-        data = await fallbackRes.json();
-      } else {
-        data = await res.json();
-      }
+      const data = await res.json();
 
       if (data && (data.success || data.status)) {
         closeDeleteModal();

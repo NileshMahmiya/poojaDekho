@@ -25,6 +25,7 @@ All notable changes to PoojaDekho are documented in this file.
 - Added 13 documentation files in `docs/` covering audit, architecture, database, API, auth, security, testing, deployment, requirements, roadmap, log, overview, and decisions (ADRs).
 
 ### Changed
+- Migrated `apps/admin` to HttpOnly cookie auth with centralized `apiClient.js`, `AuthContext`, `ProtectedRoute`/`ProtectedAdminRoute`, normalized `/admin/*` routes, real admin header/logout, and fixed `home.jsx` casing, `Login`, `ForgotPassword` (`resetToken`), `ChangePassword`, `MyProfile` (`/update-me`), `DashboardHome` links, and `ManageSamagriList` delete fallback (Phase 9).
 - Moved `backend/` → `apps/api/` (preserving existing source, `.env`, and local `uploads/`).
 - Moved `frontend/vite-project/` → `apps/admin/` (preserving existing React + Vite app).
 

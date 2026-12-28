@@ -47,20 +47,9 @@ const MyBookings = () => {
     setLoading(true);
     setErrorMsg("");
 
-    const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-
-    if (!token) {
-      setErrorMsg("Please login to view your bookings.");
-      setLoading(false);
-      return;
-    }
-
     try {
-      // Calls your Authenticated GET Endpoint
       const response = await axios.get(`${API_BASE_URL}/myBookings/my-bookings`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        withCredentials: true,
       });
 
       if (response.data && response.data.status) {
