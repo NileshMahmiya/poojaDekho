@@ -50,3 +50,10 @@
 - Added thin App Router routes `src/app/login/page.js` and `src/app/register/page.js` wrapped in `AuthShell`.
 - Verified `cd apps/website && npm run build` succeeded in 2.3s (`/login`: 1.35 kB, `/register`: 1.55 kB).
 - **Next:** Phase 7 — Forgot Password (`/forgot-password`) & Reset Password (`/reset-password`).
+
+## 2026-12-28 — Phase 7: Forgot Password & Reset Password Pages (`apps/website`)
+- Built `src/components/auth/ForgotPasswordForm.jsx` (step indicator, Formik + Yup email request → 6-digit OTP verification, numeric sanitization, 60s resend countdown, change-email button, in-memory `resetSession` handoff).
+- Built `src/components/auth/ResetPasswordForm.jsx` (token-guarded fallback UI when accessed directly without verified OTP, Formik + Yup, password visibility toggles, warm strength meter, calls `refreshUser` after reset & redirects to `/login`).
+- Added thin App Router routes `src/app/forgot-password/page.js` and `src/app/reset-password/page.js` wrapped in `AuthShell`.
+- Verified `cd apps/website && npm run build` succeeded in 2.0s across all 8 generated routes.
+- **Next:** Phase 8 — Backend integration & auth testing.
