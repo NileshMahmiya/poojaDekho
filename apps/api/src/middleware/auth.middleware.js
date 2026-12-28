@@ -18,6 +18,30 @@ const extractAccessToken = (req) => {
   return null;
 };
 
+/**
+ * Attaches req.user when a valid cookie or Bearer token is present,
+ * otherwise sets req.user = null and allows guest access.
+ */
+export const optionalAuthMiddleware = (req, _res, next) => {
+  try {
+    const token = extractAccessToken(req);
+    if (!token) {
+      req.user = null;
+      return next();
+    }
+
+    const decoded = verifyAccessToken(token);
+    req.user = {
+      _id: decoded.userId,
+      userType: decoded.userType,
+      email: decoded.email,
+    };
+  } catch {
+    req.user = null;
+  }
+  return next();
+};
+
 const authMiddleware = async (req, res, next) => {
   try {
     const token = extractAccessToken(req);

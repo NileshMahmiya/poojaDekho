@@ -63,6 +63,7 @@ const AddPooja = () => {
   const [poojaDescription, setPoojaDescription] = useState("");
   const [price, setPrice] = useState("");
   const [poojaCategory, setPoojaCategory] = useState(""); // Selected Category ID
+  const [isMostSelling, setIsMostSelling] = useState(false);
 
   // Custom Searchable Dropdown States
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -207,6 +208,7 @@ const AddPooja = () => {
     setPoojaDescription("");
     setPrice("");
     setPoojaCategory("");
+    setIsMostSelling(false);
     setCategorySearchQuery("");
     setThumbnailFile(null);
     setThumbnailPreview("");
@@ -222,6 +224,7 @@ const AddPooja = () => {
     setPoojaDescription(pooja.poojaDescription || "");
     setPrice(pooja.price || "");
     setPoojaCategory(pooja.poojaCategory?._id || pooja.poojaCategory || "");
+    setIsMostSelling(Boolean(pooja.isMostSelling));
     setCategorySearchQuery("");
 
     // Thumbnail Preview
@@ -265,6 +268,7 @@ const AddPooja = () => {
     formData.append("poojaDescription", poojaDescription.trim());
     formData.append("price", price.trim());
     formData.append("poojaCategory", poojaCategory);
+    formData.append("isMostSelling", String(isMostSelling));
 
     if (thumbnailFile) {
       formData.append("poojaThumbnail", thumbnailFile);
@@ -534,7 +538,26 @@ const AddPooja = () => {
                         </div>
                       </td>
                       <td style={{ fontWeight: 600, color: "var(--gold-bright)" }}>
-                        {pooja.title}
+                        <div>{pooja.title}</div>
+                        {pooja.isMostSelling && (
+                          <span
+                            style={{
+                              display: "inline-block",
+                              marginTop: "0.25rem",
+                              padding: "0.1rem 0.45rem",
+                              fontSize: "0.66rem",
+                              fontWeight: 600,
+                              letterSpacing: "0.08em",
+                              textTransform: "uppercase",
+                              borderRadius: "3px",
+                              background: "#f6e9ce",
+                              border: "1px solid #b58a3b",
+                              color: "#6e241c",
+                            }}
+                          >
+                            Most Selling
+                          </span>
+                        )}
                       </td>
                       <td>
                         <span
@@ -948,6 +971,47 @@ const AddPooja = () => {
                     required
                   />
                 </div>
+              </div>
+
+              {/* Most Selling Toggle */}
+              <div
+                style={{
+                  marginBottom: "1.2rem",
+                  padding: "0.85rem 1rem",
+                  borderRadius: "6px",
+                  background: isMostSelling ? "#f6e9ce" : "#fffdf7",
+                  border: `1px solid ${isMostSelling ? "#b58a3b" : "rgba(181, 138, 59, 0.35)"}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "1rem",
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "#472d22" }}>
+                    Mark as Most Selling Pooja
+                  </div>
+                  <div style={{ fontSize: "0.75rem", color: "#7c5e4e" }}>
+                    Featured in the animated Most-Selling carousel on the public homepage.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMostSelling((prev) => !prev)}
+                  style={{
+                    padding: "0.45rem 0.95rem",
+                    borderRadius: "4px",
+                    border: "1px solid #b58a3b",
+                    background: isMostSelling ? "#c46a24" : "#fffdf7",
+                    color: isMostSelling ? "#fff8e9" : "#472d22",
+                    fontSize: "0.78rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {isMostSelling ? "Featured" : "Mark Featured"}
+                </button>
               </div>
 
               {/* CUSTOM SEARCHABLE POOJA CATEGORY DROPDOWN */}

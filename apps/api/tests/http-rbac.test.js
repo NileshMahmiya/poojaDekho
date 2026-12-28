@@ -190,16 +190,16 @@ describe("RBAC matrix — admin-only endpoints", () => {
     ["DELETE", "/api/v1/poojaCategory/delete-pooja-category/65f000000000000000000099"],
     ["POST", "/api/v1/pooja-details/create-pooja"],
     ["DELETE", "/api/v1/pooja-details/delete-pooja/65f000000000000000000099"],
-    ["POST", "/api/v1/daily-mantra/create-mantra"],
   ];
 
-  it("confirms removed book and samagri routes return 404", async () => {
+  it("confirms removed book, samagri, and mantra routes return 404", async () => {
     const removed = [
       "/api/v1/book/get-all-books",
       "/api/v1/book-category/get-all-book-category",
       "/api/v1/samagri-item/get-all-items",
       "/api/v1/qt-type/get-all-quantity-types",
       "/api/v1/samagriList/get-all",
+      "/api/v1/daily-mantra/random-mantra",
     ];
     for (const path of removed) {
       const { res } = await request(path);
@@ -268,13 +268,14 @@ describe("Public Panchang endpoint (used by website Homepage)", () => {
     assert.equal(res.status, 400);
   });
 
-  it("computes real Panchang data for Ujjain", async () => {
+  it("computes real Panchang data for Ujjain in English", async () => {
     const { res, body } = await request(
-      "/api/v1/panchang/get-panchang?date=2026-12-28&city=Ujjain&state=Madhya%20Pradesh&country=India&latitude=23.1765&longitude=75.7885"
+      "/api/v1/panchang/get-panchang?date=2026-12-28&city=Ujjain&state=Madhya%20Pradesh&country=India&latitude=23.1765&longitude=75.7885&lang=en"
     );
     assert.equal(res.status, 200);
     assert.equal(body.success, true);
-    assert.ok(body.panchang?.vara);
+    assert.equal(body.lang, "en");
+    assert.equal(body.panchang?.vara, "Monday");
     assert.ok(Array.isArray(body.panchang?.tithi) && body.panchang.tithi.length > 0);
     assert.ok(
       Array.isArray(body.panchang?.nakshatra) &&
@@ -282,5 +283,26 @@ describe("Public Panchang endpoint (used by website Homepage)", () => {
     );
     assert.ok(body.panchang?.sunrise);
     assert.ok(body.panchang?.sunset);
+  });
+
+  it("computes real Panchang data for Ujjain in Hindi (Devanagari)", async () => {
+    const { res, body } = await request(
+      "/api/v1/panchang/get-panchang?date=2026-12-28&city=Ujjain&state=Madhya%20Pradesh&country=India&latitude=23.1765&longitude=75.7885&lang=hi"
+    );
+    assert.equal(res.status, 200);
+    assert.equal(body.lang, "hi");
+    assert.equal(body.panchang?.vara, "सोमवार");
+    assert.match(body.panchang?.masa || "", /[\u0900-\u097F]/);
+    assert.match(body.panchang?.paksha || "", /[\u0900-\u097F]/);
+    assert.match(body.panchang?.tithi?.[0]?.name || "", /[\u0900-\u097F]/);
+  });
+
+  it("allows guest booking requests past optional auth middleware", async () => {
+    const { res } = await request("/api/v1/booking/book-pooja", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    // Should reach validation (400), NOT 401
+    assert.equal(res.status, 400);
   });
 });

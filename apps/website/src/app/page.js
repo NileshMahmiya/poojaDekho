@@ -1,26 +1,24 @@
 import React from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { HeroSection } from "@/components/home/HeroSection";
-import { DailyMantraBanner } from "@/components/home/DailyMantraBanner";
-import { SacredOfferings } from "@/components/home/SacredOfferings";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { TraditionFeature } from "@/components/home/TraditionFeature";
-import { PanchangTeaser } from "@/components/home/PanchangTeaser";
-import { FinalCta } from "@/components/home/FinalCta";
+import { MantraOpeningBand } from "@/components/home/MantraOpeningBand";
+import { MostSellingCarousel } from "@/components/home/MostSellingCarousel";
+import { PanchangSneakPeek } from "@/components/home/PanchangSneakPeek";
+import { WhyGiftPooja } from "@/components/home/WhyGiftPooja";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { ClosingInvite } from "@/components/home/ClosingInvite";
 
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
       <main className="flex-1">
-        <HeroSection />
-        <DailyMantraBanner />
-        <SacredOfferings />
-        <HowItWorks />
-        <TraditionFeature />
-        <PanchangTeaser />
-        <FinalCta />
+        <MantraOpeningBand />
+        <MostSellingCarousel />
+        <PanchangSneakPeek />
+        <WhyGiftPooja />
+        <WhyChooseUs />
+        <ClosingInvite />
       </main>
       <SiteFooter />
     </>

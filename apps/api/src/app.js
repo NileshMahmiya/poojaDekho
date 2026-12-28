@@ -42,7 +42,6 @@ app.use("/uploads", express.static("uploads"));
 import PoojaCategoryRouter from "./router/poojaCategory.route.js";
 import adminDashboardRouter from "./router/admin-dashboard.route.js";
 import poojaDetailsRouter from "./router/poojaDetails.route.js";
-import dailyMantraRouter from "./router/daily-mantra.route.js";
 import panchnagRouter from "./router/panchang.route.js";
 import myBookingsRouter from "./router/myBookings.route.js";
 import userRouter from "./router/user.route.js";
@@ -58,7 +57,6 @@ import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js"
 app.use("/api/v1/poojaCategory", PoojaCategoryRouter);
 app.use("/api/v1/admin", adminDashboardRouter);
 app.use("/api/v1/pooja-details", poojaDetailsRouter);
-app.use("/api/v1/daily-mantra", dailyMantraRouter);
 app.use("/api/v1/panchang", panchnagRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/auth", authRouter);

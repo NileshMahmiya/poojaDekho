@@ -1,7 +1,7 @@
 # API Documentation — PoojaDekho (`/api/v1`)
 
-*Reflects the **active verified** backend routes in `apps/api/src/router/` (38/38 passing tests).*
-*Removed modules: `book`, `book-category`, `samagri-item`, `qt-type`, `samagriList` (all return `404`).*
+*Reflects the **active verified** backend routes in `apps/api/src/router/` (40/40 passing tests).*
+*Removed modules: `book`, `book-category`, `samagri-item`, `qt-type`, `samagriList`, `daily-mantra` (all return `404`).*
 
 ## Conventions
 - **Auth:** HttpOnly `accessToken` (15m) + rotated `refreshToken` cookies (`rememberMe: true` → 30d persistent, else session/1d). `Authorization: Bearer` also supported for compatibility.
@@ -26,7 +26,7 @@
 ## 2. Admin Dashboard (`/api/v1/admin`)
 | Method | Path | Auth | Notes |
 |---|---|---|---|
-| GET | `/` | Admin (`403`) | Returns `totalBookings`, `totalUser`, `totalAdmins`, `totalPooja`, `totalCategories`, `totalMantras`, `totalContacts`, plus booking & contact status counts. |
+| GET | `/` | Admin (`403`) | Returns `totalBookings`, `totalUser`, `totalAdmins`, `totalPooja`, `totalCategories`, `totalContacts`, plus booking & contact status counts. |
 
 ## 3. Users (`/api/v1/user`)
 | Method | Path | Auth | Notes |
@@ -39,11 +39,11 @@
 | DELETE | `/delete-user/:id` | Admin (`403`) | Blocks admin self-deletion (`400`). |
 
 ## 4. Pooja Categories (`/api/v1/poojaCategory`) & Poojas (`/api/v1/pooja-details`)
-- Public `GET`: `getAll-pooja-category`, `get-pooja-category/:id`, `get-all-poojas`, `get-pooja/:id`.
-- Admin-only `POST/PUT/DELETE`: category delete blocked with `409` if linked poojas exist; pooja image cleanup runs on update/delete.
+- Public `GET`: `getAll-pooja-category`, `get-pooja-category/:id`, `get-all-poojas`, `most-selling`, `get-pooja/:id`.
+- Admin-only `POST/PUT/DELETE`: category delete blocked with `409` if linked poojas exist; `isMostSelling` boolean supported on create/update; pooja image cleanup runs on update/delete.
 
 ## 5. Bookings (`/api/v1/booking`, `/api/v1/myBookings`, `/api/v1/trace`)
-- `POST /booking/book-pooja` (`authMiddleware`) — CSPRNG unique `PD-XXXXXXXX`.
+- `POST /booking/book-pooja` (`optionalAuthMiddleware`) — supports **both guest and authenticated bookings**; generates CSPRNG unique `PD-XXXXXXXX` and sends confirmation email with prominent `bookingID`.
 - `GET /booking/get-all-booking` & `PUT /booking/update-booking/:id` (Admin `403`).
 - `GET /myBookings/my-bookings` (`authMiddleware`) — scoped by `req.user._id` (email fallback for legacy records).
 - `GET /trace/trace?bookingId=...` (Public) — masks name and omits phone/email/street address.
@@ -51,8 +51,7 @@
 ## 6. Addresses (`/api/v1/address`) — All `authMiddleware`
 - `POST /add-address`, `GET /get-all-address`, `GET /get-single-address/:id`, `PUT /update-address/:addressId`, `PATCH /set-default/:addressId`, `DELETE /delete-address/:addressId`.
 
-## 7. Daily Mantra, Panchang, City Search & Contact
-- `daily-mantra`: Public `GET` (`get-all-mantras`, `get-mantra/:id`, `random-mantra`); Admin-only `POST/PUT/DELETE`.
-- `panchang`: Public `GET /api/v1/panchang/get-panchang`.
+## 7. Panchang, City Search & Contact
+- `panchang`: Public `GET /api/v1/panchang/get-panchang?date=YYYY-MM-DD&lat=...&lon=...&lang=en|hi` (bilingual English & Devanagari Hindi output via `panchangI18n.js`).
 - `search`: Public `GET /api/v1/search/search?query=` (Geoapify proxy).
 - `contact`: Public `POST /add-enquiry` (HTML-escaped emails); Admin-only `GET /fetch-all-inquiry` & `PUT /update-inquiry/:id`.

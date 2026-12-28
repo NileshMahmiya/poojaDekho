@@ -3,7 +3,6 @@ import BookedPooja from "../models/booked.pooja.model.js";
 import PoojaDetails from "../models/pooja.model.js";
 import bookingSuccessEmail from "../services/bookingSuccessEmail.js";
 import sendMail from "../utils/send.main.js";
-import escapeHtml from "../utils/escapeHtml.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import {
   EMAIL_REGEX,
@@ -73,11 +72,12 @@ export const bookPooja = asyncHandler(async (req, res) => {
         to: normalizedEmail,
         subject: `Pooja Booking Confirmed - ${selectedPooja.title} (${bookingId})`,
         html: bookingSuccessEmail({
-          pooja: escapeHtml(selectedPooja.title),
+          bookingID: bookingId,
+          pooja: selectedPooja.title,
           poojaDate: parsedDate,
-          fullName: escapeHtml(fullName),
-          mobile: escapeHtml(mobile),
-          email: escapeHtml(normalizedEmail),
+          fullName,
+          mobile,
+          email: normalizedEmail,
           address,
         }),
       });

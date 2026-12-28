@@ -15,7 +15,12 @@ All notable changes to PoojaDekho are documented in this file.
 - Added `apps/api/tests/security-auth.test.js` using Node built-in test runner.
 
 ### Added
-- Added HTTP-level integration & RBAC test suite (`apps/api/tests/http-rbac.test.js`) verifying CORS allowlist, cookie logout clearing, `resetToken` validation, 19-route RBAC matrix (`401`/`403`), and live Panchang computation — 33/33 tests passing (Phase 8).
+- Added `isMostSelling` field on `PoojaDetails`, `GET /api/v1/pooja-details/most-selling`, toggle + badge in `apps/admin` `AddPooja.jsx`, and auto-moving marquee carousel on `/` homepage.
+- Added bilingual English/Hindi Panchang (`?lang=en|hi`) via `apps/api/src/utils/panchangI18n.js`, `Noto Serif Devanagari` webfont, and print-friendly `/panchang` stylesheet.
+- Enabled guest + logged-in booking via `optionalAuthMiddleware` on `POST /api/v1/booking/book-pooja`; rewrote `bookingSuccessEmail.js` with prominent `PD-XXXXXXXX` `bookingID`, escaped HTML, and fixed address rendering.
+- Added 10 hardcoded Sanskrit mantras (`apps/website/src/data/mantras.js`) rotating on every homepage refresh.
+- Added dedicated `apps/website` pages: `/book-pooja`, `/poojas/[id]`, `/consult-panditji`, `/panchang`, `/gift-pooja`, `/about-us`, `/contact-us`, `/track-booking`, `/my-bookings`, `/my-profile`, and `/change-password` with `framer-motion` animations and zero emojis.
+- Added HTTP-level integration & RBAC test suite (`apps/api/tests/http-rbac.test.js`) verifying CORS allowlist, cookie logout clearing, `resetToken` validation, 19-route RBAC matrix (`401`/`403`), and live Panchang computation — 40/40 tests passing.
 - Built `/forgot-password` (2-step email → 6-digit OTP with 60s resend countdown) and `/reset-password` (in-memory signed `resetToken` guard, password strength meter, visibility toggles) inside the shared heritage `AuthShell` (Phase 7).
 - Built `/login` (with Remember Me + password toggle) and `/register` (no Remember Me + password strength indicator + password toggles) using Formik + Yup inside the shared heritage `AuthShell` (Phase 6).
 - Built complete 7-section editorial Homepage (`/`) in `apps/website` with live pooja category filtering, pooja offerings grid, random daily mantra banner, city-selectable live Panchang Almanac folio, jaali 3-step progression, letterpress Bhagavad Gita tradition plate, and graceful loading/empty/error states (Phase 5).
@@ -34,6 +39,8 @@ All notable changes to PoojaDekho are documented in this file.
 - Moved `frontend/vite-project/` → `apps/admin/` (preserving existing React + Vite app).
 
 ### Removed
+- Removed `daily-mantra` model, controller, and route from `apps/api` (plus `totalMantras` from dashboard metrics) and removed `Daily Mantras` / `Devotional Books` sidebar links from `apps/admin`.
+- Removed obsolete 7 legacy homepage components in `apps/website/src/components/home/` after replacing `/` with the new 6-section flow.
 - Removed backend modules for `book`, `bookCategory`, `samagri-item`, `quantity-type`, `samagriList`, and `upload.middleware.js` (16 files) from `apps/api` (local gitignored `uploads/` untouched).
 - Standardized all 7 remaining Mongoose models (`User`, `PoojaCategory`, `PoojaDetails`, `BookedPooja`, `UserAddress`, `ContactUs`, `DailyMantra`) and all remaining controllers with `apiResponse.js`, `asyncHandler.js`, ReDoS-safe `escapeRegex`, bounded pagination, `ObjectId` checks, `select: false` secrets, indexes, and explicit `createdBy: "self" | "admin"` + `createdByAdmin` tracking on `User`. Test suite expanded to 38/38 passing.
 - Removed unused duplicate `apps/admin/src/index.css` (contained debug override).

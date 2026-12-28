@@ -37,7 +37,7 @@ const DashboardHome = () => {
     { id: 1, icon: "🪔", count: data?.totalBookings ?? 0, label: "Total Bookings", path: "/admin/bookings" },
     { id: 2, icon: "👥", count: data?.totalUser ?? 0, label: "Registered Devotees", path: "/admin/users" },
     { id: 3, icon: "✨", count: data?.totalPooja ?? 0, label: "Available Poojas", path: "/admin/poojas" },
-    { id: 4, icon: "📖", count: data?.totalBook ?? 0, label: "Devotional Books", path: "/admin/books" },
+    { id: 4, icon: "◈", count: data?.totalCategories ?? 0, label: "Pooja Categories", path: "/admin/pooja-categories" },
     { id: 5, icon: "✉️", count: data?.totalContacts ?? 0, label: "Contact Inquiries", path: "/admin/inquiries" },
   ];
 

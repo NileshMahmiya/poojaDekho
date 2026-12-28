@@ -21,11 +21,20 @@ const safeUnlink = async (filePath) => {
   }
 };
 
+const parseBoolean = (val) => {
+  if (typeof val === "boolean") return val;
+  if (typeof val === "string") {
+    return val.trim().toLowerCase() === "true" || val.trim() === "1";
+  }
+  return false;
+};
+
 export const createPoojaDetails = asyncHandler(async (req, res) => {
   const title = cleanString(req.body?.title);
   const poojaDescription = cleanString(req.body?.poojaDescription);
   const price = cleanString(req.body?.price);
   const poojaCategory = cleanString(req.body?.poojaCategory);
+  const isMostSelling = parseBoolean(req.body?.isMostSelling);
 
   if (!title || !poojaDescription || !price || !poojaCategory) {
     return sendError(
@@ -66,6 +75,7 @@ export const createPoojaDetails = asyncHandler(async (req, res) => {
     poojaThumbnail: thumbnailFile.path,
     poojaPhotos: photoFiles.map((file) => file.path),
     poojaCategory,
+    isMostSelling,
   });
 
   return sendSuccess(res, 201, "Pooja created successfully", { pooja });
@@ -122,6 +132,24 @@ export const fetchAllPoojaDetails = asyncHandler(async (req, res) => {
       }),
       search,
     }
+  );
+});
+
+export const fetchMostSellingPoojas = asyncHandler(async (req, res) => {
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 12, 1), 30);
+
+  const poojas = await PoojaDetails.find({ isMostSelling: true })
+    .populate("poojaCategory", "categoryName description")
+    .sort({ updatedAt: -1, createdAt: -1 })
+    .limit(limit);
+
+  return sendSuccess(
+    res,
+    200,
+    poojas.length === 0
+      ? "No most-selling poojas marked yet"
+      : "Most-selling poojas fetched successfully",
+    { poojas }
   );
 });
 
@@ -183,6 +211,10 @@ export const updatePoojaDetails = asyncHandler(async (req, res) => {
     const category = await PoojaCategory.findById(catId);
     if (!category) return sendError(res, 404, "Pooja category not found");
     pooja.poojaCategory = catId;
+  }
+
+  if (req.body?.isMostSelling !== undefined) {
+    pooja.isMostSelling = parseBoolean(req.body.isMostSelling);
   }
 
   if (req.files?.poojaThumbnail?.[0]) {

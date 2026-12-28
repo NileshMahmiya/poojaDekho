@@ -37,16 +37,6 @@ const MENU_GROUPS = [
     ],
   },
   {
-    key: "mantra",
-    label: "Daily Mantras",
-    links: [{ to: "/admin/mantras", label: "Manage Mantras" }],
-  },
-  {
-    key: "books",
-    label: "Devotional Books",
-    links: [{ to: "/admin/books", label: "Manage Books" }],
-  },
-  {
     key: "pandits",
     label: "Panditji (Soon)",
     links: [{ to: "/admin/pandits", label: "Panditji Profiles" }],

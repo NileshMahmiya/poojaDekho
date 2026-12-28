@@ -3,6 +3,7 @@ import {
   createPoojaDetails,
   deletePoojaDetails,
   fetchAllPoojaDetails,
+  fetchMostSellingPoojas,
   fetchSinglePoojaDetails,
   updatePoojaDetails,
 } from "../controller/poojaDetails.controller.js";
@@ -22,6 +23,7 @@ poojaDetailsRouter.post(
   ]),
   createPoojaDetails
 );
+poojaDetailsRouter.get("/most-selling", fetchMostSellingPoojas);
 poojaDetailsRouter.get("/get-all-poojas", fetchAllPoojaDetails);
 poojaDetailsRouter.get("/get-pooja/:id", fetchSinglePoojaDetails);
 poojaDetailsRouter.put(

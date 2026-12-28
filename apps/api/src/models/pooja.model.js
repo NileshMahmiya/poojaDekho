@@ -47,6 +47,12 @@ const poojaDetailsSchema = new mongoose.Schema(
       ref: "PoojaCategory",
       index: true,
     },
+
+    isMostSelling: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
   },
   {
     timestamps: true,

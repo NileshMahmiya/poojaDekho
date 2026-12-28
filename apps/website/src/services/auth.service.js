@@ -59,4 +59,21 @@ export const authService = {
     });
     return data;
   },
+
+  async changePassword({ currentPassword, newPassword, confirmNewPassword }) {
+    const { data } = await apiClient.post("/auth/change-password", {
+      currentPassword,
+      newPassword,
+      confirmNewPassword,
+    });
+    return data;
+  },
+
+  async updateMe({ fullName, email }) {
+    const { data } = await apiClient.put("/user/update-me", {
+      fullName: fullName.trim(),
+      email: email.trim().toLowerCase(),
+    });
+    return data;
+  },
 };

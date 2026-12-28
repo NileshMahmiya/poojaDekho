@@ -5,8 +5,8 @@
 
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
-- **Last Updated:** 2026-12-28
-- **Current Phase:** Phase 10 Completed (Cross-app verification: API 33/33 tests, website build, admin build + hooks fix)
+- **Last Updated:** 2026-12-29
+- **Current Phase:** Website UI Overhaul, Most-Selling Carousel, Bilingual Panchang, Guest Booking & Mantra API Removal Completed
 - **Next Task:** **Phase 11 — Security, Performance & Production Readiness**
 
 ---
@@ -19,8 +19,8 @@ PoojaDekho is a devotional services platform where devotees can discover and boo
 
 Simple zero-overhead monorepo (independent `package.json` per app, no Turborepo/Nx/pnpm workspaces yet):
 
-1. **`apps/website`** — New **Next.js (App Router, JavaScript)** public website. Initial scope: `/`, `/login`, `/register`, `/forgot-password`, `/reset-password`.
-2. **`apps/admin`** — Existing **React 19 + Vite 8** admin panel (will NOT be migrated to Next.js). Temporarily retains existing public pages (`ViewPooja`, `SinglePooja`, `ViewBooks`, `FullPanchang`, `ContactUs`, `AboutUs`, `GiftPooja`, `TrackBooking`, `ClientSamagriLists`, `ClientSingleSamagriList`, `MyProfile`, `MyBookings`, `ChangePassword`) until they migrate to `apps/website`.
+1. **`apps/website`** — **Next.js 15.5 (App Router, JavaScript)** public website. Live routes: `/`, `/book-pooja`, `/poojas/[id]`, `/consult-panditji`, `/panchang` (print-friendly EN/HI), `/gift-pooja`, `/about-us`, `/contact-us`, `/track-booking`, `/my-bookings`, `/my-profile`, `/change-password`, `/login`, `/register`, `/forgot-password`, `/reset-password`.
+2. **`apps/admin`** — Existing **React 19 + Vite 8** admin panel (will NOT be migrated to Next.js). Temporarily retains legacy public pages until fully retired; `Daily Mantras` and `Devotional Books` sidebar links removed, and `AddPooja` supports the `isMostSelling` toggle.
 3. **`apps/api`** — Existing **Express 5 + MongoDB/Mongoose 9** REST API under `/api/v1/*`.
 4. **`packages/shared`** — Placeholder reserved only for genuine cross-app code later.
 
@@ -28,7 +28,7 @@ Simple zero-overhead monorepo (independent `package.json` per app, no Turborepo/
 
 | Layer | Technology |
 |---|---|
-| Public Website (`apps/website`) | Next.js `15.5` (App Router, **JavaScript**), React `19`, Tailwind CSS `4`, Formik, Yup, Axios, `lucide-react` |
+| Public Website (`apps/website`) | Next.js `15.5` (App Router, **JavaScript**), React `19`, Tailwind CSS `4`, `framer-motion`, Formik, Yup, Axios, `lucide-react`, `Cormorant Garamond` + `DM Sans` + `Noto Serif Devanagari` |
 | Admin Panel (`apps/admin`) | React `19.2.8`, Vite `8.2.0`, `react-router-dom ^7.18.2`, Axios `^1.19.0`, `html2pdf.js ^0.14.0`, ESLint `10.8` |
 | Backend API (`apps/api`) | Node.js (ESM), Express `^5.2.1`, Mongoose `^9.9.1`, `bcrypt ^6`, `jsonwebtoken ^9`, `multer ^2.2`, `nodemailer ^9`, `@ishubhamx/panchangam-js ^3`, `astronomy-engine ^2.1` |
 | Database | MongoDB Atlas (configured via `MONGO_URI` in gitignored `apps/api/.env`) |
@@ -56,9 +56,9 @@ pooja_dekho/
 ## 5. Existing Implementation Snapshot
 
 ### Backend (`apps/api`)
-- **7 Active Models:** `User` (`createdBy: "self" | "admin"`, `createdByAdmin`, `isActive`, `select: false` secrets), `PoojaDetails`, `PoojaCategory`, `BookedPooja`, `ContactUs`, `DailyMantra`, `UserAddress`.
-- **13 Routers mounted under `/api/v1`:** `poojaCategory`, `admin`, `pooja-details`, `daily-mantra`, `panchang`, `user`, `auth`, `booking`, `address`, `contact`, `search`, `myBookings`, `trace`.
-- **Removed Modules:** `book`, `bookCategory`, `samagri-item`, `qt-type`, `samagriList`, and `upload.middleware.js` (book Multer). All removed routes return `404`.
+- **6 Active Models:** `User` (`createdBy: "self" | "admin"`, `createdByAdmin`, `isActive`, `select: false` secrets), `PoojaDetails` (includes `isMostSelling` Boolean), `PoojaCategory`, `BookedPooja` (supports guest & logged-in bookings with unique `PD-XXXXXXXX` `bookingID`), `ContactUs`, `UserAddress`.
+- **12 Routers mounted under `/api/v1`:** `poojaCategory`, `admin`, `pooja-details` (includes `GET /most-selling`), `panchang` (supports `?lang=en|hi` via `src/utils/panchangI18n.js`), `user`, `auth`, `booking` (`optionalAuthMiddleware` on `POST /book-pooja`), `address`, `contact`, `search`, `myBookings`, `trace`.
+- **Removed Modules:** `book`, `bookCategory`, `samagri-item`, `qt-type`, `samagriList`, `daily-mantra`, and `upload.middleware.js` (book Multer). All removed routes return `404`.
 - **Media:** Local Multer uploads under `apps/api/uploads/` (gitignored; files preserved locally).
 
 ### Frontend (`apps/admin`)
@@ -96,7 +96,14 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 9:** Upgraded `apps/admin` to HttpOnly cookie auth without breaking working CRUD: added `services/apiClient.js` (Axios `withCredentials: true` + single-flight refresh), `utils/media.js`, `context/AuthContext.jsx`, `components/auth/ProtectedRoute.jsx` (`ProtectedRoute` & `ProtectedAdminRoute`), and cookie-forwarding shim in `main.jsx`. Fixed `home.jsx` Linux casing crash, normalized `/admin/*` kebab-case routes (with backwards-compatible redirects), updated `AdminLayout` (real user, working Logout, sidebar toggle, active states, PoojaDekho branding), `Navbar`, `Login` (Remember Me + password toggle + role redirect), `ForgotPassword` (`resetToken`), `ChangePassword` (cookie auth, no email field), `MyProfile` (`PUT /user/update-me`), `DashboardHome` broken links, `AdminBookings`/`MyBookings` credentials, `ManageSamagriList` broken GET delete fallback, and `index.html` title. `vite build` verified cleanly (406ms).
 - **Phase 10:** Fixed live `BrandMark.jsx` Mandala SVG hydration mismatch and `PanchangTeaser.jsx` `masa`/`vara` rendering bug (`d929439`); ran full verification sweep (`apps/api`: **33/33 tests pass**; `apps/website`: `next build` clean in 1.4s; `apps/admin`: `vite build` clean in 272ms); caught and fixed real conditional React Hooks crash in `apps/admin/src/pages/SinglePooja.jsx` (`BookPoojaModal`).
 - **Phase 9B (Admin UI Parity):** Brought ALL pages and shells of `apps/admin` onto the exact Next.js heritage Hindu editorial UI (`App.css`, `index.html`, `BrandMark.jsx`, `AuthShell.jsx`, `AdminLayout.jsx`, `Navbar.jsx`, `Footer.jsx`, `ProtectedRoute.jsx`, `Login`, `SignUp`, `ForgotPassword`, `ChangePassword`, `DashboardHome`, plus 866 color/font updates across all 24 remaining pages) and ensured the **Admin Panel** button shows clearly on the profile dropdown for admin users in both `apps/admin` and `apps/website` (pointing to `/admin`, desktop + mobile, case-insensitive role check).
-- **Backend Cleanup & Industry Standardization:** Removed all 16 files for `book`, `bookCategory`, `samagri-item`, `quantity-type`, `samagriList`, and `upload.middleware.js`; added `src/utils/apiResponse.js` & `src/utils/asyncHandler.js`; standardized all 7 remaining Mongoose models (`select: false` secrets, `toJSON` sanitization, indexes, `createdBy: "self"|"admin"`, `createdByAdmin`, `isActive` on `User`) and all remaining controllers (ReDoS-safe `escapeRegex`, bounded pagination, `ObjectId` checks, self-delete guard, category-in-use `409` check, `isActive` login/session check). **38/38 tests passing.**
+- **Backend Cleanup & Industry Standardization:** Removed all 16 files for `book`, `bookCategory`, `samagri-item`, `quantity-type`, `samagriList`, and `upload.middleware.js`; added `src/utils/apiResponse.js` & `src/utils/asyncHandler.js`; standardized all remaining Mongoose models (`select: false` secrets, `toJSON` sanitization, indexes, `createdBy: "self"|"admin"`, `createdByAdmin`, `isActive` on `User`) and controllers.
+- **Website Overhaul, Most-Selling Carousel, Bilingual Panchang, Guest Booking & Mantra API Removal:**
+  - Deleted `daily-mantra` model/controller/route from `apps/api` and removed `Daily Mantras` / `Devotional Books` links from `apps/admin`; added 10 hardcoded Sanskrit mantras in `apps/website/src/data/mantras.js` rotating on every homepage refresh.
+  - Added `isMostSelling` on `PoojaDetails`, `GET /api/v1/pooja-details/most-selling`, toggle + badge in `apps/admin/src/pages/AddPooja.jsx`, and auto-moving marquee carousel on `/`.
+  - Added `apps/api/src/utils/panchangI18n.js` and `?lang=en|hi` support in `panchang.controller.js`, paired with `Noto Serif Devanagari` font and print-friendly `/panchang` stylesheet.
+  - Enabled guest + logged-in booking via `optionalAuthMiddleware` on `POST /api/v1/booking/book-pooja`; rewrote `bookingSuccessEmail.js` (prominent `bookingID`, escaped HTML, fixed address rendering, zero emojis).
+  - Rebuilt `apps/website` with `framer-motion` (`<MotionConfig reducedMotion="user">`), zero emojis, Sindoor `#6E241C` accent, 6-section homepage (Mantra strip → Most-Selling carousel → Panchang sneak peek → Why Gift a Pooja → Why Choose Us → Closing Invite), dedicated pages (`/book-pooja`, `/poojas/[id]`, `/consult-panditji`, `/panchang`, `/gift-pooja`, `/about-us`, `/contact-us`, `/track-booking`, `/my-bookings`, `/my-profile`, `/change-password`), and exact logged-out/logged-in profile dropdown menus.
+  - Verified: `apps/api` **40/40 tests passing**, `apps/admin` `vite build` clean (450ms), `apps/website` `next build` clean (18/18 static pages).
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).

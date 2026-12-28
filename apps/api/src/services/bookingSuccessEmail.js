@@ -1,4 +1,34 @@
+import escapeHtml from "../utils/escapeHtml.js";
+
+const formatAddress = (address) => {
+  if (!address) return "";
+  if (typeof address === "string") return escapeHtml(address);
+  return [
+    address.fullName,
+    address.addressLine1,
+    address.addressLine2,
+    [address.city, address.state, address.pincode].filter(Boolean).join(", "),
+    address.country,
+  ]
+    .filter(Boolean)
+    .map((line) => escapeHtml(line))
+    .join("<br />");
+};
+
+const formatDate = (value) => {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return escapeHtml(String(value ?? ""));
+  return date.toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
+};
+
 const bookingSuccessEmail = ({
+  bookingID,
   pooja,
   poojaDate,
   fullName,
@@ -6,329 +36,94 @@ const bookingSuccessEmail = ({
   email,
   address,
 }) => {
+  const safeName = escapeHtml(fullName);
+  const safePooja = escapeHtml(pooja);
+  const safeMobile = escapeHtml(mobile);
+  const safeEmail = escapeHtml(email);
+  const safeBookingId = escapeHtml(bookingID || "Pending");
+  const formattedAddress = formatAddress(address);
+  const formattedDate = formatDate(poojaDate);
+
   return `
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pooja Booking Confirmed</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja Booking Confirmed — ${safeBookingId}</title>
 </head>
-
-<body style="margin:0; padding:0; background:#f8f3ed; font-family:Arial, Helvetica, sans-serif;">
-
-  <table width="100%" cellpadding="0" cellspacing="0" border="0"
-    style="background:#f8f3ed; padding:30px 15px;">
-
+<body style="margin:0; padding:0; background:#FFF8E9; font-family:Georgia, 'Times New Roman', serif; color:#472D22;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFF8E9; padding:32px 16px;">
     <tr>
       <td align="center">
-
-        <table width="600" cellpadding="0" cellspacing="0" border="0"
-          style="max-width:600px; width:100%; background:#ffffff; border-radius:12px; overflow:hidden;">
-
-          <!-- Header -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background:#FFFDF7; border:1px solid #B58A3B;">
           <tr>
-            <td align="center"
-              style="background:#8b4513; padding:30px 20px;">
-
-              <div style="
-                width:60px;
-                height:60px;
-                line-height:60px;
-                background:#ffffff;
-                color:#2e8b57;
-                border-radius:50%;
-                font-size:32px;
-                font-weight:bold;
-                margin:0 auto 15px;
-              ">
-                ✓
-              </div>
-
-              <h1 style="
-                margin:0;
-                color:#ffffff;
-                font-size:26px;
-              ">
-                Booking Successful!
-              </h1>
-
-              <p style="
-                margin:10px 0 0;
-                color:#ffffff;
-                font-size:15px;
-              ">
-                Your Pooja booking has been confirmed.
-              </p>
-
+            <td align="center" style="background:#472D22; padding:32px 24px;">
+              <p style="margin:0; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#D7B670; font-family:Arial, sans-serif;">PoojaDekho</p>
+              <h1 style="margin:10px 0 0; font-size:28px; font-weight:normal; color:#FFF8E9;">Booking Confirmed</h1>
+              <p style="margin:8px 0 0; font-size:14px; color:#E8DCC8; font-family:Arial, sans-serif;">Your sacred ritual request has been received with devotion.</p>
             </td>
           </tr>
 
-
-          <!-- Greeting -->
           <tr>
-            <td style="padding:30px 35px 15px;">
-
-              <h2 style="
-                margin:0 0 10px;
-                color:#7a3e13;
-                font-size:21px;
-              ">
-                🙏 Namaste ${fullName},
-              </h2>
-
-              <p style="
-                margin:0;
-                color:#555555;
-                font-size:15px;
-                line-height:1.6;
-              ">
-                Thank you for booking your Pooja with us.
-                Your booking has been successfully confirmed.
+            <td style="padding:28px 32px 16px;">
+              <h2 style="margin:0 0 10px; font-size:22px; font-weight:normal; color:#472D22;">Namaste ${safeName},</h2>
+              <p style="margin:0; font-size:14px; line-height:1.7; color:#5A3E31; font-family:Arial, sans-serif;">
+                Thank you for choosing PoojaDekho. Use the Booking ID below to track the live status of your ceremony anytime on our website.
               </p>
-
             </td>
           </tr>
 
-
-          <!-- Pooja Details -->
           <tr>
-            <td style="padding:15px 35px;">
-
-              <h3 style="
-                margin:0 0 12px;
-                color:#7a3e13;
-                font-size:17px;
-              ">
-                🪔 Pooja Details
-              </h3>
-
-              <table width="100%" cellpadding="0" cellspacing="0" border="0"
-                style="background:#fff8ef; border-radius:8px;">
-
+            <td style="padding:8px 32px 20px;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F6E9CE; border:1px solid #B58A3B;">
                 <tr>
-                  <td style="
-                    padding:14px;
-                    color:#777777;
-                    font-size:14px;
-                    border-bottom:1px solid #eadfd4;
-                  ">
-                    Pooja
-                  </td>
-
-                  <td align="right" style="
-                    padding:14px;
-                    color:#333333;
-                    font-size:14px;
-                    font-weight:bold;
-                    border-bottom:1px solid #eadfd4;
-                  ">
-                    ${pooja}
+                  <td align="center" style="padding:18px;">
+                    <p style="margin:0; font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#7C5E4E; font-family:Arial, sans-serif;">Your Booking ID</p>
+                    <p style="margin:6px 0 0; font-size:26px; font-weight:bold; letter-spacing:2px; color:#C46A24; font-family:'Courier New', monospace;">${safeBookingId}</p>
                   </td>
                 </tr>
-
-                <tr>
-                  <td style="
-                    padding:14px;
-                    color:#777777;
-                    font-size:14px;
-                  ">
-                    Pooja Date
-                  </td>
-
-                  <td align="right" style="
-                    padding:14px;
-                    color:#333333;
-                    font-size:14px;
-                    font-weight:bold;
-                  ">
-                    ${poojaDate}
-                  </td>
-                </tr>
-
               </table>
-
             </td>
           </tr>
 
-
-          <!-- Customer Details -->
           <tr>
-            <td style="padding:15px 35px;">
-
-              <h3 style="
-                margin:0 0 12px;
-                color:#7a3e13;
-                font-size:17px;
-              ">
-                👤 Devotee Details
-              </h3>
-
-              <table width="100%" cellpadding="0" cellspacing="0" border="0"
-                style="background:#fff8ef; border-radius:8px;">
-
+            <td style="padding:0 32px 20px;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #E5D4B3; font-family:Arial, sans-serif; font-size:14px;">
                 <tr>
-                  <td style="
-                    padding:12px 14px;
-                    color:#777777;
-                    font-size:14px;
-                    border-bottom:1px solid #eadfd4;
-                  ">
-                    Full Name
-                  </td>
-
-                  <td align="right" style="
-                    padding:12px 14px;
-                    color:#333333;
-                    font-size:14px;
-                    font-weight:bold;
-                    border-bottom:1px solid #eadfd4;
-                  ">
-                    ${fullName}
-                  </td>
+                  <td style="padding:12px 0; color:#7C5E4E; border-bottom:1px solid #EFE0BF;">Pooja</td>
+                  <td align="right" style="padding:12px 0; color:#472D22; font-weight:bold; border-bottom:1px solid #EFE0BF;">${safePooja}</td>
                 </tr>
-
                 <tr>
-                  <td style="
-                    padding:12px 14px;
-                    color:#777777;
-                    font-size:14px;
-                    border-bottom:1px solid #eadfd4;
-                  ">
-                    Mobile
-                  </td>
-
-                  <td align="right" style="
-                    padding:12px 14px;
-                    color:#333333;
-                    font-size:14px;
-                    font-weight:bold;
-                    border-bottom:1px solid #eadfd4;
-                  ">
-                    ${mobile}
-                  </td>
+                  <td style="padding:12px 0; color:#7C5E4E; border-bottom:1px solid #EFE0BF;">Preferred Date</td>
+                  <td align="right" style="padding:12px 0; color:#472D22; font-weight:bold; border-bottom:1px solid #EFE0BF;">${formattedDate}</td>
                 </tr>
-
                 <tr>
-                  <td style="
-                    padding:12px 14px;
-                    color:#777777;
-                    font-size:14px;
-                  ">
-                    Email
-                  </td>
-
-                  <td align="right" style="
-                    padding:12px 14px;
-                    color:#333333;
-                    font-size:14px;
-                    font-weight:bold;
-                  ">
-                    ${email}
-                  </td>
+                  <td style="padding:12px 0; color:#7C5E4E; border-bottom:1px solid #EFE0BF;">Mobile</td>
+                  <td align="right" style="padding:12px 0; color:#472D22; border-bottom:1px solid #EFE0BF;">${safeMobile}</td>
                 </tr>
-
+                <tr>
+                  <td style="padding:12px 0; color:#7C5E4E; border-bottom:1px solid #EFE0BF;">Email</td>
+                  <td align="right" style="padding:12px 0; color:#472D22; border-bottom:1px solid #EFE0BF;">${safeEmail}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:12px 0; color:#7C5E4E;">Address</td>
+                  <td align="right" style="padding:12px 0; color:#472D22; line-height:1.5;">${formattedAddress}</td>
+                </tr>
               </table>
-
             </td>
           </tr>
 
-
-          <!-- Address -->
           <tr>
-            <td style="padding:15px 35px;">
-
-              <h3 style="
-                margin:0 0 12px;
-                color:#7a3e13;
-                font-size:17px;
-              ">
-                📍 Pooja Address
-              </h3>
-
-              <div style="
-                background:#fff8ef;
-                padding:15px;
-                border-radius:8px;
-                color:#555555;
-                font-size:14px;
-                line-height:1.6;
-              ">
-                ${address}
-              </div>
-
+            <td align="center" style="padding:20px 24px; background:#F8EED8; border-top:1px solid #E5D4B3; font-family:Arial, sans-serif; font-size:12px; color:#6E4E3E;">
+              Our pandit coordinator will reach out shortly to confirm muhurat and samagri details.<br /><br />
+              <span style="color:#472D22; font-family:Georgia, serif; font-style:italic;">Shubham Karoti Kalyanam — PoojaDekho</span>
             </td>
           </tr>
-
-
-          <!-- Confirmation -->
-          <tr>
-            <td style="padding:20px 35px;">
-
-              <table width="100%" cellpadding="0" cellspacing="0" border="0"
-                style="background:#fff4df; border-radius:8px;">
-
-                <tr>
-                  <td style="
-                    padding:18px;
-                    text-align:center;
-                    color:#6b4a32;
-                    font-size:14px;
-                    line-height:1.6;
-                  ">
-
-                    🪔 Our team will contact you with further
-                    details regarding your Pooja.
-
-                    <br><br>
-
-                    Please keep this email for your records.
-
-                  </td>
-                </tr>
-
-              </table>
-
-            </td>
-          </tr>
-
-
-          <!-- Footer -->
-          <tr>
-            <td align="center"
-              style="
-                padding:25px 20px;
-                background:#fafafa;
-                border-top:1px solid #eeeeee;
-              ">
-
-              <p style="
-                margin:0 0 8px;
-                color:#777777;
-                font-size:13px;
-              ">
-                Thank you for choosing us for your spiritual journey.
-              </p>
-
-              <p style="
-                margin:0;
-                color:#8b4513;
-                font-size:14px;
-                font-weight:bold;
-              ">
-                🙏 May Lord bless you and your family.
-              </p>
-
-            </td>
-          </tr>
-
         </table>
-
       </td>
     </tr>
-
   </table>
-
 </body>
 </html>
   `;

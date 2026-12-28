@@ -4,12 +4,15 @@ import {
   fetchAllBookedPooja,
   updateBookedPoojaStatus,
 } from "../controller/bookedPooja.controller.js";
-import authMiddleware from "../middleware/auth.middleware.js";
+import authMiddleware, {
+  optionalAuthMiddleware,
+} from "../middleware/auth.middleware.js";
 import authorization from "../middleware/authorization.middleware.js";
 
 const bookingRouter = express.Router();
 
-bookingRouter.post("/book-pooja", authMiddleware, bookPooja);
+// Open to both guests and authenticated devotees
+bookingRouter.post("/book-pooja", optionalAuthMiddleware, bookPooja);
 bookingRouter.get(
   "/get-all-booking",
   authMiddleware,

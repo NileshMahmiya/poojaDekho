@@ -2,6 +2,7 @@ import {
   getPanchangam,
   Observer,
 } from "@ishubhamx/panchangam-js";
+import { translatePanchang } from "../utils/panchangI18n.js";
 
 const formatTime = (date) => {
   if (!date) return null;
@@ -31,7 +32,10 @@ export const getPanchang = async (req, res) => {
       latitude,
       longitude,
       elevation = 0,
+      lang = "en",
     } = req.query;
+
+    const activeLang = String(lang).trim().toLowerCase() === "hi" ? "hi" : "en";
 
     if (!date) {
       return res.status(400).json({
@@ -78,22 +82,9 @@ export const getPanchang = async (req, res) => {
     const brahma = panchang.brahmaMuhurta || {};
     const chogh = panchang.choghadiya || { day: [], night: [] };
 
-    return res.status(200).json({
-      success: true,
-      message: "Panchang fetched successfully",
-      date,
-      location: {
-        city: city || null,
-        state: state || null,
-        country: country?.trim() || null,
-        latitude: Number(latitude),
-        longitude: Number(longitude),
-        timezone: "Asia/Kolkata",
-        timezoneOffset: 330,
-      },
-      panchang: {
+    const rawPanchang = {
         // CALENDAR
-        vara: panchang.vara || null,
+        vara: panchang.vara ?? null,
         masa: panchang.masa || null,
         paksha: panchang.paksha || null,
         ritu: panchang.ritu || null,
@@ -172,7 +163,23 @@ export const getPanchang = async (req, res) => {
         // FESTIVALS & GRAHAN
         festivals: panchang.festivals || [],
         grahan: panchang.grahan || null,
+    };
+
+    return res.status(200).json({
+      success: true,
+      message: "Panchang fetched successfully",
+      lang: activeLang,
+      date,
+      location: {
+        city: city || null,
+        state: state || null,
+        country: country?.trim() || null,
+        latitude: Number(latitude),
+        longitude: Number(longitude),
+        timezone: "Asia/Kolkata",
+        timezoneOffset: 330,
       },
+      panchang: translatePanchang(rawPanchang, activeLang),
     });
   } catch (error) {
     console.error("Panchang error:", error);

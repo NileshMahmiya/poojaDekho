@@ -9,103 +9,52 @@ import { Container } from "@/components/ui/Container";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-brown text-cream">
-      {/* Quiet gold top border */}
+    <footer className="no-print relative overflow-hidden bg-brown text-cream">
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-gold to-transparent" />
-
-      {/* Subtle architectural mandala watermark */}
       <MandalaWatermark className="pointer-events-none absolute -right-32 -bottom-32 h-[420px] w-[420px] text-gold-light opacity-[0.06]" />
 
       <Container className="relative py-14">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <BrandLogo tone="light" showTagline />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
-              A quiet, trustworthy home for authentic Vedic poojas, learned
-              pandits, sacred samagri guides, and daily Panchang wisdom —
-              honoring timeless Hindu tradition with modern simplicity.
+              Authentic Vedic rituals, experienced pandits, bilingual daily
+              Panchang, and attentive ceremony guidance rooted in timeless
+              tradition.
             </p>
           </div>
 
-          <div className="md:col-span-2">
-            <h3 className="text-xs font-medium tracking-[0.18em] text-gold-light uppercase">
-              Explore
+          <div className="md:col-span-3">
+            <h3 className="text-[11px] font-semibold tracking-[0.18em] text-gold-light uppercase">
+              Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
-              <li>
-                <Link
-                  href="/"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#offerings"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Sacred Poojas
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#panchang"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Daily Panchang
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#tradition"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Our Tradition
-                </Link>
-              </li>
+              <li><Link href="/book-pooja" className="transition-colors hover:text-gold-light">Book Pooja</Link></li>
+              <li><Link href="/consult-panditji" className="transition-colors hover:text-gold-light">Consult a Panditji</Link></li>
+              <li><Link href="/panchang" className="transition-colors hover:text-gold-light">Daily Panchang</Link></li>
+              <li><Link href="/gift-pooja" className="transition-colors hover:text-gold-light">Gift a Pooja</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="text-xs font-medium tracking-[0.18em] text-gold-light uppercase">
-              Account
+            <h3 className="text-[11px] font-semibold tracking-[0.18em] text-gold-light uppercase">
+              Sanctuary
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
-              <li>
-                <Link
-                  href="/login"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Sign In
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/register"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Create Account
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/forgot-password"
-                  className="transition-colors hover:text-gold-light"
-                >
-                  Forgot Password
-                </Link>
-              </li>
+              <li><Link href="/about-us" className="transition-colors hover:text-gold-light">About Us</Link></li>
+              <li><Link href="/contact-us" className="transition-colors hover:text-gold-light">Contact Us</Link></li>
+              <li><Link href="/track-booking" className="transition-colors hover:text-gold-light">Booking Status</Link></li>
+              <li><Link href="/login" className="transition-colors hover:text-gold-light">Sign In</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-medium tracking-[0.18em] text-gold-light uppercase">
-              Guidance &amp; Care
+            <h3 className="text-[11px] font-semibold tracking-[0.18em] text-gold-light uppercase">
+              Sewa Desk
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-cream/75">
-              Need help choosing the right muhurat or vidhi for your family?
-              Reach our sewa desk anytime.
+              For auspicious muhurat or family ceremony guidance, write to our
+              coordinators anytime.
             </p>
             <p className="mt-3 font-display text-lg text-gold-light">
               support@poojadekho.com
@@ -118,7 +67,7 @@ export function SiteFooter() {
         <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-cream/60 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} PoojaDekho. All rights reserved.</p>
           <p className="font-display text-sm italic text-gold-light/85">
-            Shubham Karoti Kalyanam — May auspiciousness light every home.
+            Shubham Karoti Kalyanam
           </p>
         </div>
       </Container>

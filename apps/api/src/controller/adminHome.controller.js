@@ -3,7 +3,6 @@ import User from "../models/User.model.js";
 import PoojaDetails from "../models/pooja.model.js";
 import PoojaCategory from "../models/poojaCategory.model.js";
 import ContactUs from "../models/ContactUs.model.js";
-import DailyMantra from "../models/daily.mantra.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 
@@ -14,7 +13,6 @@ export const adminHomeData = asyncHandler(async (_req, res) => {
     totalAdmins,
     totalPooja,
     totalCategories,
-    totalMantras,
     totalContacts,
     pendingBooking,
     processingBooking,
@@ -29,7 +27,6 @@ export const adminHomeData = asyncHandler(async (_req, res) => {
     User.countDocuments({ userType: "admin" }),
     PoojaDetails.countDocuments(),
     PoojaCategory.countDocuments(),
-    DailyMantra.countDocuments(),
     ContactUs.countDocuments(),
     BookedPooja.countDocuments({ status: "pending" }),
     BookedPooja.countDocuments({ status: "processing" }),
@@ -46,7 +43,6 @@ export const adminHomeData = asyncHandler(async (_req, res) => {
     totalAdmins,
     totalPooja,
     totalCategories,
-    totalMantras,
     totalContacts,
     pendingBooking,
     processingBooking,

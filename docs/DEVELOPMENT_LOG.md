@@ -96,3 +96,23 @@
 - Standardized all remaining controllers (`adminHome`, `auth`, `user`, `poojaCategory`, `poojaDetails`, `bookedPooja`, `myBookings`, `traceBooking`, `userAddress`, `contact-us`, `daily.mantra`, `citySearch`).
 - Verified syntax across all JS files and **38/38 passing tests** (579ms), including explicit `404` checks on all 5 removed route groups.
 - Updated `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `PROJECT_CONTEXT.md`, and `CHANGELOG.md`.
+
+## 2026-12-29 — Website UI Overhaul, Most-Selling Carousel, Bilingual Panchang, Guest Booking & Mantra API Removal
+- **Backend (`apps/api`):**
+  - Removed `daily.mantra.model.js`, `daily.mantra.controller.js`, `daily-mantra.route.js`; unmounted in `app.js` and removed `totalMantras` from `adminHome.controller.js`.
+  - Added `src/utils/panchangI18n.js` and `?lang=en|hi` Devanagari Hindi translation support in `panchang.controller.js`.
+  - Added `isMostSelling` Boolean + index to `pooja.model.js`, `fetchMostSellingPoojas` (`GET /api/v1/pooja-details/most-selling`), and FormData boolean parsing in `poojaDetails.controller.js`.
+  - Added `optionalAuthMiddleware` on `POST /api/v1/booking/book-pooja` to support guest and logged-in bookings.
+  - Rewrote `bookingSuccessEmail.js` (fixed `[object Object]` address bug, prominently displays `bookingID`, HTML-escaped, zero emojis) and passed `bookingID` from `bookedPooja.controller.js`.
+  - Verified `apps/api` tests: **40/40 passing (556ms)**.
+- **Admin (`apps/admin`):**
+  - Added `isMostSelling` toggle button & `Most Selling` badge in `AddPooja.jsx`.
+  - Removed `Daily Mantras` & `Devotional Books` sidebar links from `AdminLayout.jsx` and replaced `Devotional Books` KPI card with `Pooja Categories` in `DashboardHome.jsx`.
+  - Verified `vite build` clean (**450ms**).
+- **Website (`apps/website`):**
+  - Installed `framer-motion` with `<MotionConfig reducedMotion="user">`, added `Noto Serif Devanagari` webfont, Sindoor `#6E241C` accent, marquee animation, and print-friendly `/panchang` CSS.
+  - Added 10 hardcoded Sanskrit mantras (`src/data/mantras.js`) rotating on every homepage refresh.
+  - Replaced old 7 homepage sections (deleted obsolete files) with 6-section flow: `MantraOpeningBand`, `MostSellingCarousel` (auto-moving marquee + fixed nudge button scrolling), `PanchangSneakPeek` (date/location/EN-HI toggle + link to full Panchang), `WhyGiftPooja`, `WhyChooseUs`, `ClosingInvite`.
+  - Added dedicated routes: `/book-pooja`, `/poojas/[id]`, `/track-booking`, `/panchang`, `/consult-panditji`, `/gift-pooja`, `/about-us`, `/contact-us`, `/my-bookings`, `/my-profile`, `/change-password`.
+  - Updated `SiteHeader` with exact logged-out (`Booking Status`, `Sign In`, `Create Account`) and logged-in (`Admin Panel` if admin, `My Bookings`, `My Profile`, `Change Password`, `Logout`) menus.
+  - Audited `apps/website/src/` (0 emojis, 0 old `/daily-mantra` references) and verified `next build` (**18/18 static pages generated cleanly**).

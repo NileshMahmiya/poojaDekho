@@ -1,5 +1,9 @@
 import React from "react";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  DM_Sans,
+  Noto_Serif_Devanagari,
+} from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/components/layout/Providers";
 
@@ -18,20 +22,27 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const notoDevanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+});
+
 export const metadata = {
   title: {
-    default: "PoojaDekho — Authentic Vedic Poojas & Sacred Services",
+    default: "PoojaDekho — Authentic Vedic Poojas, Panchang & Sacred Services",
     template: "%s | PoojaDekho",
   },
   description:
-    "Discover and book authentic Vedic poojas with experienced pandits, sacred samagri guides, devotional books, and daily Panchang wisdom.",
+    "Book authentic Vedic poojas with experienced pandits, explore daily bilingual Panchang in English and Hindi, gift sacred blessings, and track your booking status.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-cream font-sans text-brown antialiased">
         <Providers>{children}</Providers>
