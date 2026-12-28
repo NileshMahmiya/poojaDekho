@@ -110,4 +110,4 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 
 ## 11. Workflow Checklist for Every Task
 **Before starting:** Read `PROJECT_CONTEXT.md` → relevant `docs/*.md` → inspect affected source files.  
-**After completing:** Update `PROJECT_CONTEXT.md`, `docs/DEVELOPMENT_LOG.md`, `CHANGELOG.md` (when applicable), `docs/API_DOCUMENTATION.md` (if API changed), `docs/SYSTEM_ARCHITECTURE.md` (if architecture changed), and `docs/DEVELOPMENT_ROADMAP.md`.
+**After completing:** Update `PROJECT_CONTEXT.md`, `docs/DEVELOPMENT_LOG.md`, `CHANGELOG.md` (when applicable), `docs/API_DOCUMENTATION.md` (if API changed), `docs/SYSTEM_ARCHITECTURE.md` (if architecture changed), and `docs/DEVELOPMENT_ROADMAP.md`. **Then commit locally and push to GitHub (`origin main`) once remote is configured.**
