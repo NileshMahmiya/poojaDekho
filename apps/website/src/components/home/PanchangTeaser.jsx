@@ -13,6 +13,35 @@ import {
   panchangService,
 } from "@/services/panchang.service";
 
+const VARA_NAMES = [
+  "Ravivara (Sun)",
+  "Somavara (Mon)",
+  "Mangalavara (Tue)",
+  "Budhavara (Wed)",
+  "Guruvara (Thu)",
+  "Shukravara (Fri)",
+  "Shanivara (Sat)",
+];
+
+const formatVara = (vara) => {
+  if (typeof vara === "number" && VARA_NAMES[vara]) return VARA_NAMES[vara];
+  if (typeof vara === "string" && vara.trim()) return vara;
+  if (vara && typeof vara === "object" && vara.name) return vara.name;
+  return "—";
+};
+
+const formatPanchangValue = (value) => {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (typeof value === "object") {
+    if (value.name) {
+      return value.isAdhika ? `Adhika ${value.name}` : value.name;
+    }
+    return "—";
+  }
+  return "—";
+};
+
 function PanchangCell({ label, value }) {
   return (
     <div className="border-t border-gold/30 pt-3.5">
@@ -20,7 +49,7 @@ function PanchangCell({ label, value }) {
         {label}
       </dt>
       <dd className="mt-1 font-display text-xl font-semibold text-brown">
-        {value || "—"}
+        {formatPanchangValue(value)}
       </dd>
     </div>
   );
@@ -61,15 +90,18 @@ export function PanchangTeaser() {
   }, [locationObj]);
 
   const now = new Date();
-  const dayNumber = new Intl.DateTimeFormat("en-IN", { day: "2-digit" }).format(
-    now
-  );
-  const weekday = new Intl.DateTimeFormat("en-IN", { weekday: "long" }).format(
-    now
-  );
+  const dayNumber = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    timeZone: "Asia/Kolkata",
+  }).format(now);
+  const weekday = new Intl.DateTimeFormat("en-IN", {
+    weekday: "long",
+    timeZone: "Asia/Kolkata",
+  }).format(now);
   const monthYear = new Intl.DateTimeFormat("en-IN", {
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Kolkata",
   }).format(now);
 
   const firstTithi = panchang?.tithi?.[0]?.name;
@@ -94,13 +126,22 @@ export function PanchangTeaser() {
                 <p className="mt-4 text-[11px] tracking-[0.24em] text-gold-light uppercase">
                   Dainik Panchang
                 </p>
-                <p className="mt-3 font-display text-7xl leading-none font-normal text-cream">
+                <p
+                  suppressHydrationWarning
+                  className="mt-3 font-display text-7xl leading-none font-normal text-cream"
+                >
                   {dayNumber}
                 </p>
-                <p className="mt-2 font-display text-2xl font-medium text-gold-light">
+                <p
+                  suppressHydrationWarning
+                  className="mt-2 font-display text-2xl font-medium text-gold-light"
+                >
                   {monthYear}
                 </p>
-                <p className="mt-1 text-xs tracking-[0.14em] text-cream/75 uppercase">
+                <p
+                  suppressHydrationWarning
+                  className="mt-1 text-xs tracking-[0.14em] text-cream/75 uppercase"
+                >
                   {weekday}
                 </p>
                 <LotusDivider tone="light" className="my-5" />
@@ -162,7 +203,7 @@ export function PanchangTeaser() {
               ) : (
                 <>
                   <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
-                    <PanchangCell label="Vara (Day)" value={panchang.vara} />
+                    <PanchangCell label="Vara (Day)" value={formatVara(panchang.vara)} />
                     <PanchangCell label="Tithi" value={firstTithi} />
                     <PanchangCell label="Nakshatra" value={firstNakshatra} />
                     <PanchangCell label="Paksha" value={panchang.paksha} />

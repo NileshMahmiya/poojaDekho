@@ -143,24 +143,18 @@ export function MandalaWatermark({ className = "" }) {
       <circle cx="200" cy="200" r="118" stroke="currentColor" strokeWidth="0.8" />
       <circle cx="200" cy="200" r="76" stroke="currentColor" strokeWidth="0.8" />
       <circle cx="200" cy="200" r="32" stroke="currentColor" strokeWidth="0.8" />
-      {Array.from({ length: 12 }).map((_, i) => {
-        const angle = (i * 30 * Math.PI) / 180;
-        const x1 = 200 + Math.cos(angle) * 32;
-        const y1 = 200 + Math.sin(angle) * 32;
-        const x2 = 200 + Math.cos(angle) * 185;
-        const y2 = 200 + Math.sin(angle) * 185;
-        return (
-          <line
-            key={i}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke="currentColor"
-            strokeWidth="0.6"
-          />
-        );
-      })}
+      {Array.from({ length: 12 }).map((_, i) => (
+        <line
+          key={i}
+          x1="200"
+          y1="168"
+          x2="200"
+          y2="15"
+          stroke="currentColor"
+          strokeWidth="0.6"
+          transform={`rotate(${i * 30} 200 200)`}
+        />
+      ))}
       {Array.from({ length: 12 }).map((_, i) => (
         <ellipse
           key={`p-${i}`}
