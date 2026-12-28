@@ -8,7 +8,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000
 const SERVER_URL = "http://localhost:8000";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>🕉️ Divine</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>🕉️ Divine</text></svg>";
 
 const getMediaUrl = (filePath) => {
   if (!filePath) return "";
@@ -109,20 +109,20 @@ const TrackBooking = () => {
     <div className="track-booking-page">
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-border: #d4af37;
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-border: #b58a3b;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .track-booking-page {
           min-height: 100vh;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
-          font-family: 'Poppins', sans-serif;
+          font-family: DM Sans, sans-serif;
           display: flex;
           flex-direction: column;
         }
@@ -133,7 +133,7 @@ const TrackBooking = () => {
         }
 
         .tb-header h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.3rem;
           margin-bottom: 0.5rem;
@@ -151,7 +151,7 @@ const TrackBooking = () => {
           border: 1px solid var(--gold-border);
           border-radius: 16px;
           padding: 1.8rem;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
           width: 90%;
         }
 
@@ -165,7 +165,7 @@ const TrackBooking = () => {
           flex: 1;
           min-width: 200px;
           padding: 0.75rem 1rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           border-radius: 8px;
           color: #fff;
@@ -180,10 +180,10 @@ const TrackBooking = () => {
 
         .tb-btn {
           padding: 0.75rem 1.8rem;
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #d97706 100%);
+          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
           border: 1px solid var(--gold-bright);
-          color: #2b0006;
-          font-family: 'Cinzel', serif;
+          color: #f8eed8;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-weight: 800;
           border-radius: 8px;
           cursor: pointer;
@@ -211,12 +211,12 @@ const TrackBooking = () => {
           border: 1px solid var(--gold-border);
           border-radius: 16px;
           padding: 2rem;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
         }
 
         /* TOP STATUS BANNER */
         .status-header-banner {
-          background: rgba(20, 0, 4, 0.7);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.3);
           border-radius: 12px;
           padding: 1rem 1.2rem;
@@ -246,20 +246,20 @@ const TrackBooking = () => {
 
         .status-badge.success {
           background: rgba(74, 222, 128, 0.18);
-          color: #4ade80;
-          border: 1px solid #4ade80;
+          color: #2f6b48;
+          border: 1px solid #2f6b48;
         }
 
         .status-badge.danger {
           background: rgba(239, 68, 68, 0.18);
-          color: #f87171;
-          border: 1px solid #f87171;
+          color: #9b2c2c;
+          border: 1px solid #9b2c2c;
         }
 
         .status-badge.warning {
           background: rgba(251, 191, 36, 0.18);
-          color: #fbbf24;
-          border: 1px solid #fbbf24;
+          color: #c46a24;
+          border: 1px solid #c46a24;
         }
 
         /* POOJA TITLE & THUMBNAIL */
@@ -278,7 +278,7 @@ const TrackBooking = () => {
           height: 90px;
           border-radius: 12px;
           overflow: hidden;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           flex-shrink: 0;
         }
@@ -290,7 +290,7 @@ const TrackBooking = () => {
         }
 
         .pooja-details-text h2 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.5rem;
           margin: 0 0 0.4rem 0;
@@ -310,7 +310,7 @@ const TrackBooking = () => {
         }
 
         .bc-detail-box {
-          background: rgba(15, 0, 3, 0.6);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.18);
           border-radius: 10px;
           padding: 1.1rem;
@@ -331,7 +331,7 @@ const TrackBooking = () => {
         }
 
         .price-text {
-          color: #4ade80;
+          color: #2f6b48;
           font-size: 1.2rem;
           font-weight: 800;
         }
@@ -344,8 +344,8 @@ const TrackBooking = () => {
         }
 
         .tb-loading { color: var(--gold-bright); font-size: 1.1rem; }
-        .tb-error { background: rgba(239, 68, 68, 0.1); border: 1px solid #f87171; color: #f87171; }
-        .tb-empty { background: rgba(20, 0, 4, 0.6); border: 1px dashed var(--gold-border); color: var(--text-gold); }
+        .tb-error { background: rgba(239, 68, 68, 0.1); border: 1px solid #9b2c2c; color: #9b2c2c; }
+        .tb-empty { background: #fffdf7; border: 1px dashed var(--gold-border); color: var(--text-gold); }
       `}</style>
 
       <Navbar />

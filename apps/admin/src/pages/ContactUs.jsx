@@ -64,23 +64,23 @@ const ContactUs = () => {
       {/* Embedded Component CSS */}
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --deep-dark: #1a0004;
-          --saffron-orange: #d97706;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-light: #fef3c7;
-          --gold-border: #d4af37;
-          --card-bg: rgba(43, 0, 6, 0.85);
-          --card-bg-light: rgba(74, 0, 11, 0.6);
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --deep-dark: #fffdf7;
+          --saffron-orange: #c46a24;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-light: #f8eed8;
+          --gold-border: #b58a3b;
+          --card-bg: #fffdf7;
+          --card-bg-light: #f8eed8;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .contact-page-container {
-          font-family: 'Poppins', sans-serif;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          font-family: DM Sans, sans-serif;
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
           min-height: 100vh;
           line-height: 1.6;
@@ -93,7 +93,7 @@ const ContactUs = () => {
         }
 
         .page-header h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.5rem;
         }
@@ -134,7 +134,7 @@ const ContactUs = () => {
           border: 2px solid var(--gold-border);
           border-radius: 16px;
           padding: 2.2rem;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
           display: flex;
           flex-direction: column;
           gap: 1.5rem;
@@ -160,7 +160,7 @@ const ContactUs = () => {
         }
 
         .contact-text h4 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.05rem;
         }
@@ -178,7 +178,7 @@ const ContactUs = () => {
         }
 
         .why-consult-box h3 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.1rem;
           margin-bottom: 0.8rem;
@@ -204,11 +204,11 @@ const ContactUs = () => {
           border: 2px solid var(--gold-border);
           border-radius: 16px;
           padding: 2.5rem;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
         }
 
         .contact-form-card h2 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.5rem;
           margin-bottom: 1.5rem;
@@ -230,12 +230,12 @@ const ContactUs = () => {
         .input-container select {
           width: 100%;
           padding: 0.75rem 1rem;
-          background-color: rgba(20, 0, 4, 0.6);
+          background-color: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.4);
           border-radius: 8px;
           color: var(--text-light);
           font-size: 0.95rem;
-          font-family: 'Poppins', sans-serif;
+          font-family: DM Sans, sans-serif;
           transition: all 0.3s ease;
           outline: none;
         }
@@ -259,8 +259,8 @@ const ContactUs = () => {
           background: linear-gradient(135deg, var(--saffron-gold) 0%, var(--saffron-orange) 100%);
           border: 1px solid var(--gold-bright);
           border-radius: 8px;
-          color: #2b0006;
-          font-family: 'Cinzel', serif;
+          color: #f8eed8;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-size: 1rem;
           font-weight: 700;
           letter-spacing: 1px;
@@ -288,14 +288,14 @@ const ContactUs = () => {
 
         .alert-box.success {
           background: rgba(74, 222, 128, 0.15);
-          border: 1px solid #4ade80;
-          color: #4ade80;
+          border: 1px solid #2f6b48;
+          color: #2f6b48;
         }
 
         .alert-box.error {
           background: rgba(239, 68, 68, 0.15);
-          border: 1px solid #f87171;
-          color: #fca5a5;
+          border: 1px solid #9b2c2c;
+          color: #9b2c2c;
         }
 
         /* Footer */
@@ -315,7 +315,7 @@ const ContactUs = () => {
         }
 
         .footer-col h3 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.1rem;
           margin-bottom: 1rem;
@@ -516,7 +516,7 @@ const ContactUs = () => {
       <footer className="contact-footer">
         <div className="footer-grid">
           <div className="footer-col">
-            <h3>Divine Pooja</h3>
+            <h3>PoojaDekho</h3>
             <p style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>
               Your trusted platform for authentic Vedic rituals, certified pandits, and pure samagri delivery.
             </p>
@@ -542,7 +542,7 @@ const ContactUs = () => {
           </div>
         </div>
         <div className="footer-bottom">
-          &copy; {new Date().getFullYear()} Divine Pooja Services. All Rights Reserved.
+          &copy; {new Date().getFullYear()} PoojaDekho Services. All Rights Reserved.
         </div>
       </footer>
     </div>

@@ -7,7 +7,7 @@ const SERVER_URL = "http://localhost:8000";
 
 // Fallback SVG image in case an image is missing or fails to load
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>🕉️ No Image</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>🕉️ No Image</text></svg>";
 
 /**
  * Converts relative backend file paths into absolute frontend URLs
@@ -375,7 +375,7 @@ const AddPooja = () => {
           }}
         >
           <div>
-            <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.8rem" }}>
+            <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.8rem" }}>
               🪔 Manage Pooja Details
             </h1>
             <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", marginTop: "0.2rem" }}>
@@ -418,7 +418,7 @@ const AddPooja = () => {
             <div
               style={{
                 display: "flex",
-                background: "rgba(20, 0, 4, 0.7)",
+                background: "#fffdf7",
                 border: "1px solid var(--gold-border)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -429,7 +429,7 @@ const AddPooja = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -443,7 +443,7 @@ const AddPooja = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -468,7 +468,7 @@ const AddPooja = () => {
           /* Empty State */
           <div style={{ textAlign: "center", padding: "4rem 1rem" }}>
             <div style={{ fontSize: "3.5rem", marginBottom: "0.8rem" }}>🪔</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "0.4rem" }}>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "0.4rem" }}>
               No Poojas Found
             </h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>
@@ -513,7 +513,7 @@ const AddPooja = () => {
                           style={{
                             width: "48px",
                             height: "48px",
-                            background: "#1a0004",
+                            background: "#fffdf7",
                             borderRadius: "6px",
                             border: "1px solid var(--gold-border)",
                             overflow: "hidden",
@@ -551,7 +551,7 @@ const AddPooja = () => {
                           {pooja.poojaCategory?.categoryName || "N/A"}
                         </span>
                       </td>
-                      <td style={{ fontWeight: "700", color: "#4ade80" }}>
+                      <td style={{ fontWeight: "700", color: "#2f6b48" }}>
                         ₹{pooja.price}
                       </td>
                       <td style={{ maxWidth: "250px", whiteSpace: "normal", wordBreak: "break-word" }}>
@@ -605,7 +605,7 @@ const AddPooja = () => {
                   onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-4px)")}
                   onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 >
-                  <div style={{ height: "180px", background: "#1a0004", overflow: "hidden", position: "relative" }}>
+                  <div style={{ height: "180px", background: "#fffdf7", overflow: "hidden", position: "relative" }}>
                     <img
                       src={thumbUrl || FALLBACK_IMAGE}
                       alt={pooja.title}
@@ -620,7 +620,7 @@ const AddPooja = () => {
                         position: "absolute",
                         top: "10px",
                         right: "10px",
-                        background: "rgba(0, 0, 0, 0.8)",
+                        background: "rgba(71, 45, 34, 0.42)",
                         color: "var(--gold-bright)",
                         border: "1px solid var(--gold-border)",
                         padding: "0.2rem 0.6rem",
@@ -649,7 +649,7 @@ const AddPooja = () => {
                           {pooja.poojaCategory?.categoryName || "Uncategorized"}
                         </span>
                       </div>
-                      <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
+                      <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
                         {pooja.title}
                       </h3>
                       <p
@@ -707,7 +707,7 @@ const AddPooja = () => {
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 border: "1px solid var(--gold-border)",
-                background: pagination.currentPage === 1 ? "rgba(255,255,255,0.05)" : "rgba(20, 0, 4, 0.8)",
+                background: pagination.currentPage === 1 ? "rgba(255,255,255,0.05)" : "#fffdf7",
                 color: pagination.currentPage === 1 ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === 1 ? "not-allowed" : "pointer",
                 fontSize: "0.85rem",
@@ -724,8 +724,8 @@ const AddPooja = () => {
                   padding: "0.5rem 0.9rem",
                   borderRadius: "6px",
                   border: "1px solid var(--gold-border)",
-                  background: p === pagination.currentPage ? "var(--gold-bright)" : "rgba(20, 0, 4, 0.8)",
-                  color: p === pagination.currentPage ? "#2b0006" : "var(--text-gold)",
+                  background: p === pagination.currentPage ? "var(--gold-bright)" : "#fffdf7",
+                  color: p === pagination.currentPage ? "#f8eed8" : "var(--text-gold)",
                   fontWeight: p === pagination.currentPage ? "700" : "500",
                   cursor: "pointer",
                   fontSize: "0.85rem",
@@ -742,7 +742,7 @@ const AddPooja = () => {
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 border: "1px solid var(--gold-border)",
-                background: pagination.currentPage === pagination.totalPages ? "rgba(255,255,255,0.05)" : "rgba(20, 0, 4, 0.8)",
+                background: pagination.currentPage === pagination.totalPages ? "rgba(255,255,255,0.05)" : "#fffdf7",
                 color: pagination.currentPage === pagination.totalPages ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === pagination.totalPages ? "not-allowed" : "pointer",
                 fontSize: "0.85rem",
@@ -760,7 +760,7 @@ const AddPooja = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.85)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2500, padding: "1rem",
@@ -774,7 +774,7 @@ const AddPooja = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "700px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.9)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
               maxHeight: "90vh",
               overflowY: "auto",
             }}
@@ -802,11 +802,11 @@ const AddPooja = () => {
               </button>
             </div>
 
-            <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.8rem", marginBottom: "0.5rem" }}>
+            <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.8rem", marginBottom: "0.5rem" }}>
               {viewingPooja.title}
             </h2>
 
-            <div style={{ fontSize: "1.4rem", fontWeight: "700", color: "#4ade80", marginBottom: "1.5rem" }}>
+            <div style={{ fontSize: "1.4rem", fontWeight: "700", color: "#2f6b48", marginBottom: "1.5rem" }}>
               Price: ₹{viewingPooja.price}
             </div>
 
@@ -815,7 +815,7 @@ const AddPooja = () => {
               <label style={{ fontSize: "0.85rem", color: "var(--text-gold)", display: "block", marginBottom: "0.4rem" }}>
                 Main Thumbnail Image:
               </label>
-              <div style={{ height: "200px", background: "#1a0004", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--gold-border)" }}>
+              <div style={{ height: "200px", background: "#fffdf7", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--gold-border)" }}>
                 <img
                   src={getMediaUrl(viewingPooja.poojaThumbnail) || FALLBACK_IMAGE}
                   alt={viewingPooja.title}
@@ -829,7 +829,7 @@ const AddPooja = () => {
               <label style={{ fontSize: "0.85rem", color: "var(--text-gold)", display: "block", marginBottom: "0.4rem" }}>
                 Description:
               </label>
-              <p style={{ color: "#fff", fontSize: "0.95rem", lineHeight: "1.6", background: "rgba(20, 0, 4, 0.8)", padding: "1rem", borderRadius: "8px", border: "1px solid var(--gold-border)", whiteSpace: "pre-line" }}>
+              <p style={{ color: "#472d22", fontSize: "0.95rem", lineHeight: "1.6", background: "#fffdf7", padding: "1rem", borderRadius: "8px", border: "1px solid var(--gold-border)", whiteSpace: "pre-line" }}>
                 {viewingPooja.poojaDescription}
               </p>
             </div>
@@ -840,7 +840,7 @@ const AddPooja = () => {
                 <label style={{ fontSize: "0.85rem", color: "var(--text-gold)", display: "block", marginBottom: "0.4rem" }}>
                   Category Details:
                 </label>
-                <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", lineHeight: "1.5", background: "rgba(20, 0, 4, 0.4)", padding: "0.8rem", borderRadius: "8px", border: "1px dashed var(--gold-border)" }}>
+                <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", lineHeight: "1.5", background: "#fffdf7", padding: "0.8rem", borderRadius: "8px", border: "1px dashed var(--gold-border)" }}>
                   {viewingPooja.poojaCategory.description}
                 </p>
               </div>
@@ -854,7 +854,7 @@ const AddPooja = () => {
                 </label>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: "0.6rem" }}>
                   {viewingPooja.poojaPhotos.map((photoPath, idx) => (
-                    <div key={idx} style={{ height: "90px", borderRadius: "6px", overflow: "hidden", border: "1px solid var(--gold-border)", background: "#1a0004" }}>
+                    <div key={idx} style={{ height: "90px", borderRadius: "6px", overflow: "hidden", border: "1px solid var(--gold-border)", background: "#fffdf7" }}>
                       <img
                         src={getMediaUrl(photoPath)}
                         alt={`Gallery ${idx + 1}`}
@@ -897,7 +897,7 @@ const AddPooja = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -911,7 +911,7 @@ const AddPooja = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "600px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
               maxHeight: "90vh",
               overflowY: "auto",
             }}
@@ -960,7 +960,7 @@ const AddPooja = () => {
                   style={{
                     width: "100%",
                     padding: "0.75rem",
-                    background: "rgba(20, 0, 4, 0.8)",
+                    background: "#fffdf7",
                     border: "1px solid var(--gold-border)",
                     borderRadius: "8px",
                     color: selectedCategoryObject ? "var(--gold-bright)" : "#9c8b72",
@@ -985,7 +985,7 @@ const AddPooja = () => {
                       background: "#1f0005",
                       border: "1.5px solid var(--gold-border)",
                       borderRadius: "8px",
-                      boxShadow: "0 10px 30px rgba(0, 0, 0, 0.9)",
+                      boxShadow: "0 10px 30px rgba(71, 45, 34, 0.42)",
                       zIndex: 3000,
                       padding: "0.5rem",
                     }}
@@ -999,10 +999,10 @@ const AddPooja = () => {
                       style={{
                         width: "100%",
                         padding: "0.5rem 0.75rem",
-                        background: "rgba(0, 0, 0, 0.5)",
+                        background: "rgba(71, 45, 34, 0.42)",
                         border: "1px solid var(--gold-border)",
                         borderRadius: "6px",
-                        color: "#fff",
+                        color: "#472d22",
                         fontSize: "0.85rem",
                         marginBottom: "0.5rem",
                         outline: "none",
@@ -1036,7 +1036,7 @@ const AddPooja = () => {
                               padding: "0.6rem 0.8rem",
                               borderRadius: "6px",
                               background: poojaCategory === cat._id ? "var(--saffron-gold)" : "transparent",
-                              color: poojaCategory === cat._id ? "#2b0006" : "var(--text-gold)",
+                              color: poojaCategory === cat._id ? "#f8eed8" : "var(--text-gold)",
                               fontWeight: poojaCategory === cat._id ? "700" : "500",
                               cursor: "pointer",
                               fontSize: "0.9rem",
@@ -1092,7 +1092,7 @@ const AddPooja = () => {
                         marginTop: "0.8rem",
                         width: "100%",
                         height: "120px",
-                        background: "#1a0004",
+                        background: "#fffdf7",
                         border: "1px solid var(--gold-border)",
                         borderRadius: "8px",
                         overflow: "hidden",
@@ -1133,7 +1133,7 @@ const AddPooja = () => {
                         gap: "0.4rem",
                         overflowX: "auto",
                         padding: "4px",
-                        background: "#1a0004",
+                        background: "#fffdf7",
                         border: "1px solid var(--gold-border)",
                         borderRadius: "8px",
                         height: "120px",
@@ -1179,7 +1179,7 @@ const AddPooja = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -1193,13 +1193,13 @@ const AddPooja = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "450px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
               textAlign: "center",
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: "3rem", marginBottom: "0.5rem" }}>🗑️</div>
-            <h2 style={{ fontFamily: "Cinzel, serif", color: "#fca5a5", marginBottom: "0.8rem" }}>
+            <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "#9b2c2c", marginBottom: "0.8rem" }}>
               Confirm Deletion
             </h2>
             <p style={{ color: "var(--text-gold)", fontSize: "0.95rem", marginBottom: "1.8rem" }}>
@@ -1225,7 +1225,7 @@ const AddPooja = () => {
                 style={{
                   padding: "0.65rem 1.5rem",
                   background: "var(--danger-red)",
-                  color: "#fff",
+                  color: "#472d22",
                   border: "none",
                   borderRadius: "8px",
                   fontWeight: "600",
@@ -1245,7 +1245,7 @@ const AddPooja = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 3000, padding: "1rem",
@@ -1259,7 +1259,7 @@ const AddPooja = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "420px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.9)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
               textAlign: "center",
             }}
             onClick={(e) => e.stopPropagation()}
@@ -1269,8 +1269,8 @@ const AddPooja = () => {
             </div>
             <h2
               style={{
-                fontFamily: "Cinzel, serif",
-                color: feedbackModal.type === "error" ? "#fca5a5" : "var(--gold-bright)",
+                fontFamily: "Cormorant Garamond, Georgia, serif",
+                color: feedbackModal.type === "error" ? "#9b2c2c" : "var(--gold-bright)",
                 marginBottom: "0.8rem",
               }}
             >

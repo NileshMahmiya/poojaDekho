@@ -202,13 +202,13 @@ const ManageInquiries = () => {
           font-weight: 800;
           display: inline-block;
         }
-        .status-badge.success { background: rgba(74, 222, 128, 0.18); color: #4ade80; border: 1px solid #4ade80; }
-        .status-badge.info { background: rgba(96, 165, 250, 0.18); color: #60a5fa; border: 1px solid #60a5fa; }
-        .status-badge.warning { background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid #fbbf24; }
+        .status-badge.success { background: rgba(74, 222, 128, 0.18); color: #2f6b48; border: 1px solid #2f6b48; }
+        .status-badge.info { background: rgba(96, 165, 250, 0.18); color: #c46a24; border: 1px solid #c46a24; }
+        .status-badge.warning { background: rgba(251, 191, 36, 0.18); color: #c46a24; border: 1px solid #c46a24; }
 
         .filter-btn {
           padding: 0.45rem 1rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.3);
           color: var(--text-gold);
           border-radius: 20px;
@@ -218,14 +218,14 @@ const ManageInquiries = () => {
           text-transform: capitalize;
         }
         .filter-btn.active, .filter-btn:hover {
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #d97706 100%);
+          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
           border-color: var(--gold-bright);
-          color: #2b0006;
+          color: #f8eed8;
           font-weight: 700;
         }
         .status-select {
           padding: 0.35rem 0.6rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           color: var(--gold-bright);
           border-radius: 6px;
@@ -261,7 +261,7 @@ const ManageInquiries = () => {
           <div>
             <h1
               style={{
-                fontFamily: "Cinzel, serif",
+                fontFamily: "Cormorant Garamond, Georgia, serif",
                 color: "var(--gold-bright)",
                 fontSize: "1.8rem",
               }}
@@ -338,7 +338,7 @@ const ManageInquiries = () => {
             <div
               style={{
                 display: "flex",
-                background: "rgba(20, 0, 4, 0.7)",
+                background: "#fffdf7",
                 border: "1px solid var(--gold-border)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -349,7 +349,7 @@ const ManageInquiries = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -363,7 +363,7 @@ const ManageInquiries = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -382,8 +382,8 @@ const ManageInquiries = () => {
         <div
           style={{
             background: "rgba(74, 222, 128, 0.15)",
-            color: "#4ade80",
-            border: "1px solid #4ade80",
+            color: "#2f6b48",
+            border: "1px solid #2f6b48",
             padding: "0.8rem 1.2rem",
             borderRadius: "8px",
             marginBottom: "1.2rem",
@@ -397,7 +397,7 @@ const ManageInquiries = () => {
           style={{
             background: "rgba(220, 38, 38, 0.2)",
             border: "1px solid var(--danger-red)",
-            color: "#fca5a5",
+            color: "#9b2c2c",
             padding: "0.8rem 1.2rem",
             borderRadius: "8px",
             marginBottom: "1.2rem",
@@ -425,7 +425,7 @@ const ManageInquiries = () => {
             <div style={{ fontSize: "3.5rem", marginBottom: "0.8rem" }}>📞</div>
             <h3
               style={{
-                fontFamily: "Cinzel, serif",
+                fontFamily: "Cormorant Garamond, Georgia, serif",
                 color: "var(--gold-bright)",
                 fontSize: "1.4rem",
                 marginBottom: "0.4rem",
@@ -493,7 +493,7 @@ const ManageInquiries = () => {
                         style={{
                           maxWidth: "240px",
                           fontSize: "0.85rem",
-                          color: "#fff",
+                          color: "#472d22",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -514,7 +514,7 @@ const ManageInquiries = () => {
                             <span
                               style={{
                                 fontSize: "0.75rem",
-                                color: "#9ca3af",
+                                color: "#7c5e4e",
                                 fontStyle: "italic",
                               }}
                             >
@@ -595,7 +595,7 @@ const ManageInquiries = () => {
                     >
                       <h3
                         style={{
-                          fontFamily: "Cinzel, serif",
+                          fontFamily: "Cormorant Garamond, Georgia, serif",
                           color: "var(--gold-bright)",
                           fontSize: "1.1rem",
                           margin: 0,
@@ -623,12 +623,12 @@ const ManageInquiries = () => {
 
                     <div
                       style={{
-                        background: "rgba(10, 0, 3, 0.6)",
+                        background: "#fffdf7",
                         padding: "0.8rem",
                         borderRadius: "8px",
                         fontSize: "0.85rem",
                         lineHeight: "1.5",
-                        color: "#fff",
+                        color: "#472d22",
                         maxHeight: "90px",
                         overflowY: "auto",
                       }}
@@ -648,7 +648,7 @@ const ManageInquiries = () => {
                     }}
                   >
                     {isLocked ? (
-                      <span style={{ fontSize: "0.75rem", color: "#9ca3af" }}>
+                      <span style={{ fontSize: "0.75rem", color: "#7c5e4e" }}>
                         🔒 Resolved
                       </span>
                     ) : (
@@ -707,7 +707,7 @@ const ManageInquiries = () => {
                 background:
                   pagination.currentPage === 1
                     ? "rgba(255,255,255,0.05)"
-                    : "rgba(20, 0, 4, 0.8)",
+                    : "#fffdf7",
                 color:
                   pagination.currentPage === 1 ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === 1 ? "not-allowed" : "pointer",
@@ -729,10 +729,10 @@ const ManageInquiries = () => {
                     background:
                       p === pagination.currentPage
                         ? "var(--gold-bright)"
-                        : "rgba(20, 0, 4, 0.8)",
+                        : "#fffdf7",
                     color:
                       p === pagination.currentPage
-                        ? "#2b0006"
+                        ? "#f8eed8"
                         : "var(--text-gold)",
                     fontWeight: p === pagination.currentPage ? "700" : "500",
                     cursor: "pointer",
@@ -754,7 +754,7 @@ const ManageInquiries = () => {
                 background:
                   pagination.currentPage === pagination.totalPages
                     ? "rgba(255,255,255,0.05)"
-                    : "rgba(20, 0, 4, 0.8)",
+                    : "#fffdf7",
                 color:
                   pagination.currentPage === pagination.totalPages
                     ? "#666"
@@ -781,7 +781,7 @@ const ManageInquiries = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: "rgba(0, 0, 0, 0.85)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(5px)",
             display: "flex",
             alignItems: "center",
@@ -799,7 +799,7 @@ const ManageInquiries = () => {
               width: "100%",
               maxWidth: "560px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -816,7 +816,7 @@ const ManageInquiries = () => {
               <div>
                 <h2
                   style={{
-                    fontFamily: "Cinzel, serif",
+                    fontFamily: "Cormorant Garamond, Georgia, serif",
                     color: "var(--gold-bright)",
                     fontSize: "1.3rem",
                     margin: 0,
@@ -837,7 +837,7 @@ const ManageInquiries = () => {
                 gridTemplateColumns: "1fr 1fr",
                 gap: "0.8rem",
                 marginBottom: "1.2rem",
-                background: "rgba(10, 0, 3, 0.6)",
+                background: "#fffdf7",
                 padding: "1rem",
                 borderRadius: "10px",
                 border: "1px solid rgba(212, 175, 55, 0.2)",
@@ -850,7 +850,7 @@ const ManageInquiries = () => {
                 <a
                   href={`tel:${selectedInquiry.mobile}`}
                   style={{
-                    color: "#4ade80",
+                    color: "#2f6b48",
                     fontWeight: "600",
                     textDecoration: "none",
                     fontSize: "0.95rem",
@@ -883,7 +883,7 @@ const ManageInquiries = () => {
                   <div style={{ fontSize: "0.75rem", color: "var(--text-gold)" }}>
                     Received Date
                   </div>
-                  <div style={{ color: "#fff", fontSize: "0.88rem" }}>
+                  <div style={{ color: "#472d22", fontSize: "0.88rem" }}>
                     🗓️{" "}
                     {new Date(selectedInquiry.createdAt).toLocaleString("en-IN", {
                       dateStyle: "medium",
@@ -907,11 +907,11 @@ const ManageInquiries = () => {
               </div>
               <div
                 style={{
-                  background: "rgba(15, 0, 3, 0.8)",
+                  background: "#fffdf7",
                   border: "1px solid var(--gold-border)",
                   borderRadius: "8px",
                   padding: "1rem",
-                  color: "#fff",
+                  color: "#472d22",
                   lineHeight: "1.6",
                   fontSize: "0.92rem",
                   maxHeight: "180px",
@@ -935,8 +935,8 @@ const ManageInquiries = () => {
                   style={{
                     padding: "0.5rem 1rem",
                     background: "rgba(74, 222, 128, 0.2)",
-                    border: "1px solid #4ade80",
-                    color: "#4ade80",
+                    border: "1px solid #2f6b48",
+                    color: "#2f6b48",
                     borderRadius: "6px",
                     textDecoration: "none",
                     fontSize: "0.85rem",

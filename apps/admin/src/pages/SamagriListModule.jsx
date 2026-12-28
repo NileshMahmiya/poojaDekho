@@ -176,20 +176,20 @@ export const AddSamagriList = () => {
   };
 
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "1rem 0", color: "#fff" }}>
+    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "1rem 0", color: "#472d22" }}>
       <style>{`
         .form-card {
           background: rgba(31, 2, 6, 0.9);
-          border: 1px solid var(--gold-border, #d4af37);
+          border: 1px solid var(--gold-border, #b58a3b);
           border-radius: 16px;
           padding: 2rem;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
         }
         .form-input {
           width: 100%;
           padding: 0.75rem 1rem;
-          background: rgba(10, 0, 3, 0.8);
-          border: 1px solid var(--gold-border, #d4af37);
+          background: #fffdf7;
+          border: 1px solid var(--gold-border, #b58a3b);
           border-radius: 8px;
           color: #fff;
           font-size: 0.95rem;
@@ -197,7 +197,7 @@ export const AddSamagriList = () => {
           margin-top: 0.3rem;
         }
         .header-section-box {
-          background: rgba(15, 0, 3, 0.7);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.3);
           border-radius: 12px;
           padding: 1.5rem;
@@ -220,31 +220,31 @@ export const AddSamagriList = () => {
           font-size: 0.8rem;
           cursor: pointer;
           border: 1px solid rgba(212, 175, 55, 0.3);
-          background: rgba(30, 0, 6, 0.6);
-          color: var(--text-gold, #f3e5ab);
+          background: #fffdf7;
+          color: var(--text-gold, #5a3e31);
           transition: all 0.2s ease;
         }
         .item-chip.selected {
-          background: linear-gradient(135deg, #fbbf24, #d97706);
+          background: linear-gradient(135deg, #c46a24, #c46a24);
           color: #000;
           font-weight: 700;
-          border-color: #fbbf24;
+          border-color: #c46a24;
         }
         .btn-gold {
           padding: 0.75rem 1.8rem;
-          background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+          background: linear-gradient(135deg, #c46a24 0%, #c46a24 100%);
           border: none;
-          color: #2b0006;
+          color: #f8eed8;
           font-weight: 800;
           border-radius: 25px;
           cursor: pointer;
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
         }
         .btn-outline-gold {
           padding: 0.4rem 0.9rem;
           background: transparent;
-          border: 1px solid var(--gold-bright, #fbbf24);
-          color: var(--gold-bright, #fbbf24);
+          border: 1px solid var(--gold-bright, #c46a24);
+          color: var(--gold-bright, #c46a24);
           border-radius: 20px;
           font-size: 0.8rem;
           cursor: pointer;
@@ -253,7 +253,7 @@ export const AddSamagriList = () => {
       `}</style>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-        <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", fontSize: "1.8rem", margin: 0 }}>
+        <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright, #c46a24)", fontSize: "1.8rem", margin: 0 }}>
           🌿 Create Sacred Samagri List
         </h1>
         <button className="btn-outline-gold" onClick={() => navigate("/admin/samagri-lists")}>
@@ -261,12 +261,12 @@ export const AddSamagriList = () => {
         </button>
       </div>
 
-      {successMsg && <div style={{ background: "rgba(74, 222, 128, 0.15)", color: "#4ade80", border: "1px solid #4ade80", padding: "0.8rem", borderRadius: "8px", marginBottom: "1rem", textAlign: "center" }}>✓ {successMsg}</div>}
-      {errorMsg && <div style={{ background: "rgba(239, 68, 68, 0.15)", color: "#f87171", border: "1px solid #f87171", padding: "0.8rem", borderRadius: "8px", marginBottom: "1rem", textAlign: "center" }}>⚠️ {errorMsg}</div>}
+      {successMsg && <div style={{ background: "rgba(74, 222, 128, 0.15)", color: "#2f6b48", border: "1px solid #2f6b48", padding: "0.8rem", borderRadius: "8px", marginBottom: "1rem", textAlign: "center" }}>✓ {successMsg}</div>}
+      {errorMsg && <div style={{ background: "rgba(239, 68, 68, 0.15)", color: "#9b2c2c", border: "1px solid #9b2c2c", padding: "0.8rem", borderRadius: "8px", marginBottom: "1rem", textAlign: "center" }}>⚠️ {errorMsg}</div>}
 
       <form onSubmit={handleSubmitList} className="form-card">
         <div style={{ marginBottom: "1.2rem" }}>
-          <label style={{ color: "var(--gold-bright, #fbbf24)", fontSize: "0.85rem", fontWeight: 600 }}>
+          <label style={{ color: "var(--gold-bright, #c46a24)", fontSize: "0.85rem", fontWeight: 600 }}>
             Samagri List Title *
           </label>
           <input
@@ -280,7 +280,7 @@ export const AddSamagriList = () => {
         </div>
 
         <div style={{ marginBottom: "1.8rem" }}>
-          <label style={{ color: "var(--gold-bright, #fbbf24)", fontSize: "0.85rem", fontWeight: 600 }}>
+          <label style={{ color: "var(--gold-bright, #c46a24)", fontSize: "0.85rem", fontWeight: 600 }}>
             List Description *
           </label>
           <textarea
@@ -294,7 +294,7 @@ export const AddSamagriList = () => {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-          <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", margin: 0 }}>
+          <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright, #c46a24)", margin: 0 }}>
             📜 Sections & Samagri Items
           </h3>
           <button type="button" className="btn-outline-gold" onClick={handleAddHeader}>
@@ -306,7 +306,7 @@ export const AddSamagriList = () => {
           <div key={hIdx} className="header-section-box">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", marginBottom: "0.8rem" }}>
               <div style={{ flex: 1 }}>
-                <label style={{ color: "var(--text-gold, #f3e5ab)", fontSize: "0.8rem", fontWeight: 600 }}>
+                <label style={{ color: "var(--text-gold, #5a3e31)", fontSize: "0.8rem", fontWeight: 600 }}>
                   Section Header Title #{hIdx + 1}
                 </label>
                 <input
@@ -323,7 +323,7 @@ export const AddSamagriList = () => {
                 <button
                   type="button"
                   onClick={() => handleRemoveHeader(hIdx)}
-                  style={{ background: "transparent", border: "none", color: "#f87171", cursor: "pointer", fontSize: "1.2rem", marginTop: "1rem" }}
+                  style={{ background: "transparent", border: "none", color: "#9b2c2c", cursor: "pointer", fontSize: "1.2rem", marginTop: "1rem" }}
                   title="Remove Section"
                 >
                   ✕
@@ -332,7 +332,7 @@ export const AddSamagriList = () => {
             </div>
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "1rem" }}>
-              <span style={{ fontSize: "0.8rem", color: "var(--text-gold, #f3e5ab)" }}>
+              <span style={{ fontSize: "0.8rem", color: "var(--text-gold, #5a3e31)" }}>
                 Selected Items: <strong>{header.samagriItems.length}</strong>
               </span>
 
@@ -374,15 +374,15 @@ export const AddSamagriList = () => {
 
       {/* QUICK CREATE SAMAGRI ITEM MODAL */}
       {isModalOpen && (
-        <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.85)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 10000, padding: "1rem" }}>
-          <div style={{ background: "rgba(31, 2, 6, 0.98)", border: "1px solid var(--gold-border, #d4af37)", borderRadius: "16px", maxWidth: "450px", width: "100%", padding: "1.8rem" }}>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", margin: "0 0 1rem 0" }}>
+        <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(71, 45, 34, 0.42)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 10000, padding: "1rem" }}>
+          <div style={{ background: "rgba(31, 2, 6, 0.98)", border: "1px solid var(--gold-border, #b58a3b)", borderRadius: "16px", maxWidth: "450px", width: "100%", padding: "1.8rem" }}>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright, #c46a24)", margin: "0 0 1rem 0" }}>
               ✨ Quick Add Samagri Item
             </h3>
 
             <form onSubmit={handleCreateNewItem}>
               <div style={{ marginBottom: "0.8rem" }}>
-                <label style={{ fontSize: "0.8rem", color: "var(--text-gold, #f3e5ab)" }}>Item Name *</label>
+                <label style={{ fontSize: "0.8rem", color: "var(--text-gold, #5a3e31)" }}>Item Name *</label>
                 <input
                   type="text"
                   className="form-input"
@@ -395,7 +395,7 @@ export const AddSamagriList = () => {
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.8rem", marginBottom: "1.2rem" }}>
                 <div>
-                  <label style={{ fontSize: "0.8rem", color: "var(--text-gold, #f3e5ab)" }}>Quantity *</label>
+                  <label style={{ fontSize: "0.8rem", color: "var(--text-gold, #5a3e31)" }}>Quantity *</label>
                   <input
                     type="text"
                     className="form-input"
@@ -406,7 +406,7 @@ export const AddSamagriList = () => {
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: "0.8rem", color: "var(--text-gold, #f3e5ab)" }}>Unit Type *</label>
+                  <label style={{ fontSize: "0.8rem", color: "var(--text-gold, #5a3e31)" }}>Unit Type *</label>
                   <select
                     className="form-input"
                     value={newItemData.itemQtType}
@@ -426,7 +426,7 @@ export const AddSamagriList = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  style={{ background: "transparent", border: "1px solid rgba(212,175,55,0.4)", color: "#fff", padding: "0.6rem 1.2rem", borderRadius: "8px", cursor: "pointer" }}
+                  style={{ background: "transparent", border: "1px solid rgba(212,175,55,0.4)", color: "#472d22", padding: "0.6rem 1.2rem", borderRadius: "8px", cursor: "pointer" }}
                 >
                   Cancel
                 </button>
@@ -477,7 +477,7 @@ export const SamagriLists = () => {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%)", color: "#fff", display: "flex", flexDirection: "column" }}>
+    <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%)", color: "#472d22", display: "flex", flexDirection: "column" }}>
       <Navbar />
 
       <style>{`
@@ -495,7 +495,7 @@ export const SamagriLists = () => {
         }
         .sl-card {
           background: rgba(31, 2, 6, 0.85);
-          border: 1px solid var(--gold-border, #d4af37);
+          border: 1px solid var(--gold-border, #b58a3b);
           border-radius: 14px;
           padding: 1.5rem;
           cursor: pointer;
@@ -506,17 +506,17 @@ export const SamagriLists = () => {
         }
         .sl-card:hover {
           transform: translateY(-4px);
-          border-color: var(--gold-bright, #fbbf24);
+          border-color: var(--gold-bright, #c46a24);
           box-shadow: 0 8px 25px rgba(251, 191, 36, 0.2);
         }
         .sl-title {
-          font-family: 'Cinzel', serif;
-          color: var(--gold-bright, #fbbf24);
+          font-family: Cormorant Garamond, Georgia, serif;
+          color: var(--gold-bright, #c46a24);
           font-size: 1.25rem;
           margin: 0 0 0.5rem 0;
         }
         .sl-desc {
-          color: var(--text-gold, #f3e5ab);
+          color: var(--text-gold, #5a3e31);
           font-size: 0.88rem;
           line-height: 1.5;
           display: -webkit-box;
@@ -528,10 +528,10 @@ export const SamagriLists = () => {
 
       <div className="lists-container">
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", fontSize: "2.2rem", margin: "0 0 0.5rem 0" }}>
+          <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright, #c46a24)", fontSize: "2.2rem", margin: "0 0 0.5rem 0" }}>
             🌿 Vedic Samagri Lists
           </h1>
-          <p style={{ color: "var(--text-gold, #f3e5ab)", fontSize: "0.95rem" }}>
+          <p style={{ color: "var(--text-gold, #5a3e31)", fontSize: "0.95rem" }}>
             Explore complete samagri preparations and download ritual PDFs
           </p>
 
@@ -548,17 +548,17 @@ export const SamagriLists = () => {
               padding: "0.75rem 1.2rem",
               width: "100%",
               maxWidth: "500px",
-              background: "rgba(10, 0, 3, 0.8)",
-              border: "1px solid var(--gold-border, #d4af37)",
+              background: "#fffdf7",
+              border: "1px solid var(--gold-border, #b58a3b)",
               borderRadius: "25px",
-              color: "#fff",
+              color: "#472d22",
               outline: "none",
             }}
           />
         </div>
 
         {loading ? (
-          <div style={{ textAlign: "center", padding: "4rem", color: "var(--gold-bright, #fbbf24)" }}>
+          <div style={{ textAlign: "center", padding: "4rem", color: "var(--gold-bright, #c46a24)" }}>
             🪔 Loading sacred lists...
           </div>
         ) : lists.length > 0 ? (
@@ -575,10 +575,10 @@ export const SamagriLists = () => {
                     <p className="sl-desc">{item.samagriListDescription}</p>
                   </div>
                   <div style={{ marginTop: "1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px dashed rgba(212, 175, 55, 0.2)", paddingTop: "0.8rem" }}>
-                    <span style={{ fontSize: "0.78rem", color: "var(--gold-bright, #fbbf24)" }}>
+                    <span style={{ fontSize: "0.78rem", color: "var(--gold-bright, #c46a24)" }}>
                       {item.headers?.length || 0} Sections Included
                     </span>
-                    <span style={{ fontSize: "0.8rem", color: "#4ade80", fontWeight: "700" }}>
+                    <span style={{ fontSize: "0.8rem", color: "#2f6b48", fontWeight: "700" }}>
                       View & Download PDF →
                     </span>
                   </div>
@@ -591,17 +591,17 @@ export const SamagriLists = () => {
                 <button
                   disabled={page === 1}
                   onClick={() => setPage((p) => Math.max(p - 1, 1))}
-                  style={{ padding: "0.5rem 1.2rem", background: "rgba(10,0,3,0.8)", border: "1px solid var(--gold-border, #d4af37)", color: "var(--gold-bright, #fbbf24)", borderRadius: "8px", cursor: page === 1 ? "not-allowed" : "pointer" }}
+                  style={{ padding: "0.5rem 1.2rem", background: "#fffdf7", border: "1px solid var(--gold-border, #b58a3b)", color: "var(--gold-bright, #c46a24)", borderRadius: "8px", cursor: page === 1 ? "not-allowed" : "pointer" }}
                 >
                   ← Previous
                 </button>
-                <span style={{ alignSelf: "center", color: "var(--text-gold, #f3e5ab)" }}>
+                <span style={{ alignSelf: "center", color: "var(--text-gold, #5a3e31)" }}>
                   Page {pagination.currentPage} of {pagination.totalPages}
                 </span>
                 <button
                   disabled={page === pagination.totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  style={{ padding: "0.5rem 1.2rem", background: "rgba(10,0,3,0.8)", border: "1px solid var(--gold-border, #d4af37)", color: "var(--gold-bright, #fbbf24)", borderRadius: "8px", cursor: page === pagination.totalPages ? "not-allowed" : "pointer" }}
+                  style={{ padding: "0.5rem 1.2rem", background: "#fffdf7", border: "1px solid var(--gold-border, #b58a3b)", color: "var(--gold-bright, #c46a24)", borderRadius: "8px", cursor: page === pagination.totalPages ? "not-allowed" : "pointer" }}
                 >
                   Next →
                 </button>
@@ -609,7 +609,7 @@ export const SamagriLists = () => {
             )}
           </>
         ) : (
-          <div style={{ textAlign: "center", padding: "3rem", background: "rgba(31, 2, 6, 0.7)", borderRadius: "14px", border: "1px dashed var(--gold-border, #d4af37)" }}>
+          <div style={{ textAlign: "center", padding: "3rem", background: "rgba(31, 2, 6, 0.7)", borderRadius: "14px", border: "1px dashed var(--gold-border, #b58a3b)" }}>
             No samagri lists found matching your search.
           </div>
         )}
@@ -679,7 +679,7 @@ export const SingleSamagriList = () => {
 
   if (loading) {
     return (
-      <div style={{ minHeight: "100vh", background: "#2b0006", color: "#fbbf24", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ minHeight: "100vh", background: "#f8eed8", color: "#c46a24", display: "flex", alignItems: "center", justifyContent: "center" }}>
         🪔 Loading Samagri List...
       </div>
     );
@@ -687,9 +687,9 @@ export const SingleSamagriList = () => {
 
   if (!list) {
     return (
-      <div style={{ minHeight: "100vh", background: "#2b0006", color: "#fff", padding: "4rem 1rem", textAlign: "center" }}>
+      <div style={{ minHeight: "100vh", background: "#f8eed8", color: "#472d22", padding: "4rem 1rem", textAlign: "center" }}>
         <h2>⚠️ Samagri List Not Found</h2>
-        <button onClick={() => navigate(-1)} style={{ marginTop: "1rem", padding: "0.6rem 1.2rem", background: "#fbbf24", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: 700 }}>
+        <button onClick={() => navigate(-1)} style={{ marginTop: "1rem", padding: "0.6rem 1.2rem", background: "#c46a24", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: 700 }}>
           ← Go Back
         </button>
       </div>
@@ -700,14 +700,14 @@ export const SingleSamagriList = () => {
   const isSingleHeader = headers.length <= 1;
 
   return (
-    <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%)", color: "#fff", display: "flex", flexDirection: "column" }}>
+    <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%)", color: "#472d22", display: "flex", flexDirection: "column" }}>
       <Navbar />
 
       <div style={{ maxWidth: "1000px", margin: "2rem auto 5rem auto", width: "92%", flex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem", marginBottom: "1.5rem" }}>
           <button
             onClick={() => navigate(-1)}
-            style={{ background: "transparent", border: "1px solid rgba(212,175,55,0.4)", color: "#fbbf24", padding: "0.5rem 1.2rem", borderRadius: "20px", cursor: "pointer", fontWeight: 600 }}
+            style={{ background: "transparent", border: "1px solid rgba(212,175,55,0.4)", color: "#c46a24", padding: "0.5rem 1.2rem", borderRadius: "20px", cursor: "pointer", fontWeight: 600 }}
           >
             ← Back to All Lists
           </button>
@@ -717,11 +717,11 @@ export const SingleSamagriList = () => {
             disabled={downloading}
             style={{
               padding: "0.75rem 1.8rem",
-              background: "linear-gradient(135deg, #fbbf24 0%, #d97706 100%)",
+              background: "linear-gradient(135deg, #c46a24 0%, #c46a24 100%)",
               border: "none",
-              color: "#2b0006",
+              color: "#f8eed8",
               fontWeight: 800,
-              fontFamily: "Cinzel, serif",
+              fontFamily: "Cormorant Garamond, Georgia, serif",
               borderRadius: "25px",
               cursor: downloading ? "not-allowed" : "pointer",
               boxShadow: "0 4px 15px rgba(251, 191, 36, 0.4)",
@@ -742,8 +742,8 @@ export const SingleSamagriList = () => {
             color: "#1f2937",
             padding: "24px",
             borderRadius: "8px",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
-            fontFamily: "'Poppins', sans-serif",
+            boxShadow: "0 10px 30px rgba(71, 45, 34, 0.42)",
+            fontFamily: "DM Sans, sans-serif",
           }}
         >
           {/* 1. BRANDING HEADER */}
@@ -760,7 +760,7 @@ export const SingleSamagriList = () => {
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span style={{ fontSize: "28px" }}>🕉️</span>
               <div>
-                <h2 style={{ margin: 0, fontFamily: "'Cinzel', serif", color: "#78350f", fontSize: "20px", fontWeight: "800" }}>
+                <h2 style={{ margin: 0, fontFamily: "Cormorant Garamond, Georgia, serif", color: "#78350f", fontSize: "20px", fontWeight: "800" }}>
                   DIVINE POOJA RITUALS
                 </h2>
                 <div style={{ fontSize: "11px", color: "#6b7280" }}>
@@ -779,8 +779,8 @@ export const SingleSamagriList = () => {
           {/* 2. TITLE & HIGHLIGHTED DESCRIPTION */}
           <div
             style={{
-              background: "#fef3c7",
-              border: "1px solid #f59e0b",
+              background: "#f8eed8",
+              border: "1px solid #c46a24",
               borderRadius: "6px",
               padding: "12px 16px",
               marginBottom: "16px",
@@ -788,7 +788,7 @@ export const SingleSamagriList = () => {
           >
             <h1
               style={{
-                fontFamily: "'Cinzel', serif",
+                fontFamily: "Cormorant Garamond, Georgia, serif",
                 color: "#78350f",
                 fontSize: "18px",
                 margin: "0 0 4px 0",
@@ -819,7 +819,7 @@ export const SingleSamagriList = () => {
                       <div
                         style={{
                           background: "#78350f",
-                          color: "#fff",
+                          color: "#472d22",
                           padding: "6px 12px",
                           borderRadius: "4px",
                           fontWeight: "700",
@@ -835,14 +835,14 @@ export const SingleSamagriList = () => {
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "11px" }}>
                         <thead>
-                          <tr style={{ background: "#f3f4f6", borderBottom: "1px solid #d1d5db" }}>
+                          <tr style={{ background: "#f3f4f6", borderBottom: "1px solid #7c5e4e" }}>
                             <th style={{ textAlign: "left", padding: "5px" }}>Samagri Item</th>
                             <th style={{ textAlign: "right", padding: "5px" }}>Quantity</th>
                           </tr>
                         </thead>
                         <tbody>
                           {col1.map((it, i) => (
-                            <tr key={i} style={{ borderBottom: "1px dotted #e5e7eb" }}>
+                            <tr key={i} style={{ borderBottom: "1px dotted #7c5e4e" }}>
                               <td style={{ padding: "5px", color: "#111827" }}>
                                 {i + 1}. {it.itemName || "Item"}
                               </td>
@@ -856,14 +856,14 @@ export const SingleSamagriList = () => {
 
                       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "11px" }}>
                         <thead>
-                          <tr style={{ background: "#f3f4f6", borderBottom: "1px solid #d1d5db" }}>
+                          <tr style={{ background: "#f3f4f6", borderBottom: "1px solid #7c5e4e" }}>
                             <th style={{ textAlign: "left", padding: "5px" }}>Samagri Item</th>
                             <th style={{ textAlign: "right", padding: "5px" }}>Quantity</th>
                           </tr>
                         </thead>
                         <tbody>
                           {col2.map((it, i) => (
-                            <tr key={i} style={{ borderBottom: "1px dotted #e5e7eb" }}>
+                            <tr key={i} style={{ borderBottom: "1px dotted #7c5e4e" }}>
                               <td style={{ padding: "5px", color: "#111827" }}>
                                 {mid + i + 1}. {it.itemName || "Item"}
                               </td>
@@ -886,7 +886,7 @@ export const SingleSamagriList = () => {
                 <div
                   key={hIdx}
                   style={{
-                    border: "1px solid #e5e7eb",
+                    border: "1px solid #7c5e4e",
                     borderRadius: "6px",
                     overflow: "hidden",
                     background: "#fafafa",
@@ -895,7 +895,7 @@ export const SingleSamagriList = () => {
                   <div
                     style={{
                       background: "#78350f",
-                      color: "#fff",
+                      color: "#472d22",
                       padding: "6px 10px",
                       fontWeight: "700",
                       fontSize: "12px",
@@ -908,7 +908,7 @@ export const SingleSamagriList = () => {
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "11px" }}>
                     <tbody>
                       {(h.samagriItems || []).map((it, i) => (
-                        <tr key={i} style={{ borderBottom: "1px dotted #e5e7eb", background: i % 2 === 0 ? "#fff" : "#f9fafb" }}>
+                        <tr key={i} style={{ borderBottom: "1px dotted #7c5e4e", background: i % 2 === 0 ? "#fff" : "#f9fafb" }}>
                           <td style={{ padding: "5px 8px", color: "#111827" }}>
                             {i + 1}. {it.itemName || "Item"}
                           </td>
@@ -929,7 +929,7 @@ export const SingleSamagriList = () => {
             style={{
               marginTop: "20px",
               paddingTop: "8px",
-              borderTop: "1px dashed #d1d5db",
+              borderTop: "1px dashed #7c5e4e",
               textAlign: "center",
               fontSize: "10px",
               color: "#6b7280",

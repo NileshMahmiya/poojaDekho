@@ -123,9 +123,9 @@ export function SiteHeader() {
                     <a
                       href={
                         process.env.NEXT_PUBLIC_ADMIN_URL ||
-                        "http://localhost:5173"
+                        "http://localhost:5173/admin"
                       }
-                      className="flex items-center gap-2.5 px-4 py-2 text-sm text-saffron transition-colors hover:bg-parchment/70"
+                      className="flex items-center gap-2.5 px-4 py-2 text-sm font-medium text-saffron transition-colors hover:bg-parchment/70"
                     >
                       <Shield className="h-4 w-4" strokeWidth={1.7} />
                       Admin Panel
@@ -205,6 +205,18 @@ export function SiteHeader() {
                     </p>
                     <p className="text-xs text-ink-muted">{user?.email}</p>
                   </div>
+                  {isAdmin && (
+                    <a
+                      href={
+                        process.env.NEXT_PUBLIC_ADMIN_URL ||
+                        "http://localhost:5173/admin"
+                      }
+                      className="flex items-center gap-2 rounded-sm border border-gold/50 bg-parchment px-4 py-2.5 text-sm font-medium text-saffron hover:bg-saffron/10"
+                    >
+                      <Shield className="h-4 w-4" strokeWidth={1.7} />
+                      Admin Panel
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={handleLogout}

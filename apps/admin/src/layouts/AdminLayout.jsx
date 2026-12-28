@@ -1,54 +1,55 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { BrandLogo, MandalaWatermark } from "../components/BrandMark";
 
 const MENU_GROUPS = [
   {
     key: "bookings",
-    label: "🪔 Manage Bookings",
-    links: [{ to: "/admin/bookings", label: "✦ View All Bookings" }],
+    label: "Bookings",
+    links: [{ to: "/admin/bookings", label: "All Bookings" }],
   },
   {
     key: "inquiry",
-    label: "📞 Manage Inquiries",
-    links: [{ to: "/admin/inquiries", label: "✦ View Contact Inquiries" }],
+    label: "Inquiries",
+    links: [{ to: "/admin/inquiries", label: "Contact Inquiries" }],
   },
   {
     key: "users",
-    label: "👥 Manage Users",
-    links: [{ to: "/admin/users", label: "✦ View All Devotees" }],
+    label: "Devotees & Users",
+    links: [{ to: "/admin/users", label: "Manage Users" }],
   },
   {
     key: "samagri",
-    label: "🌿 Manage Samagri",
+    label: "Samagri Catalog",
     links: [
-      { to: "/admin/samagri-items", label: "✦ Samagri Items" },
-      { to: "/admin/quantity-types", label: "✦ Quantity Types" },
-      { to: "/admin/manage-samagri", label: "✦ Samagri Lists" },
+      { to: "/admin/samagri-items", label: "Samagri Items" },
+      { to: "/admin/quantity-types", label: "Quantity Types" },
+      { to: "/admin/manage-samagri", label: "Samagri Lists" },
     ],
   },
   {
     key: "pooja",
-    label: "✨ Manage Pooja",
+    label: "Pooja Catalog",
     links: [
-      { to: "/admin/pooja-categories", label: "✦ Pooja Categories" },
-      { to: "/admin/poojas", label: "✦ Pooja Packages" },
+      { to: "/admin/pooja-categories", label: "Pooja Categories" },
+      { to: "/admin/poojas", label: "Pooja Packages" },
     ],
   },
   {
     key: "mantra",
-    label: "🕉️ Manage Mantra",
-    links: [{ to: "/admin/mantras", label: "✦ Daily Mantras" }],
+    label: "Daily Mantras",
+    links: [{ to: "/admin/mantras", label: "Manage Mantras" }],
   },
   {
     key: "books",
-    label: "📖 Devotional Books",
-    links: [{ to: "/admin/books", label: "✦ Manage Books" }],
+    label: "Devotional Books",
+    links: [{ to: "/admin/books", label: "Manage Books" }],
   },
   {
     key: "pandits",
-    label: "🙏 Pandits (Soon)",
-    links: [{ to: "/admin/pandits", label: "✦ Panditji Profiles" }],
+    label: "Panditji (Soon)",
+    links: [{ to: "/admin/pandits", label: "Panditji Profiles" }],
   },
 ];
 
@@ -66,6 +67,7 @@ const AdminLayout = () => {
   const [openMenus, setOpenMenus] = useState({
     bookings: true,
     pooja: true,
+    samagri: true,
   });
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
@@ -78,16 +80,30 @@ const AdminLayout = () => {
     navigate("/login");
   };
 
+  const websiteUrl =
+    import.meta.env.VITE_WEBSITE_URL || "http://localhost:3000";
+
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
-      {/* Top Navbar */}
+    <div
+      style={{
+        height: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
+        background: "#fff8e9",
+      }}
+    >
+      {/* Top Heritage Hairline */}
+      <div className="sacred-top-rule" />
+
+      {/* Top Admin Navbar (Cream + Antique Gold) */}
       <header
         className="admin-navbar"
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "0.8rem 1.5rem",
+          padding: "0.7rem 1.5rem",
           gap: "1rem",
         }}
       >
@@ -97,65 +113,79 @@ const AdminLayout = () => {
             onClick={() => setSidebarOpen((prev) => !prev)}
             aria-label="Toggle sidebar"
             style={{
-              background: "transparent",
-              border: "1px solid rgba(212, 175, 55, 0.45)",
-              color: "var(--gold-bright, #fbbf24)",
-              borderRadius: "6px",
-              padding: "0.3rem 0.55rem",
+              width: "36px",
+              height: "36px",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "#fffdf7",
+              border: "1px solid rgba(181, 138, 59, 0.45)",
+              color: "#472d22",
+              borderRadius: "4px",
               cursor: "pointer",
+              fontSize: "1rem",
             }}
           >
             ☰
           </button>
 
-          <Link
-            to="/admin"
-            className="nav-brand"
-            style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.5rem" }}
-          >
-            <span className="symbol" style={{ fontSize: "1.4rem" }}>🪔</span>
-            <span
-              className="title"
-              style={{
-                fontFamily: "Cinzel, serif",
-                fontSize: "1.25rem",
-                fontWeight: 700,
-                color: "var(--gold-bright, #fbbf24)",
-              }}
-            >
-              PoojaDekho Admin
-            </span>
-          </Link>
+          <BrandLogo tone="dark" to="/admin" badge="Admin" />
         </div>
 
         {/* Right Action Bar */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
+          <a
+            href={websiteUrl}
+            style={{
+              padding: "0.42rem 0.9rem",
+              background: "#fffdf7",
+              border: "1px solid rgba(181, 138, 59, 0.45)",
+              color: "#472d22",
+              borderRadius: "4px",
+              textDecoration: "none",
+              fontSize: "0.8rem",
+              fontWeight: 500,
+            }}
+          >
+            Public Website
+          </a>
+
           <Link
             to="/"
             style={{
-              padding: "0.42rem 0.95rem",
-              background: "rgba(251, 191, 36, 0.12)",
-              border: "1px solid var(--gold-border, #d4af37)",
-              color: "var(--gold-bright, #fbbf24)",
-              borderRadius: "20px",
+              padding: "0.42rem 0.9rem",
+              background: "#f8eed8",
+              border: "1px solid rgba(181, 138, 59, 0.45)",
+              color: "#472d22",
+              borderRadius: "4px",
               textDecoration: "none",
-              fontSize: "0.82rem",
-              fontWeight: 600,
+              fontSize: "0.8rem",
+              fontWeight: 500,
             }}
           >
-            🌐 Portal
+            Portal View
           </Link>
 
-          <div className="admin-profile-badge" style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.65rem",
+              padding: "0.28rem 0.75rem 0.28rem 0.35rem",
+              background: "#fffdf7",
+              border: "1px solid rgba(181, 138, 59, 0.38)",
+              borderRadius: "4px",
+            }}
+          >
             <div
-              className="admin-avatar"
               style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #d4af37, #b8860b)",
-                color: "#2b0006",
-                fontWeight: 800,
+                width: "30px",
+                height: "30px",
+                borderRadius: "999px",
+                background: "#472d22",
+                color: "#fff8e9",
+                fontFamily: "Cormorant Garamond, serif",
+                fontWeight: 600,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -164,12 +194,12 @@ const AdminLayout = () => {
             >
               {getInitials(user?.fullName)}
             </div>
-            <div>
-              <div style={{ fontSize: "0.84rem", fontWeight: 600, color: "#fff" }}>
+            <div style={{ lineHeight: 1.2 }}>
+              <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#472d22" }}>
                 {user?.fullName || "Administrator"}
               </div>
-              <div style={{ fontSize: "0.72rem", color: "var(--gold-bright, #fbbf24)" }}>
-                {user?.email || "Admin"}
+              <div style={{ fontSize: "0.68rem", color: "#c46a24", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                Administrator
               </div>
             </div>
           </div>
@@ -178,80 +208,88 @@ const AdminLayout = () => {
             type="button"
             onClick={handleLogout}
             style={{
-              padding: "0.42rem 0.9rem",
-              background: "rgba(220, 38, 38, 0.16)",
-              border: "1px solid rgba(248, 113, 113, 0.5)",
-              color: "#fca5a5",
-              borderRadius: "6px",
-              fontSize: "0.82rem",
-              fontWeight: 600,
+              padding: "0.44rem 0.95rem",
+              background: "transparent",
+              border: "1px solid rgba(155, 44, 44, 0.42)",
+              color: "#9b2c2c",
+              borderRadius: "4px",
+              fontSize: "0.8rem",
+              fontWeight: 500,
               cursor: "pointer",
             }}
           >
-            Logout
+            Sign Out
           </button>
         </div>
       </header>
 
-      {/* Main Admin Layout */}
-      <div className="admin-layout" style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+      {/* Main Layout */}
+      <div className="admin-layout">
         {sidebarOpen && (
-          <aside className="sidebar" style={{ width: "260px", overflowY: "auto", flexShrink: 0 }}>
-            <ul className="sidebar-menu">
-              <li className="sidebar-item">
-                <Link
-                  to="/admin"
-                  className={`sidebar-link ${location.pathname === "/admin" ? "active" : ""}`}
-                >
-                  <span>📊 Dashboard Overview</span>
-                </Link>
-              </li>
-
-              {MENU_GROUPS.map((group) => {
-                const hasActiveChild = group.links.some(
-                  (link) => location.pathname === link.to
-                );
-                const isOpen = openMenus[group.key] || hasActiveChild;
-                return (
-                  <li
-                    key={group.key}
-                    className={`sidebar-item ${isOpen ? "open" : ""}`}
+          <aside className="sidebar" style={{ position: "relative" }}>
+            <MandalaWatermark
+              size={280}
+              opacity={0.05}
+              style={{ position: "fixed", bottom: -90, left: -90, zIndex: 0 }}
+            />
+            <div style={{ position: "relative", zIndex: 1 }}>
+              <p className="sidebar-section-label">Workspace</p>
+              <ul className="sidebar-menu">
+                <li className="sidebar-item">
+                  <Link
+                    to="/admin"
+                    className={`sidebar-link ${location.pathname === "/admin" ? "active" : ""}`}
                   >
-                    <div
-                      className="sidebar-link"
-                      onClick={() => toggleDropdown(group.key)}
+                    <span>Dashboard Overview</span>
+                  </Link>
+                </li>
+              </ul>
+
+              <p className="sidebar-section-label" style={{ marginTop: "0.9rem" }}>
+                Operations
+              </p>
+              <ul className="sidebar-menu">
+                {MENU_GROUPS.map((group) => {
+                  const hasActiveChild = group.links.some(
+                    (link) => location.pathname === link.to
+                  );
+                  const isOpen = openMenus[group.key] || hasActiveChild;
+                  return (
+                    <li
+                      key={group.key}
+                      className={`sidebar-item ${isOpen ? "open" : ""}`}
                     >
-                      <span>{group.label}</span>
-                      <span className="arrow">▼</span>
-                    </div>
-                    <ul className="submenu">
-                      {group.links.map((link) => {
-                        const isActive = location.pathname === link.to;
-                        return (
-                          <li key={link.to} className="submenu-item">
-                            <Link
-                              to={link.to}
-                              className={`submenu-link ${isActive ? "active" : ""}`}
-                              style={
-                                isActive
-                                  ? { color: "var(--gold-bright, #fbbf24)", fontWeight: 600 }
-                                  : undefined
-                              }
-                            >
-                              {link.label}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </li>
-                );
-              })}
-            </ul>
+                      <div
+                        className="sidebar-link"
+                        onClick={() => toggleDropdown(group.key)}
+                      >
+                        <span>{group.label}</span>
+                        <span className="arrow">▼</span>
+                      </div>
+                      <ul className="submenu">
+                        {group.links.map((link) => {
+                          const isActive = location.pathname === link.to;
+                          return (
+                            <li key={link.to} className="submenu-item">
+                              <Link
+                                to={link.to}
+                                className={`submenu-link ${isActive ? "active" : ""}`}
+                              >
+                                {link.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </aside>
         )}
 
-        <main className="main-content" style={{ flex: 1, padding: "2rem", overflowY: "auto" }}>
+        <main className="main-content">
           <Outlet />
         </main>
       </div>

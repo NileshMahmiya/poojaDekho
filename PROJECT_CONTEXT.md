@@ -62,7 +62,7 @@ pooja_dekho/
 
 ### Frontend (`apps/admin`)
 - 30 flat page files in `src/pages/` (~17,593 LOC), 2 shared components (`Navbar.jsx`, `Footer.jsx`), 1 layout (`AdminLayout.jsx`).
-- Styling currently uses `src/App.css` (dark maroon legacy theme) + heavy inline styles. Unused duplicate `src/index.css` was removed in Phase 3.
+- **Styling:** Unified heritage Hindu editorial theme matching `apps/website` (`#FFF8E9` Cream, `#FFFDF7` Ivory, `#F8EED8` Parchment, `#C46A24` Saffron, `#B58A3B` Antique Gold, `#472D22` Sandalwood Brown, `Cormorant Garamond` + `DM Sans`). Zero legacy dark-maroon/neon colors remain.
 - `AddPanditji.jsx` is a UI-only stub (no backend model/API).
 - Branding currently says "Divine Pooja" in UI/emails (to be updated to "PoojaDekho").
 
@@ -94,6 +94,7 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 8:** Added `apps/api/tests/http-rbac.test.js` covering health, structured `404`, CORS allowlist (`403` on evil origin), auth validation & logout cookie clearing, **19-route RBAC matrix (`401` unauth / `403` normal user / admin passthrough)**, privilege-escalation protection, and real Panchang computation for Ujjain. **33/33 tests passing (601ms)**; updated `docs/API_DOCUMENTATION.md` to match verified implementation.
 - **Phase 9:** Upgraded `apps/admin` to HttpOnly cookie auth without breaking working CRUD: added `services/apiClient.js` (Axios `withCredentials: true` + single-flight refresh), `utils/media.js`, `context/AuthContext.jsx`, `components/auth/ProtectedRoute.jsx` (`ProtectedRoute` & `ProtectedAdminRoute`), and cookie-forwarding shim in `main.jsx`. Fixed `home.jsx` Linux casing crash, normalized `/admin/*` kebab-case routes (with backwards-compatible redirects), updated `AdminLayout` (real user, working Logout, sidebar toggle, active states, PoojaDekho branding), `Navbar`, `Login` (Remember Me + password toggle + role redirect), `ForgotPassword` (`resetToken`), `ChangePassword` (cookie auth, no email field), `MyProfile` (`PUT /user/update-me`), `DashboardHome` broken links, `AdminBookings`/`MyBookings` credentials, `ManageSamagriList` broken GET delete fallback, and `index.html` title. `vite build` verified cleanly (406ms).
 - **Phase 10:** Fixed live `BrandMark.jsx` Mandala SVG hydration mismatch and `PanchangTeaser.jsx` `masa`/`vara` rendering bug (`d929439`); ran full verification sweep (`apps/api`: **33/33 tests pass**; `apps/website`: `next build` clean in 1.4s; `apps/admin`: `vite build` clean in 272ms); caught and fixed real conditional React Hooks crash in `apps/admin/src/pages/SinglePooja.jsx` (`BookPoojaModal`).
+- **Phase 9B (Admin UI Parity):** Brought ALL pages and shells of `apps/admin` onto the exact Next.js heritage Hindu editorial UI (`App.css`, `index.html`, `BrandMark.jsx`, `AuthShell.jsx`, `AdminLayout.jsx`, `Navbar.jsx`, `Footer.jsx`, `ProtectedRoute.jsx`, `Login`, `SignUp`, `ForgotPassword`, `ChangePassword`, `DashboardHome`, plus 866 color/font updates across all 24 remaining pages) and ensured the **Admin Panel** button shows clearly on the profile dropdown for admin users in both `apps/admin` and `apps/website` (pointing to `/admin`, desktop + mobile, case-insensitive role check).
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).

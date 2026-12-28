@@ -243,17 +243,17 @@ const FullPanchang = () => {
     <div className="full-panchang-container">
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --deep-dark: #1a0004;
-          --saffron-orange: #d97706;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-light: #fef3c7;
-          --gold-border: #d4af37;
-          --card-bg: rgba(43, 0, 6, 0.85);
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --deep-dark: #fffdf7;
+          --saffron-orange: #c46a24;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-light: #f8eed8;
+          --gold-border: #b58a3b;
+          --card-bg: #fffdf7;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         * {
@@ -262,8 +262,8 @@ const FullPanchang = () => {
 
         .full-panchang-container {
           min-height: 100vh;
-          font-family: 'Poppins', sans-serif;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          font-family: DM Sans, sans-serif;
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
         }
 
@@ -278,7 +278,7 @@ const FullPanchang = () => {
         }
 
         .fp-header h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.5rem;
           margin: 0 0 0.5rem 0;
@@ -308,7 +308,7 @@ const FullPanchang = () => {
           flex-wrap: wrap;
           justify-content: center;
           align-items: center;
-          background: rgba(20, 0, 4, 0.7);
+          background: #fffdf7;
           padding: 1rem;
           border-radius: 12px;
           border: 1px solid var(--gold-border);
@@ -330,7 +330,7 @@ const FullPanchang = () => {
         .city-input {
           padding: 0.55rem 0.8rem;
           border-radius: 8px;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           color: #fff;
           outline: none;
@@ -374,12 +374,12 @@ const FullPanchang = () => {
           left: 0;
           right: 0;
           z-index: 9999;
-          background: rgba(26, 0, 4, 0.98);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           border-radius: 8px;
           max-height: 220px;
           overflow-y: auto;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
           list-style: none;
           padding: 4px 0;
           margin: 0;
@@ -396,7 +396,7 @@ const FullPanchang = () => {
         }
 
         .city-dropdown-item:hover {
-          background: rgba(74, 0, 11, 0.9);
+          background: #f8eed8;
         }
 
         .fp-sections-grid {
@@ -413,11 +413,11 @@ const FullPanchang = () => {
           border: 1px solid var(--gold-border);
           border-radius: 14px;
           padding: 1.8rem;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
         }
 
         .fp-card-title {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.2rem;
           border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
@@ -458,14 +458,14 @@ const FullPanchang = () => {
           margin-left: 0.4rem;
         }
 
-        .good { background: rgba(74, 222, 128, 0.2); color: #4ade80; border: 1px solid #4ade80; }
-        .bad { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #f87171; }
-        .neutral { background: rgba(251, 191, 36, 0.2); color: #fbbf24; border: 1px solid #fbbf24; }
+        .good { background: rgba(74, 222, 128, 0.2); color: #2f6b48; border: 1px solid #2f6b48; }
+        .bad { background: rgba(239, 68, 68, 0.2); color: #9b2c2c; border: 1px solid #9b2c2c; }
+        .neutral { background: rgba(251, 191, 36, 0.2); color: #c46a24; border: 1px solid #c46a24; }
 
         .error-message {
           text-align: center;
           padding: 4rem 1rem;
-          color: #f87171;
+          color: #9b2c2c;
         }
 
         @media (max-width: 700px) {

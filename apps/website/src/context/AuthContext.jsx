@@ -64,7 +64,8 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       isAuthenticated: Boolean(user),
-      isAdmin: user?.userType === "admin",
+      isAdmin:
+        String(user?.userType || user?.role || "").toLowerCase() === "admin",
       loading,
       login,
       register,

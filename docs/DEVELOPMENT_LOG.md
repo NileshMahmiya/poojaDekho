@@ -79,3 +79,11 @@
 - Audited `apps/admin` ESLint output: zero `no-undef`/`no-dupe`/`no-unreachable` bugs; caught & fixed real `react-hooks/rules-of-hooks` crash in `SinglePooja.jsx` (`BookPoojaModal` moved early return below hooks). `vite build` clean in **272ms**.
 - Remaining non-blocking ESLint cleanup in legacy `apps/admin` files (unused `React` imports, `set-state-in-effect` style warnings) tracked alongside future modularization.
 - **Next:** Phase 11 — Security headers, rate limiting, SEO/sitemap, and final production readiness.
+
+## 2026-12-28 — Admin UI Parity & Profile Admin Panel Button
+- Upgraded `apps/admin` to match `apps/website` heritage Hindu editorial design system 1:1 (`#FFF8E9`, `#FFFDF7`, `#F8EED8`, `#C46A24`, `#B58A3B`, `#472D22`, `Cormorant Garamond` + `DM Sans`).
+- Added `apps/admin/src/components/BrandMark.jsx`, `apps/admin/src/components/auth/AuthShell.jsx`, and copied `sacred-diya.jpg` into `apps/admin/public/images/`.
+- Redesigned `App.css`, `index.html`, `AdminLayout.jsx`, `Navbar.jsx`, `Footer.jsx`, `ProtectedRoute.jsx`, `Login.jsx`, `SignUp.jsx`, `ForgotPassword.jsx`, `ChangePassword.jsx`, and `DashboardHome.jsx`.
+- Remapped 866 legacy dark-maroon/neon-gold inline styles across all 24 remaining pages in `apps/admin/src/pages/`; verified zero legacy dark-maroon/neon-gold colors remain.
+- Made `isAdmin` role check case-insensitive (`userType`/`role`) in both `apps/admin` and `apps/website` `AuthContext`, highlighted prominent **Admin Panel** button in `apps/admin` `Navbar.jsx` profile menu (`/admin`), and fixed `apps/website` `SiteHeader.jsx` link to point directly to `http://localhost:5173/admin` (desktop + mobile).
+- Verified `apps/admin` `vite build` (302ms) and `apps/website` `next build` (1.83s).

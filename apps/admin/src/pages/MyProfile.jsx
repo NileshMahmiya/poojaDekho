@@ -97,20 +97,20 @@ const MyProfile = () => {
     <div className="my-profile-page">
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-border: #d4af37;
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-border: #b58a3b;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .my-profile-page {
           min-height: 100vh;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
-          font-family: 'Poppins', sans-serif;
+          font-family: DM Sans, sans-serif;
           display: flex;
           flex-direction: column;
         }
@@ -121,7 +121,7 @@ const MyProfile = () => {
         }
 
         .mp-header h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.3rem;
           margin-bottom: 0.5rem;
@@ -138,7 +138,7 @@ const MyProfile = () => {
           border: 1px solid var(--gold-border);
           border-radius: 20px;
           padding: 2.5rem;
-          box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+          box-shadow: 0 12px 35px rgba(71, 45, 34, 0.42);
           position: relative;
         }
 
@@ -158,7 +158,7 @@ const MyProfile = () => {
           height: 85px;
           border-radius: 50%;
           background: linear-gradient(135deg, var(--gold-bright), var(--saffron-gold));
-          color: #2b0006;
+          color: #f8eed8;
           font-size: 2.2rem;
           font-weight: 800;
           display: flex;
@@ -169,7 +169,7 @@ const MyProfile = () => {
         }
 
         .mp-user-title h2 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.6rem;
           margin: 0 0 0.2rem 0;
@@ -190,7 +190,7 @@ const MyProfile = () => {
         }
 
         .mp-info-box {
-          background: rgba(15, 0, 3, 0.6);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.18);
           border-radius: 12px;
           padding: 1.1rem;
@@ -214,10 +214,10 @@ const MyProfile = () => {
         /* BUTTONS */
         .mp-btn-edit {
           padding: 0.8rem 2rem;
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #d97706 100%);
+          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
           border: 1px solid var(--gold-bright);
-          color: #2b0006;
-          font-family: 'Cinzel', serif;
+          color: #f8eed8;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-weight: 800;
           font-size: 0.95rem;
           border-radius: 30px;
@@ -241,7 +241,7 @@ const MyProfile = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(0, 0, 0, 0.85);
+          background: rgba(71, 45, 34, 0.42);
           backdrop-filter: blur(5px);
           z-index: 10000;
           display: flex;
@@ -257,12 +257,12 @@ const MyProfile = () => {
           max-width: 500px;
           width: 100%;
           padding: 2rem;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+          box-shadow: 0 15px 40px rgba(71, 45, 34, 0.42);
           position: relative;
         }
 
         .modal-card h3 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.5rem;
           margin-top: 0;
@@ -284,7 +284,7 @@ const MyProfile = () => {
         .form-input {
           width: 100%;
           padding: 0.75rem 1rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           border-radius: 8px;
           color: #fff;
@@ -315,9 +315,9 @@ const MyProfile = () => {
 
         .btn-save {
           padding: 0.7rem 1.8rem;
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #d97706 100%);
+          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
           border: 1px solid var(--gold-bright);
-          color: #2b0006;
+          color: #f8eed8;
           font-weight: 800;
           border-radius: 25px;
           cursor: pointer;
@@ -334,14 +334,14 @@ const MyProfile = () => {
 
         .msg-banner.success {
           background: rgba(74, 222, 128, 0.15);
-          border: 1px solid #4ade80;
-          color: #4ade80;
+          border: 1px solid #2f6b48;
+          color: #2f6b48;
         }
 
         .msg-banner.error {
           background: rgba(239, 68, 68, 0.15);
-          border: 1px solid #f87171;
-          color: #f87171;
+          border: 1px solid #9b2c2c;
+          color: #9b2c2c;
         }
       `}</style>
 
@@ -359,7 +359,7 @@ const MyProfile = () => {
           </div>
         ) : !user ? (
           <div style={{ textAlign: "center", padding: "3rem", background: "rgba(31, 2, 6, 0.85)", borderRadius: "16px", border: "1px solid var(--gold-border)" }}>
-            <p style={{ color: "#f87171" }}>⚠️ No active user session found. Please login to view your profile.</p>
+            <p style={{ color: "#9b2c2c" }}>⚠️ No active user session found. Please login to view your profile.</p>
           </div>
         ) : (
           <div className="mp-card">

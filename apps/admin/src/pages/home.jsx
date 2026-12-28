@@ -8,7 +8,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000
 const SERVER_URL = "http://localhost:8000";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>🕉️ Divine</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>🕉️ Divine</text></svg>";
 
 const DEFAULT_LOCATION = {
   city: "Mumbai",
@@ -36,7 +36,7 @@ const renderTimeRange = (item) => {
   if (!start && !end) return null;
 
   return (
-    <span style={{ fontSize: "0.8rem", color: "#fef3c7", opacity: 0.95, display: "block" }}>
+    <span style={{ fontSize: "0.8rem", color: "#f8eed8", opacity: 0.95, display: "block" }}>
       {start && end ? `${start} - ${end}` : start || end}
     </span>
   );
@@ -294,17 +294,17 @@ useEffect(() => {
     <>
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --deep-dark: #1a0004;
-          --saffron-orange: #d97706;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-light: #fef3c7;
-          --gold-border: #d4af37;
-          --card-bg: rgba(43, 0, 6, 0.85);
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --deep-dark: #fffdf7;
+          --saffron-orange: #c46a24;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-light: #f8eed8;
+          --gold-border: #b58a3b;
+          --card-bg: #fffdf7;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         input[type="date"]::-webkit-calendar-picker-indicator {
@@ -345,7 +345,7 @@ useEffect(() => {
         }
 
         .panchang-compact-title {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 0.95rem;
           font-weight: 700;
@@ -356,8 +356,8 @@ useEffect(() => {
           padding: 0.75rem 2rem;
           background: linear-gradient(135deg, var(--saffron-gold) 0%, var(--saffron-orange) 100%);
           border: 1px solid var(--gold-bright);
-          color: #2b0006;
-          font-family: 'Cinzel', serif;
+          color: #f8eed8;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-weight: 800;
           font-size: 0.95rem;
           border-radius: 30px;
@@ -413,7 +413,7 @@ useEffect(() => {
                       style={{
                         overflow: "hidden",
                         borderRadius: "10px",
-                        background: "rgba(20, 0, 4, 0.4)",
+                        background: "#fffdf7",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -448,7 +448,7 @@ useEffect(() => {
                             marginTop: "0.4rem",
                             fontSize: "1.05rem",
                             fontWeight: "700",
-                            color: "#4ade80",
+                            color: "#2f6b48",
                             textAlign: "center",
                           }}
                         >
@@ -492,7 +492,7 @@ useEffect(() => {
       {/* TODAY'S PANCHANG SECTION */}
       <section className="panchang-section" style={{ padding: "2.5rem 1.5rem" }}>
         <div className="section-title" style={{ textAlign: "center" }}>
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "2rem", margin: 0 }}>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "2rem", margin: 0 }}>
             Today's Panchang
           </h2>
           <div style={{ color: "var(--text-gold)", fontSize: "0.95rem", fontWeight: "600", marginTop: "0.2rem" }}>
@@ -516,7 +516,7 @@ useEffect(() => {
               flexWrap: "wrap",
               justifyContent: "center",
               alignItems: "center",
-              background: "rgba(20, 0, 4, 0.6)",
+              background: "#fffdf7",
               padding: "0.8rem",
               borderRadius: "10px",
               border: "1px solid var(--gold-border)",
@@ -537,9 +537,9 @@ useEffect(() => {
                 style={{
                   padding: "0.45rem 0.7rem",
                   borderRadius: "6px",
-                  background: "rgba(10, 0, 3, 0.8)",
+                  background: "#fffdf7",
                   border: "1px solid var(--gold-border)",
-                  color: "#fff",
+                  color: "#472d22",
                   outline: "none",
                   cursor: "pointer",
                   fontSize: "0.85rem",
@@ -576,7 +576,7 @@ useEffect(() => {
                     width: "100%",
                     padding: "0.45rem 1.8rem 0.45rem 0.7rem",
                     borderRadius: "6px",
-                    background: "rgba(10, 0, 3, 0.8)",
+                    background: "#fffdf7",
                     border: "1px solid var(--gold-border)",
                     color: "var(--text-light)",
                     fontSize: "0.85rem",
@@ -608,12 +608,12 @@ useEffect(() => {
                       left: 0,
                       right: 0,
                       zIndex: 9999,
-                      background: "rgba(26, 0, 4, 0.98)",
+                      background: "#fffdf7",
                       border: "1px solid var(--gold-border)",
                       borderRadius: "6px",
                       maxHeight: "200px",
                       overflowY: "auto",
-                      boxShadow: "0 8px 25px rgba(0, 0, 0, 0.9)",
+                      boxShadow: "0 8px 25px rgba(71, 45, 34, 0.42)",
                       listStyle: "none",
                       padding: "4px 0",
                       margin: 0,
@@ -631,7 +631,7 @@ useEffect(() => {
                           borderBottom: "1px solid rgba(212, 175, 55, 0.15)",
                           textAlign: "left",
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(74, 0, 11, 0.9)")}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#f8eed8")}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                       >
                         📍 {item.label}
@@ -668,11 +668,11 @@ useEffect(() => {
                 textAlign: "center",
                 padding: "0.5rem",
                 marginTop: "0.8rem",
-                color: "#f87171",
+                color: "#9b2c2c",
                 fontSize: "0.85rem",
                 background: "rgba(239, 68, 68, 0.1)",
                 borderRadius: "6px",
-                border: "1px solid #f87171",
+                border: "1px solid #9b2c2c",
               }}
             >
               ⚠️ {panchangError}
@@ -775,11 +775,11 @@ useEffect(() => {
                   </div>
                   <div>
                     <span style={{ fontSize: "0.82rem", color: "var(--text-gold)" }}>Sunrise: </span>
-                    <strong style={{ fontSize: "0.85rem", color: "#fef3c7" }}>{panchangData.sunrise || "N/A"}</strong>
+                    <strong style={{ fontSize: "0.85rem", color: "#f8eed8" }}>{panchangData.sunrise || "N/A"}</strong>
                   </div>
                   <div>
                     <span style={{ fontSize: "0.82rem", color: "var(--text-gold)" }}>Sunset: </span>
-                    <strong style={{ fontSize: "0.85rem", color: "#fef3c7" }}>{panchangData.sunset || "N/A"}</strong>
+                    <strong style={{ fontSize: "0.85rem", color: "#f8eed8" }}>{panchangData.sunset || "N/A"}</strong>
                   </div>
                 </div>
 
@@ -791,11 +791,11 @@ useEffect(() => {
                   </div>
                   <div>
                     <span style={{ fontSize: "0.82rem", color: "var(--text-gold)" }}>Moonrise: </span>
-                    <strong style={{ fontSize: "0.85rem", color: "#fef3c7" }}>{panchangData.moonrise || "N/A"}</strong>
+                    <strong style={{ fontSize: "0.85rem", color: "#f8eed8" }}>{panchangData.moonrise || "N/A"}</strong>
                   </div>
                   <div>
                     <span style={{ fontSize: "0.82rem", color: "var(--text-gold)" }}>Moonset: </span>
-                    <strong style={{ fontSize: "0.85rem", color: "#fef3c7" }}>{panchangData.moonset || "N/A"}</strong>
+                    <strong style={{ fontSize: "0.85rem", color: "#f8eed8" }}>{panchangData.moonset || "N/A"}</strong>
                   </div>
                 </div>
               </div>
@@ -844,9 +844,9 @@ useEffect(() => {
             </div>
           </div>
 
-          <div style={{ textAlign: "center", background: "rgba(20, 0, 4, 0.6)", padding: "2rem", borderRadius: "12px", border: "1px solid var(--gold-border)" }}>
+          <div style={{ textAlign: "center", background: "#fffdf7", padding: "2rem", borderRadius: "12px", border: "1px solid var(--gold-border)" }}>
             <span style={{ fontSize: "3.5rem" }}>✨🪔✨</span>
-            <h3 style={{ fontFamily: '"Cinzel", serif', color: "var(--gold-bright)", margin: "1rem 0" }}>Surprise Someone Special</h3>
+            <h3 style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', color: "var(--gold-bright)", margin: "1rem 0" }}>Surprise Someone Special</h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>Book a ritual in their name for birthdays, anniversaries, or milestones.</p>
             <Link to="/gift-pooja" className="btn-outline">Gift Pooja Now</Link>
           </div>
@@ -864,22 +864,22 @@ useEffect(() => {
         <div style={{ maxWidth: "1150px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1.8rem" }}>
           <div style={{ background: "rgba(31, 2, 6, 0.85)", border: "1px solid var(--gold-border)", borderRadius: "16px", padding: "1.8rem", textAlign: "center" }}>
             <div style={{ fontSize: "2.8rem", marginBottom: "0.8rem" }}>📜</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>Gurukul Certified</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>Gurukul Certified</h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.88rem", lineHeight: "1.6" }}>Trained in Gurukuls across Varanasi, Haridwar, Kanchi, and Ujjain with formal degrees in Karmakanda & Jyotish Shastra.</p>
           </div>
           <div style={{ background: "rgba(31, 2, 6, 0.85)", border: "1px solid var(--gold-border)", borderRadius: "16px", padding: "1.8rem", textAlign: "center" }}>
             <div style={{ fontSize: "2.8rem", marginBottom: "0.8rem" }}>⏳</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>15+ Years Avg. Experience</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>15+ Years Avg. Experience</h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.88rem", lineHeight: "1.6" }}>Senior Acharyas who have conducted over 50,000+ Havan, Rudrabhishek, and Griha Pravesh ceremonies.</p>
           </div>
           <div style={{ background: "rgba(31, 2, 6, 0.85)", border: "1px solid var(--gold-border)", borderRadius: "16px", padding: "1.8rem", textAlign: "center" }}>
             <div style={{ fontSize: "2.8rem", marginBottom: "0.8rem" }}>🪔</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>Vedic Vidhi Precision</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>Vedic Vidhi Precision</h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.88rem", lineHeight: "1.6" }}>Every Mantra, Sankalp, and Havan offering follows strict Shastrik Vidhi with authentic pronunciation.</p>
           </div>
           <div style={{ background: "rgba(31, 2, 6, 0.85)", border: "1px solid var(--gold-border)", borderRadius: "16px", padding: "1.8rem", textAlign: "center" }}>
             <div style={{ fontSize: "2.8rem", marginBottom: "0.8rem" }}>🛡️</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>100% Verified & Punctual</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>100% Verified & Punctual</h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.88rem", lineHeight: "1.6" }}>Background-verified, courteous, and dedicated to delivering a deeply spiritual experience.</p>
           </div>
         </div>

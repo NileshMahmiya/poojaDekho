@@ -8,7 +8,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000
 const SERVER_URL = "http://localhost:8000";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>🕉️ Divine</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>🕉️ Divine</text></svg>";
 
 const getMediaUrl = (filePath) => {
   if (!filePath) return "";
@@ -73,20 +73,20 @@ const MyBookings = () => {
     <div className="my-bookings-page">
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-border: #d4af37;
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-border: #b58a3b;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .my-bookings-page {
           min-height: 100vh;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
-          font-family: 'Poppins', sans-serif;
+          font-family: DM Sans, sans-serif;
           display: flex;
           flex-direction: column;
         }
@@ -97,7 +97,7 @@ const MyBookings = () => {
         }
 
         .mb-header h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.3rem;
           margin-bottom: 0.5rem;
@@ -121,7 +121,7 @@ const MyBookings = () => {
           border-radius: 16px;
           padding: 1.5rem;
           margin-bottom: 1.5rem;
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+          box-shadow: 0 8px 25px rgba(71, 45, 34, 0.42);
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -147,7 +147,7 @@ const MyBookings = () => {
           height: 80px;
           border-radius: 12px;
           overflow: hidden;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           flex-shrink: 0;
         }
@@ -159,7 +159,7 @@ const MyBookings = () => {
         }
 
         .bic-title {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.2rem;
           margin: 0 0 0.3rem 0;
@@ -184,7 +184,7 @@ const MyBookings = () => {
         }
 
         .price-tag {
-          color: #4ade80;
+          color: #2f6b48;
           font-weight: 800;
           font-size: 1.15rem;
         }
@@ -210,20 +210,20 @@ const MyBookings = () => {
 
         .status-badge.success {
           background: rgba(74, 222, 128, 0.18);
-          color: #4ade80;
-          border: 1px solid #4ade80;
+          color: #2f6b48;
+          border: 1px solid #2f6b48;
         }
 
         .status-badge.danger {
           background: rgba(239, 68, 68, 0.18);
-          color: #f87171;
-          border: 1px solid #f87171;
+          color: #9b2c2c;
+          border: 1px solid #9b2c2c;
         }
 
         .status-badge.warning {
           background: rgba(251, 191, 36, 0.18);
-          color: #fbbf24;
-          border: 1px solid #fbbf24;
+          color: #c46a24;
+          border: 1px solid #c46a24;
         }
 
         /* MODAL OVERLAY & POPUP */
@@ -233,7 +233,7 @@ const MyBookings = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(0, 0, 0, 0.85);
+          background: rgba(71, 45, 34, 0.42);
           backdrop-filter: blur(5px);
           z-index: 10000;
           display: flex;
@@ -251,7 +251,7 @@ const MyBookings = () => {
           max-height: 90vh;
           overflow-y: auto;
           padding: 2rem;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+          box-shadow: 0 15px 40px rgba(71, 45, 34, 0.42);
           position: relative;
           color: var(--text-light);
         }
@@ -275,7 +275,7 @@ const MyBookings = () => {
 
         .modal-close-btn:hover {
           background: rgba(239, 68, 68, 0.2);
-          color: #f87171;
+          color: #9b2c2c;
         }
 
         .modal-grid {
@@ -286,7 +286,7 @@ const MyBookings = () => {
         }
 
         .modal-detail-box {
-          background: rgba(15, 0, 3, 0.6);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.18);
           border-radius: 10px;
           padding: 1rem;
@@ -315,16 +315,16 @@ const MyBookings = () => {
         }
 
         .mb-loading { color: var(--gold-bright); font-size: 1.1rem; }
-        .mb-error { color: #f87171; }
+        .mb-error { color: #9b2c2c; }
         .mb-empty { color: var(--text-gold); }
 
         .btn-explore {
           margin-top: 1.2rem;
           padding: 0.75rem 2rem;
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #d97706 100%);
+          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
           border: 1px solid var(--gold-bright);
-          color: #2b0006;
-          font-family: 'Cinzel', serif;
+          color: #f8eed8;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-weight: 800;
           border-radius: 30px;
           cursor: pointer;
@@ -430,7 +430,7 @@ const MyBookings = () => {
                 <span style={{ fontSize: "0.8rem", color: "var(--text-gold)", textTransform: "uppercase" }}>
                   Booking ID #{selectedBooking.bookingID}
                 </span>
-                <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", margin: "0.2rem 0" }}>
+                <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", margin: "0.2rem 0" }}>
                   {selectedBooking.pooja?.title || "Sacred Pooja Ritual"}
                 </h2>
               </div>
@@ -462,7 +462,7 @@ const MyBookings = () => {
               {/* Price Paid */}
               <div className="modal-detail-box">
                 <div className="modal-detail-label">💳 Amount Paid</div>
-                <div className="modal-detail-val" style={{ color: "#4ade80", fontSize: "1.1rem" }}>
+                <div className="modal-detail-val" style={{ color: "#2f6b48", fontSize: "1.1rem" }}>
                   ₹{Number(selectedBooking.pooja?.price || 0).toLocaleString("en-IN")}
                 </div>
               </div>

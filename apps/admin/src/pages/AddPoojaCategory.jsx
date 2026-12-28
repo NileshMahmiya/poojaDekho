@@ -231,7 +231,7 @@ const AddPoojaCategory = () => {
           }}
         >
           <div>
-            <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.8rem" }}>
+            <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.8rem" }}>
               🪔 Manage Pooja Categories
             </h1>
             <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", marginTop: "0.2rem" }}>
@@ -273,7 +273,7 @@ const AddPoojaCategory = () => {
             <div
               style={{
                 display: "flex",
-                background: "rgba(20, 0, 4, 0.7)",
+                background: "#fffdf7",
                 border: "1px solid var(--gold-border)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -284,7 +284,7 @@ const AddPoojaCategory = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -298,7 +298,7 @@ const AddPoojaCategory = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -318,7 +318,7 @@ const AddPoojaCategory = () => {
           style={{
             background: "rgba(220, 38, 38, 0.2)",
             border: "1px solid var(--danger-red)",
-            color: "#fca5a5",
+            color: "#9b2c2c",
             padding: "0.8rem 1.2rem",
             borderRadius: "8px",
             marginBottom: "1.5rem",
@@ -339,7 +339,7 @@ const AddPoojaCategory = () => {
           /* Empty State */
           <div style={{ textAlign: "center", padding: "4rem 1rem" }}>
             <div style={{ fontSize: "3.5rem", marginBottom: "0.8rem" }}>🪔</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "0.4rem" }}>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "0.4rem" }}>
               No categories found
             </h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>
@@ -416,7 +416,7 @@ const AddPoojaCategory = () => {
               >
                 <div>
                   <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🪔</div>
-                  <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
+                  <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
                     {cat.categoryName}
                   </h3>
                   <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", lineHeight: "1.4", marginBottom: "1rem" }}>
@@ -456,7 +456,7 @@ const AddPoojaCategory = () => {
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 border: "1px solid var(--gold-border)",
-                background: pagination.currentPage === 1 ? "rgba(255,255,255,0.05)" : "rgba(20, 0, 4, 0.8)",
+                background: pagination.currentPage === 1 ? "rgba(255,255,255,0.05)" : "#fffdf7",
                 color: pagination.currentPage === 1 ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === 1 ? "not-allowed" : "pointer",
                 fontSize: "0.85rem",
@@ -473,8 +473,8 @@ const AddPoojaCategory = () => {
                   padding: "0.5rem 0.9rem",
                   borderRadius: "6px",
                   border: "1px solid var(--gold-border)",
-                  background: p === pagination.currentPage ? "var(--gold-bright)" : "rgba(20, 0, 4, 0.8)",
-                  color: p === pagination.currentPage ? "#2b0006" : "var(--text-gold)",
+                  background: p === pagination.currentPage ? "var(--gold-bright)" : "#fffdf7",
+                  color: p === pagination.currentPage ? "#f8eed8" : "var(--text-gold)",
                   fontWeight: p === pagination.currentPage ? "700" : "500",
                   cursor: "pointer",
                   fontSize: "0.85rem",
@@ -491,7 +491,7 @@ const AddPoojaCategory = () => {
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 border: "1px solid var(--gold-border)",
-                background: pagination.currentPage === pagination.totalPages ? "rgba(255,255,255,0.05)" : "rgba(20, 0, 4, 0.8)",
+                background: pagination.currentPage === pagination.totalPages ? "rgba(255,255,255,0.05)" : "#fffdf7",
                 color: pagination.currentPage === pagination.totalPages ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === pagination.totalPages ? "not-allowed" : "pointer",
                 fontSize: "0.85rem",
@@ -509,7 +509,7 @@ const AddPoojaCategory = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -523,7 +523,7 @@ const AddPoojaCategory = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "550px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -582,7 +582,7 @@ const AddPoojaCategory = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -596,7 +596,7 @@ const AddPoojaCategory = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "550px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -653,7 +653,7 @@ const AddPoojaCategory = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -667,13 +667,13 @@ const AddPoojaCategory = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "450px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
               textAlign: "center",
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: "3rem", marginBottom: "0.5rem" }}>🗑️</div>
-            <h2 style={{ fontFamily: "Cinzel, serif", color: "#fca5a5", marginBottom: "0.8rem" }}>
+            <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "#9b2c2c", marginBottom: "0.8rem" }}>
               Confirm Deletion
             </h2>
             <p style={{ color: "var(--text-gold)", fontSize: "0.95rem", marginBottom: "1.8rem" }}>
@@ -699,7 +699,7 @@ const AddPoojaCategory = () => {
                 style={{
                   padding: "0.65rem 1.5rem",
                   background: "var(--danger-red)",
-                  color: "#fff",
+                  color: "#472d22",
                   border: "none",
                   borderRadius: "8px",
                   fontWeight: "600",

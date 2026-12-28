@@ -193,19 +193,19 @@ const AdminBookings = () => {
     <div className="admin-bookings-page">
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-border: #d4af37;
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-border: #b58a3b;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .admin-bookings-page {
           padding: 0.5rem 0;
           color: var(--text-light);
-          font-family: 'Poppins', sans-serif;
+          font-family: DM Sans, sans-serif;
         }
 
         .page-title-bar {
@@ -218,7 +218,7 @@ const AdminBookings = () => {
         }
 
         .page-title-bar h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.8rem;
           margin: 0;
@@ -246,7 +246,7 @@ const AdminBookings = () => {
 
         .filter-btn {
           padding: 0.45rem 1rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.3);
           color: var(--text-gold);
           border-radius: 20px;
@@ -257,9 +257,9 @@ const AdminBookings = () => {
         }
 
         .filter-btn.active, .filter-btn:hover {
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #d97706 100%);
+          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
           border-color: var(--gold-bright);
-          color: #2b0006;
+          color: #f8eed8;
           font-weight: 700;
         }
 
@@ -273,7 +273,7 @@ const AdminBookings = () => {
         .search-input {
           width: 100%;
           padding: 0.5rem 1rem 0.5rem 2.2rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           border-radius: 8px;
           color: #fff;
@@ -303,7 +303,7 @@ const AdminBookings = () => {
           border: 1px solid var(--gold-border);
           border-radius: 14px;
           padding: 1.3rem;
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+          box-shadow: 0 6px 20px rgba(71, 45, 34, 0.42);
           transition: transform 0.2s ease, border-color 0.2s ease;
           display: flex;
           flex-direction: column;
@@ -329,14 +329,14 @@ const AdminBookings = () => {
         }
 
         .ab-pooja-title {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.15rem;
           margin: 0.2rem 0 0 0;
         }
 
         .ab-devotee-info {
-          background: rgba(15, 0, 3, 0.6);
+          background: #fffdf7;
           border-radius: 8px;
           padding: 0.8rem;
           margin: 0.8rem 0;
@@ -366,7 +366,7 @@ const AdminBookings = () => {
 
         .status-select {
           padding: 0.35rem 0.6rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           color: var(--gold-bright);
           border-radius: 6px;
@@ -393,7 +393,7 @@ const AdminBookings = () => {
 
         .locked-tag {
           font-size: 0.75rem;
-          color: #9ca3af;
+          color: #7c5e4e;
           font-style: italic;
         }
 
@@ -408,7 +408,7 @@ const AdminBookings = () => {
 
         .page-btn {
           padding: 0.5rem 1.2rem;
-          background: rgba(10, 0, 3, 0.8);
+          background: #fffdf7;
           border: 1px solid var(--gold-border);
           color: var(--gold-bright);
           border-radius: 8px;
@@ -430,16 +430,16 @@ const AdminBookings = () => {
           display: inline-block;
         }
 
-        .status-badge.success { background: rgba(74, 222, 128, 0.18); color: #4ade80; border: 1px solid #4ade80; }
-        .status-badge.danger { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid #f87171; }
-        .status-badge.warning { background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid #fbbf24; }
-        .status-badge.info { background: rgba(96, 165, 250, 0.18); color: #60a5fa; border: 1px solid #60a5fa; }
+        .status-badge.success { background: rgba(74, 222, 128, 0.18); color: #2f6b48; border: 1px solid #2f6b48; }
+        .status-badge.danger { background: rgba(239, 68, 68, 0.18); color: #9b2c2c; border: 1px solid #9b2c2c; }
+        .status-badge.warning { background: rgba(251, 191, 36, 0.18); color: #c46a24; border: 1px solid #c46a24; }
+        .status-badge.info { background: rgba(96, 165, 250, 0.18); color: #c46a24; border: 1px solid #c46a24; }
 
         /* MODAL OVERLAY & POPUP */
         .modal-overlay {
           position: fixed;
           top: 0; left: 0; right: 0; bottom: 0;
-          background: rgba(0, 0, 0, 0.85);
+          background: rgba(71, 45, 34, 0.42);
           backdrop-filter: blur(5px);
           z-index: 10000;
           display: flex;
@@ -457,7 +457,7 @@ const AdminBookings = () => {
           max-height: 90vh;
           overflow-y: auto;
           padding: 2rem;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+          box-shadow: 0 15px 40px rgba(71, 45, 34, 0.42);
           position: relative;
         }
 
@@ -483,7 +483,7 @@ const AdminBookings = () => {
         }
 
         .modal-detail-box {
-          background: rgba(15, 0, 3, 0.6);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.18);
           border-radius: 10px;
           padding: 1rem;
@@ -511,8 +511,8 @@ const AdminBookings = () => {
           margin-bottom: 1.2rem;
         }
 
-        .msg-banner.success { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid #4ade80; }
-        .msg-banner.error { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #f87171; }
+        .msg-banner.success { background: rgba(74, 222, 128, 0.15); color: #2f6b48; border: 1px solid #2f6b48; }
+        .msg-banner.error { background: rgba(239, 68, 68, 0.15); color: #9b2c2c; border: 1px solid #9b2c2c; }
 
         .ab-loading, .ab-error, .ab-empty {
           text-align: center;
@@ -523,7 +523,7 @@ const AdminBookings = () => {
         }
 
         .ab-loading { color: var(--gold-bright); font-size: 1.1rem; }
-        .ab-error { color: #f87171; }
+        .ab-error { color: #9b2c2c; }
         .ab-empty { color: var(--text-gold); }
       `}</style>
 
@@ -724,7 +724,7 @@ const AdminBookings = () => {
                 </span>
                 <h2
                   style={{
-                    fontFamily: "Cinzel, serif",
+                    fontFamily: "Cormorant Garamond, Georgia, serif",
                     color: "var(--gold-bright)",
                     margin: "0.2rem 0",
                   }}

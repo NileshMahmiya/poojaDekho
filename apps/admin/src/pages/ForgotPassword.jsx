@@ -1,13 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
-import Navbar from "../components/Navbar";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+import apiClient from "../services/apiClient";
+import { AuthShell } from "../components/auth/AuthShell";
+import { extractErrorMessage } from "../utils/media";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
-  // Steps: 1: Request OTP, 2: Verify OTP, 3: Reset Password
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
@@ -18,54 +16,57 @@ const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ text: "", type: "" });
 
-  // STEP 1: Request OTP
   const handleRequestOtp = async (e) => {
     e.preventDefault();
     setLoading(true);
     setMessage({ text: "", type: "" });
     try {
-      const res = await axios.post(`${API_BASE_URL}/auth/forgot-password`, { email: email.trim().toLowerCase() });
-      setMessage({ text: res.data.message || "OTP sent to your email address.", type: "success" });
+      const res = await apiClient.post("/auth/forgot-password", {
+        email: email.trim().toLowerCase(),
+      });
+      setMessage({ text: res.data.message || "OTP sent to your email.", type: "success" });
       setStep(2);
     } catch (err) {
-      setMessage({ text: err.response?.data?.message || "Failed to send OTP.", type: "error" });
+      setMessage({ text: extractErrorMessage(err, "Failed to send OTP."), type: "error" });
     } finally {
       setLoading(false);
     }
   };
 
-  // STEP 2: Verify OTP
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
     setLoading(true);
     setMessage({ text: "", type: "" });
     try {
-      const res = await axios.post(`${API_BASE_URL}/auth/verify-otp`, { email: email.trim().toLowerCase(), otp });
+      const res = await apiClient.post("/auth/verify-otp", {
+        email: email.trim().toLowerCase(),
+        otp: otp.trim(),
+      });
       setResetToken(res.data.resetToken || "");
-      setMessage({ text: res.data.message || "OTP verified successfully!", type: "success" });
+      setMessage({ text: res.data.message || "OTP verified!", type: "success" });
       setStep(3);
     } catch (err) {
-      setMessage({ text: err.response?.data?.message || "OTP verification failed.", type: "error" });
+      setMessage({ text: extractErrorMessage(err, "OTP verification failed."), type: "error" });
     } finally {
       setLoading(false);
     }
   };
 
-  // Resend OTP Handler
   const handleResendOtp = async () => {
     setLoading(true);
     setMessage({ text: "", type: "" });
     try {
-      const res = await axios.post(`${API_BASE_URL}/auth/resend-otp`, { email: email.trim().toLowerCase() });
-      setMessage({ text: res.data.message || "New OTP sent to email.", type: "success" });
+      const res = await apiClient.post("/auth/resend-otp", {
+        email: email.trim().toLowerCase(),
+      });
+      setMessage({ text: res.data.message || "New OTP sent.", type: "success" });
     } catch (err) {
-      setMessage({ text: err.response?.data?.message || "Failed to resend OTP.", type: "error" });
+      setMessage({ text: extractErrorMessage(err, "Failed to resend OTP."), type: "error" });
     } finally {
       setLoading(false);
     }
   };
 
-  // STEP 3: Reset Password
   const handleResetPassword = async (e) => {
     e.preventDefault();
     if (newPassword !== confirmNewPassword) {
@@ -75,127 +76,109 @@ const ForgotPassword = () => {
     setLoading(true);
     setMessage({ text: "", type: "" });
     try {
-      const res = await axios.post(`${API_BASE_URL}/auth/reset-password`, {
+      const res = await apiClient.post("/auth/reset-password", {
         resetToken,
         newPassword,
         confirmNewPassword,
       });
-      setMessage({ text: res.data.message || "Password reset successful! Please login.", type: "success" });
-      setTimeout(() => navigate("/login"), 1500);
+      setMessage({ text: res.data.message || "Password reset successful!", type: "success" });
+      setTimeout(() => navigate("/login"), 1400);
     } catch (err) {
-      setMessage({ text: err.response?.data?.message || "Failed to reset password.", type: "error" });
+      setMessage({ text: extractErrorMessage(err, "Failed to reset password."), type: "error" });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ background: "var(--main-bg, #120003)", minHeight: "100vh", color: "#fff" }}>
-      <Navbar />
-      <div style={{ maxWidth: "440px", margin: "4rem auto", padding: "2rem", background: "var(--card-bg, #1f0206)", borderRadius: "16px", border: "2px solid var(--gold-border, rgba(212, 175, 55, 0.5))" }}>
-        <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", textAlign: "center", marginBottom: "0.5rem" }}>
-          🔑 Recover Password
-        </h2>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "1.5rem", fontSize: "0.8rem", color: "var(--text-gold, #d1d5db)" }}>
-          <span style={{ color: step >= 1 ? "#fbbf24" : "inherit", fontWeight: step === 1 ? "bold" : "normal" }}>1. Email</span>
-          <span>→</span>
-          <span style={{ color: step >= 2 ? "#fbbf24" : "inherit", fontWeight: step === 2 ? "bold" : "normal" }}>2. OTP</span>
-          <span>→</span>
-          <span style={{ color: step >= 3 ? "#fbbf24" : "inherit", fontWeight: step === 3 ? "bold" : "normal" }}>3. New Password</span>
-        </div>
-
-        {message.text && (
-          <div style={{ background: message.type === "error" ? "rgba(239, 68, 68, 0.15)" : "rgba(74, 222, 128, 0.15)", border: `1px solid ${message.type === "error" ? "#f87171" : "#4ade80"}`, color: message.type === "error" ? "#fca5a5" : "#4ade80", padding: "0.75rem", borderRadius: "8px", fontSize: "0.85rem", marginBottom: "1rem", textAlign: "center" }}>
-            {message.type === "error" ? "⚠️ " : "✅ "}
-            {message.text}
-          </div>
-        )}
-
-        {/* STEP 1 FORM */}
-        {step === 1 && (
-          <form onSubmit={handleRequestOtp}>
-            <div style={{ marginBottom: "1.2rem" }}>
-              <label style={labelStyle}>Registered Email Address *</label>
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" style={inputStyle} />
-            </div>
-            <button type="submit" disabled={loading} style={btnStyle}>
-              {loading ? "Sending OTP..." : "Send Verification OTP"}
-            </button>
-          </form>
-        )}
-
-        {/* STEP 2 FORM */}
-        {step === 2 && (
-          <form onSubmit={handleVerifyOtp}>
-            <div style={{ marginBottom: "1rem" }}>
-              <label style={labelStyle}>Enter 6-Digit OTP *</label>
-              <input type="text" required value={otp} onChange={(e) => setOtp(e.target.value)} placeholder="e.g. 123456" style={inputStyle} />
-            </div>
-            <button type="submit" disabled={loading} style={btnStyle}>
-              {loading ? "Verifying..." : "Verify OTP"}
-            </button>
-            <button type="button" onClick={handleResendOtp} disabled={loading} style={{ background: "transparent", border: "none", color: "#fbbf24", width: "100%", marginTop: "0.8rem", cursor: "pointer", fontSize: "0.85rem", textDecoration: "underline" }}>
-              Didn't receive OTP? Resend
-            </button>
-          </form>
-        )}
-
-        {/* STEP 3 FORM */}
-        {step === 3 && (
-          <form onSubmit={handleResetPassword}>
-            <div style={{ marginBottom: "1rem" }}>
-              <label style={labelStyle}>New Password *</label>
-              <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="••••••••" style={inputStyle} />
-            </div>
-            <div style={{ marginBottom: "1.2rem" }}>
-              <label style={labelStyle}>Confirm New Password *</label>
-              <input type="password" required value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} placeholder="••••••••" style={inputStyle} />
-            </div>
-            <button type="submit" disabled={loading} style={btnStyle}>
-              {loading ? "Resetting..." : "Save New Password"}
-            </button>
-          </form>
-        )}
-
-        <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-          <Link to="/login" style={{ color: "var(--gold-bright, #fbbf24)", fontSize: "0.85rem" }}>
-            ← Return to Login
-          </Link>
-        </div>
+    <AuthShell
+      eyebrow="Account Recovery"
+      title="Recover Password"
+      subtitle="Verify your email with a 6-digit code to set a new password securely."
+      footer={
+        <Link to="/login" style={{ color: "#c46a24", fontWeight: 600, textDecoration: "none" }}>
+          ← Return to Sign In
+        </Link>
+      }
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          borderBottom: "1px solid rgba(181,138,59,0.28)",
+          paddingBottom: "0.75rem",
+          marginBottom: "1.2rem",
+          fontSize: "0.72rem",
+          letterSpacing: "0.1em",
+          textTransform: "uppercase",
+          color: "#7c5e4e",
+        }}
+      >
+        <span style={{ color: step >= 1 ? "#c46a24" : undefined, fontWeight: step === 1 ? 600 : 400 }}>1. Email</span>
+        <span style={{ color: step >= 2 ? "#c46a24" : undefined, fontWeight: step === 2 ? 600 : 400 }}>2. OTP</span>
+        <span style={{ color: step >= 3 ? "#c46a24" : undefined, fontWeight: step === 3 ? 600 : 400 }}>3. Reset</span>
       </div>
-    </div>
+
+      {message.text && (
+        <div
+          style={{
+            background: message.type === "error" ? "#f9eded" : "#eef5f0",
+            border: `1px solid ${message.type === "error" ? "rgba(155,44,44,0.35)" : "rgba(47,107,72,0.35)"}`,
+            color: message.type === "error" ? "#9b2c2c" : "#2f6b48",
+            padding: "0.7rem 0.9rem",
+            borderRadius: "4px",
+            fontSize: "0.84rem",
+            marginBottom: "1rem",
+          }}
+        >
+          {message.text}
+        </div>
+      )}
+
+      {step === 1 && (
+        <form onSubmit={handleRequestOtp} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div className="form-group">
+            <label>Registered Email Address *</label>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </div>
+          <button type="submit" disabled={loading} className="btn-action" style={{ width: "100%", justifyContent: "center" }}>
+            {loading ? "Sending OTP…" : "Send Verification OTP"}
+          </button>
+        </form>
+      )}
+
+      {step === 2 && (
+        <form onSubmit={handleVerifyOtp} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div className="form-group">
+            <label>Enter 6-Digit OTP *</label>
+            <input type="text" required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="123456" />
+          </div>
+          <button type="submit" disabled={loading} className="btn-action" style={{ width: "100%", justifyContent: "center" }}>
+            {loading ? "Verifying…" : "Verify OTP"}
+          </button>
+          <button type="button" onClick={handleResendOtp} disabled={loading} className="btn-secondary" style={{ width: "100%" }}>
+            Resend OTP
+          </button>
+        </form>
+      )}
+
+      {step === 3 && (
+        <form onSubmit={handleResetPassword} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div className="form-group">
+            <label>New Password *</label>
+            <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="At least 6 characters" />
+          </div>
+          <div className="form-group">
+            <label>Confirm New Password *</label>
+            <input type="password" required value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} placeholder="Re-enter password" />
+          </div>
+          <button type="submit" disabled={loading} className="btn-action" style={{ width: "100%", justifyContent: "center" }}>
+            {loading ? "Updating…" : "Save New Password"}
+          </button>
+        </form>
+      )}
+    </AuthShell>
   );
-};
-
-const inputStyle = {
-  width: "100%",
-  padding: "0.75rem",
-  background: "rgba(10, 0, 3, 0.8)",
-  border: "1px solid var(--gold-border, rgba(212, 175, 55, 0.4))",
-  borderRadius: "8px",
-  color: "#fff",
-  fontSize: "0.9rem",
-  outline: "none",
-};
-
-const labelStyle = {
-  display: "block",
-  color: "var(--gold-bright, #fbbf24)",
-  fontSize: "0.85rem",
-  marginBottom: "0.4rem",
-  fontWeight: "600",
-};
-
-const btnStyle = {
-  width: "100%",
-  padding: "0.85rem",
-  background: "linear-gradient(135deg, #d4af37, #b8860b)",
-  border: "none",
-  color: "#000",
-  fontWeight: "800",
-  fontSize: "1rem",
-  borderRadius: "8px",
-  cursor: "pointer",
 };
 
 export default ForgotPassword;

@@ -354,7 +354,7 @@ const ManageSamagriList = () => {
           }}
         >
           <div>
-            <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.8rem" }}>
+            <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.8rem" }}>
               🌿 Manage Sacred Samagri Lists
             </h1>
             <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", marginTop: "0.2rem" }}>
@@ -397,7 +397,7 @@ const ManageSamagriList = () => {
             <div
               style={{
                 display: "flex",
-                background: "rgba(20, 0, 4, 0.7)",
+                background: "#fffdf7",
                 border: "1px solid var(--gold-border)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -408,7 +408,7 @@ const ManageSamagriList = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -422,7 +422,7 @@ const ManageSamagriList = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   fontSize: "0.82rem",
@@ -442,7 +442,7 @@ const ManageSamagriList = () => {
           style={{
             background: "rgba(220, 38, 38, 0.2)",
             border: "1px solid var(--danger-red)",
-            color: "#fca5a5",
+            color: "#9b2c2c",
             padding: "0.8rem 1.2rem",
             borderRadius: "8px",
             marginBottom: "1.5rem",
@@ -462,7 +462,7 @@ const ManageSamagriList = () => {
         ) : filteredLists.length === 0 ? (
           <div style={{ textAlign: "center", padding: "4rem 1rem" }}>
             <div style={{ fontSize: "3.5rem", marginBottom: "0.8rem" }}>🌿</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "0.4rem" }}>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "0.4rem" }}>
               No samagri lists found
             </h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>
@@ -566,7 +566,7 @@ const ManageSamagriList = () => {
                 >
                   <div>
                     <div style={{ fontSize: "2.2rem", marginBottom: "0.5rem" }}>🌿</div>
-                    <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.15rem", marginBottom: "0.4rem" }}>
+                    <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.15rem", marginBottom: "0.4rem" }}>
                       {item.samagriListTitle}
                     </h3>
                     <p style={{ fontSize: "0.82rem", color: "var(--text-gold)", lineHeight: "1.4", marginBottom: "1rem" }}>
@@ -622,7 +622,7 @@ const ManageSamagriList = () => {
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 border: "1px solid var(--gold-border)",
-                background: pagination.currentPage === 1 ? "rgba(255,255,255,0.05)" : "rgba(20, 0, 4, 0.8)",
+                background: pagination.currentPage === 1 ? "rgba(255,255,255,0.05)" : "#fffdf7",
                 color: pagination.currentPage === 1 ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === 1 ? "not-allowed" : "pointer",
                 fontSize: "0.85rem",
@@ -639,8 +639,8 @@ const ManageSamagriList = () => {
                   padding: "0.5rem 0.9rem",
                   borderRadius: "6px",
                   border: "1px solid var(--gold-border)",
-                  background: p === pagination.currentPage ? "var(--gold-bright)" : "rgba(20, 0, 4, 0.8)",
-                  color: p === pagination.currentPage ? "#2b0006" : "var(--text-gold)",
+                  background: p === pagination.currentPage ? "var(--gold-bright)" : "#fffdf7",
+                  color: p === pagination.currentPage ? "#f8eed8" : "var(--text-gold)",
                   fontWeight: p === pagination.currentPage ? "700" : "500",
                   cursor: "pointer",
                   fontSize: "0.85rem",
@@ -657,7 +657,7 @@ const ManageSamagriList = () => {
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 border: "1px solid var(--gold-border)",
-                background: pagination.currentPage === pagination.totalPages ? "rgba(255,255,255,0.05)" : "rgba(20, 0, 4, 0.8)",
+                background: pagination.currentPage === pagination.totalPages ? "rgba(255,255,255,0.05)" : "#fffdf7",
                 color: pagination.currentPage === pagination.totalPages ? "#666" : "var(--gold-bright)",
                 cursor: pagination.currentPage === pagination.totalPages ? "not-allowed" : "pointer",
                 fontSize: "0.85rem",
@@ -675,7 +675,7 @@ const ManageSamagriList = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.85)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(5px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -691,7 +691,7 @@ const ManageSamagriList = () => {
               maxHeight: "90vh",
               overflowY: "auto",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -723,10 +723,10 @@ const ManageSamagriList = () => {
                   style={{
                     width: "100%",
                     padding: "0.75rem",
-                    background: "rgba(20, 0, 4, 0.8)",
+                    background: "#fffdf7",
                     border: "1px solid var(--gold-border)",
                     borderRadius: "8px",
-                    color: "#fff",
+                    color: "#472d22",
                     outline: "none",
                   }}
                 />
@@ -734,7 +734,7 @@ const ManageSamagriList = () => {
 
               {/* Dynamic Header Sections */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.8rem" }}>
-                <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.1rem", margin: 0 }}>
+                <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.1rem", margin: 0 }}>
                   📜 Sections & Items
                 </h3>
                 <button
@@ -769,7 +769,7 @@ const ManageSamagriList = () => {
                   <div
                     key={hIdx}
                     style={{
-                      background: "rgba(10, 0, 3, 0.6)",
+                      background: "#fffdf7",
                       border: "1px solid rgba(212, 175, 55, 0.3)",
                       borderRadius: "10px",
                       padding: "1rem",
@@ -786,7 +786,7 @@ const ManageSamagriList = () => {
                         style={{
                           flex: 1,
                           padding: "0.5rem 0.8rem",
-                          background: "rgba(20, 0, 4, 0.8)",
+                          background: "#fffdf7",
                           border: "1px solid var(--gold-border)",
                           borderRadius: "6px",
                           color: "var(--gold-bright)",
@@ -798,7 +798,7 @@ const ManageSamagriList = () => {
                         <button
                           type="button"
                           onClick={() => handleRemoveHeader(hIdx)}
-                          style={{ background: "transparent", border: "none", color: "#f87171", cursor: "pointer", fontSize: "1.1rem" }}
+                          style={{ background: "transparent", border: "none", color: "#9b2c2c", cursor: "pointer", fontSize: "1.1rem" }}
                         >
                           ✕
                         </button>
@@ -816,10 +816,10 @@ const ManageSamagriList = () => {
                           style={{
                             width: "100%",
                             padding: "0.4rem 0.8rem",
-                            background: "rgba(0, 0, 0, 0.6)",
+                            background: "rgba(71, 45, 34, 0.42)",
                             border: "1px solid rgba(212, 175, 55, 0.4)",
                             borderRadius: "6px",
-                            color: "#fff",
+                            color: "#472d22",
                             fontSize: "0.8rem",
                             outline: "none",
                           }}
@@ -828,7 +828,7 @@ const ManageSamagriList = () => {
                           <button
                             type="button"
                             onClick={() => handleItemSearchChange(hIdx, "")}
-                            style={{ position: "absolute", right: "8px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "#9ca3af", cursor: "pointer", fontSize: "0.8rem" }}
+                            style={{ position: "absolute", right: "8px", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "#7c5e4e", cursor: "pointer", fontSize: "0.8rem" }}
                           >
                             ✕
                           </button>
@@ -846,8 +846,8 @@ const ManageSamagriList = () => {
                         }}
                         style={{
                           background: "rgba(74, 222, 128, 0.15)",
-                          border: "1px solid #4ade80",
-                          color: "#4ade80",
+                          border: "1px solid #2f6b48",
+                          color: "#2f6b48",
                           borderRadius: "6px",
                           padding: "0.4rem 0.7rem",
                           fontSize: "0.75rem",
@@ -890,8 +890,8 @@ const ManageSamagriList = () => {
                                 fontSize: "0.75rem",
                                 cursor: "pointer",
                                 border: isSelected ? "1px solid var(--gold-bright)" : "1px solid rgba(212, 175, 55, 0.2)",
-                                background: isSelected ? "var(--saffron-gold)" : "rgba(30, 0, 6, 0.6)",
-                                color: isSelected ? "#2b0006" : "var(--text-gold)",
+                                background: isSelected ? "var(--saffron-gold)" : "#fffdf7",
+                                color: isSelected ? "#f8eed8" : "var(--text-gold)",
                                 fontWeight: isSelected ? "700" : "400",
                               }}
                             >
@@ -945,7 +945,7 @@ const ManageSamagriList = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.9)",
+            background: "rgba(71, 45, 34, 0.42)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 3000, padding: "1rem",
           }}
@@ -961,7 +961,7 @@ const ManageSamagriList = () => {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", margin: "0 0 1rem 0" }}>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", margin: "0 0 1rem 0" }}>
               ✨ Add New Item to Master DB
             </h3>
 
@@ -998,7 +998,7 @@ const ManageSamagriList = () => {
                     style={{
                       width: "100%",
                       padding: "0.75rem",
-                      background: "rgba(20, 0, 4, 0.8)",
+                      background: "#fffdf7",
                       border: "1px solid var(--gold-border)",
                       borderRadius: "8px",
                       color: "var(--gold-bright)",
@@ -1006,7 +1006,7 @@ const ManageSamagriList = () => {
                     }}
                   >
                     {quantityTypes.map((qt) => (
-                      <option key={qt._id} value={qt._id} style={{ background: "#2b0006", color: "#fff" }}>
+                      <option key={qt._id} value={qt._id} style={{ background: "#f8eed8", color: "#472d22" }}>
                         {qt.typeName} ({qt.quantityShortForm})
                       </option>
                     ))}
@@ -1037,7 +1037,7 @@ const ManageSamagriList = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.8)",
+            background: "rgba(71, 45, 34, 0.42)",
             backdropFilter: "blur(4px)",
             display: "flex", alignItems: "center", justifyContent: "center",
             zIndex: 2000, padding: "1rem",
@@ -1051,13 +1051,13 @@ const ManageSamagriList = () => {
               borderRadius: "16px",
               width: "100%", maxWidth: "450px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
               textAlign: "center",
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: "3rem", marginBottom: "0.5rem" }}>🗑️</div>
-            <h2 style={{ fontFamily: "Cinzel, serif", color: "#fca5a5", marginBottom: "0.8rem" }}>
+            <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "#9b2c2c", marginBottom: "0.8rem" }}>
               Confirm Deletion
             </h2>
             <p style={{ color: "var(--text-gold)", fontSize: "0.95rem", marginBottom: "1.8rem" }}>
@@ -1083,7 +1083,7 @@ const ManageSamagriList = () => {
                 style={{
                   padding: "0.65rem 1.5rem",
                   background: "var(--danger-red)",
-                  color: "#fff",
+                  color: "#472d22",
                   border: "none",
                   borderRadius: "8px",
                   fontWeight: "600",

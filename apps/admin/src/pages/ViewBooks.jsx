@@ -5,7 +5,7 @@ const API_BASE_URL = "http://localhost:8000/api/v1/book";
 const SERVER_URL = "http://localhost:8000";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>📖 No Cover</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>📖 No Cover</text></svg>";
 
 const getMediaUrl = (filePath) => {
   if (!filePath) return "";
@@ -88,7 +88,7 @@ const ViewBooks = () => {
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "2rem 1rem" }}>
         {/* Banner Section */}
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "2.3rem" }}>
+          <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "2.3rem" }}>
             🕉️ Sacred Devotional Library
           </h1>
           <p style={{ color: "var(--text-gold)", fontSize: "1rem", marginTop: "0.4rem" }}>
@@ -130,7 +130,7 @@ const ViewBooks = () => {
             <div
               style={{
                 display: "flex",
-                background: "rgba(20, 0, 4, 0.7)",
+                background: "#fffdf7",
                 border: "1px solid var(--gold-border)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -141,7 +141,7 @@ const ViewBooks = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   cursor: "pointer",
@@ -154,7 +154,7 @@ const ViewBooks = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   cursor: "pointer",
@@ -167,7 +167,7 @@ const ViewBooks = () => {
         </div>
 
         {errorMessage && (
-          <div style={{ background: "rgba(220, 38, 38, 0.2)", border: "1px solid var(--danger-red)", color: "#fca5a5", padding: "0.8rem", borderRadius: "8px", marginBottom: "1.5rem" }}>
+          <div style={{ background: "rgba(220, 38, 38, 0.2)", border: "1px solid var(--danger-red)", color: "#9b2c2c", padding: "0.8rem", borderRadius: "8px", marginBottom: "1.5rem" }}>
             ⚠️ {errorMessage}
           </div>
         )}
@@ -180,7 +180,7 @@ const ViewBooks = () => {
         ) : filteredBooks.length === 0 ? (
           <div style={{ textAlign: "center", padding: "4rem 1rem", background: "var(--card-bg)", borderRadius: "12px", border: "1px solid var(--gold-border)" }}>
             <div style={{ fontSize: "3rem", marginBottom: "0.5rem" }}>📖</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)" }}>No Books Found</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)" }}>No Books Found</h3>
             <p style={{ color: "var(--text-gold)" }}>Try searching for a different scripture title.</p>
           </div>
         ) : viewMode === "grid" ? (
@@ -203,7 +203,7 @@ const ViewBooks = () => {
                     boxShadow: "0 8px 20px rgba(0, 0, 0, 0.4)",
                   }}
                 >
-                  <div style={{ height: "230px", background: "#1a0004", padding: "10px" }}>
+                  <div style={{ height: "230px", background: "#fffdf7", padding: "10px" }}>
                     <img
                       src={coverUrl || FALLBACK_IMAGE}
                       alt={book.bookTitle}
@@ -217,7 +217,7 @@ const ViewBooks = () => {
 
                   <div style={{ padding: "1.2rem", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <div>
-                      <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
+                      <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
                         {book.bookTitle}
                       </h3>
                       <p style={{ color: "var(--text-gold)", fontSize: "0.85rem", lineHeight: "1.4", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", marginBottom: "1rem" }}>
@@ -270,7 +270,7 @@ const ViewBooks = () => {
                         {serialNo}
                       </td>
                       <td>
-                        <div style={{ width: "50px", height: "70px", background: "#1a0004", borderRadius: "4px", border: "1px solid var(--gold-border)", overflow: "hidden" }}>
+                        <div style={{ width: "50px", height: "70px", background: "#fffdf7", borderRadius: "4px", border: "1px solid var(--gold-border)", overflow: "hidden" }}>
                           <img
                             src={coverUrl || FALLBACK_IMAGE}
                             alt={book.bookTitle}
@@ -311,7 +311,7 @@ const ViewBooks = () => {
             <button
               onClick={() => handlePageChange(pagination.currentPage - 1)}
               disabled={pagination.currentPage === 1}
-              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "rgba(20, 0, 4, 0.8)", color: "var(--gold-bright)", cursor: "pointer" }}
+              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "#fffdf7", color: "var(--gold-bright)", cursor: "pointer" }}
             >
               Previous
             </button>
@@ -323,8 +323,8 @@ const ViewBooks = () => {
                   padding: "0.5rem 0.9rem",
                   borderRadius: "6px",
                   border: "1px solid var(--gold-border)",
-                  background: p === pagination.currentPage ? "var(--gold-bright)" : "rgba(20, 0, 4, 0.8)",
-                  color: p === pagination.currentPage ? "#2b0006" : "var(--text-gold)",
+                  background: p === pagination.currentPage ? "var(--gold-bright)" : "#fffdf7",
+                  color: p === pagination.currentPage ? "#f8eed8" : "var(--text-gold)",
                   fontWeight: "700",
                   cursor: "pointer",
                 }}
@@ -335,7 +335,7 @@ const ViewBooks = () => {
             <button
               onClick={() => handlePageChange(pagination.currentPage + 1)}
               disabled={pagination.currentPage === pagination.totalPages}
-              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "rgba(20, 0, 4, 0.8)", color: "var(--gold-bright)", cursor: "pointer" }}
+              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "#fffdf7", color: "var(--gold-bright)", cursor: "pointer" }}
             >
               Next
             </button>
@@ -349,7 +349,7 @@ const ViewBooks = () => {
           style={{
             position: "fixed",
             top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0, 0, 0, 0.9)",
+            background: "rgba(71, 45, 34, 0.42)",
             zIndex: 3000,
             display: "flex",
             flexDirection: "column",
@@ -357,7 +357,7 @@ const ViewBooks = () => {
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.8rem", padding: "0 0.5rem" }}>
-            <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.2rem" }}>
+            <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.2rem" }}>
               📖 {selectedPdf.title}
             </h2>
             <div style={{ display: "flex", gap: "0.8rem" }}>
@@ -366,13 +366,13 @@ const ViewBooks = () => {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ background: "var(--gold-bright)", color: "#2b0006", padding: "0.4rem 1rem", borderRadius: "6px", fontWeight: "600", textDecoration: "none" }}
+                style={{ background: "var(--gold-bright)", color: "#f8eed8", padding: "0.4rem 1rem", borderRadius: "6px", fontWeight: "600", textDecoration: "none" }}
               >
                 ⬇️ Download PDF
               </a>
               <button
                 onClick={() => setSelectedPdf(null)}
-                style={{ background: "var(--danger-red)", color: "#fff", border: "none", padding: "0.4rem 1rem", borderRadius: "6px", fontWeight: "600", cursor: "pointer" }}
+                style={{ background: "var(--danger-red)", color: "#472d22", border: "none", padding: "0.4rem 1rem", borderRadius: "6px", fontWeight: "600", cursor: "pointer" }}
               >
                 ✕ Close
               </button>

@@ -8,23 +8,23 @@ const AboutUs = () => {
       {/* Embedded CSS Styles */}
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --deep-dark: #1a0004;
-          --saffron-orange: #d97706;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-light: #fef3c7;
-          --gold-border: #d4af37;
-          --card-bg: rgba(43, 0, 6, 0.85);
-          --card-bg-light: rgba(74, 0, 11, 0.6);
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --deep-dark: #fffdf7;
+          --saffron-orange: #c46a24;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-light: #f8eed8;
+          --gold-border: #b58a3b;
+          --card-bg: #fffdf7;
+          --card-bg-light: #f8eed8;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .about-page-container {
-          font-family: 'Poppins', sans-serif;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          font-family: DM Sans, sans-serif;
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
           min-height: 100vh;
           line-height: 1.6;
@@ -37,7 +37,7 @@ const AboutUs = () => {
         }
 
         .page-header h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.5rem;
         }
@@ -75,12 +75,12 @@ const AboutUs = () => {
           border: 2px solid var(--gold-border);
           border-radius: 16px;
           padding: 2.5rem;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+          box-shadow: 0 10px 30px rgba(71, 45, 34, 0.42);
           margin-bottom: 2.5rem;
         }
 
         .about-card h2 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.6rem;
           margin-bottom: 1rem;
@@ -110,7 +110,7 @@ const AboutUs = () => {
         }
 
         .stat-number {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-size: 2.2rem;
           color: var(--gold-bright);
           font-weight: 700;
@@ -131,7 +131,7 @@ const AboutUs = () => {
         }
 
         .value-card {
-          background: rgba(20, 0, 4, 0.6);
+          background: #fffdf7;
           border: 1px solid rgba(212, 175, 55, 0.4);
           border-radius: 12px;
           padding: 1.5rem;
@@ -144,7 +144,7 @@ const AboutUs = () => {
         }
 
         .value-card h3 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.1rem;
           margin-bottom: 0.5rem;
@@ -173,7 +173,7 @@ const AboutUs = () => {
         }
 
         .footer-col h3 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.1rem;
           margin-bottom: 1rem;
@@ -220,7 +220,7 @@ const AboutUs = () => {
         <section className="about-card">
           <h2>Preserving Sacred Heritage</h2>
           <p>
-            Divine Pooja was founded with a single sacred vision: to make
+            PoojaDekho was founded with a single sacred vision: to make
             authentic, Vedic-compliant spiritual ceremonies accessible to
             devotees worldwide regardless of geographical barriers.
           </p>
@@ -286,7 +286,7 @@ const AboutUs = () => {
       <footer className="about-footer">
         <div className="footer-grid">
           <div className="footer-col">
-            <h3>Divine Pooja</h3>
+            <h3>PoojaDekho</h3>
             <p style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>
               Your trusted platform for authentic Vedic rituals, certified
               pandits, and pure samagri delivery.
@@ -317,7 +317,7 @@ const AboutUs = () => {
           </div>
         </div>
         <div className="footer-bottom">
-          &copy; {new Date().getFullYear()} Divine Pooja Services. All Rights Reserved.
+          &copy; {new Date().getFullYear()} PoojaDekho Services. All Rights Reserved.
         </div>
       </footer>
     </div>

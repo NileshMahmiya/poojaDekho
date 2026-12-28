@@ -1,21 +1,24 @@
-import React from "react";
 import { Navigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { LotusDivider, SacredEmblem } from "../BrandMark";
 
 const LoadingScreen = () => (
   <div
     style={{
       minHeight: "100vh",
       display: "flex",
+      flexDirection: "column",
+      gap: "0.85rem",
       alignItems: "center",
       justifyContent: "center",
-      background: "#1a0004",
-      color: "#fbbf24",
+      background: "#fff8e9",
+      color: "#472d22",
       fontFamily: "Cormorant Garamond, Georgia, serif",
-      fontSize: "1.25rem",
+      fontSize: "1.35rem",
     }}
   >
-    Verifying session…
+    <SacredEmblem size={42} color="#c46a24" />
+    <span>Verifying sacred session…</span>
   </div>
 );
 
@@ -48,33 +51,49 @@ export const ProtectedAdminRoute = ({ children }) => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#1a0004",
-          color: "#fff8e9",
+          background: "#fff8e9",
+          color: "#472d22",
           padding: "2rem",
           textAlign: "center",
-          gap: "1rem",
         }}
       >
-        <h1 style={{ fontFamily: "Cormorant Garamond, serif", color: "#fbbf24" }}>
-          Administrator Access Required
-        </h1>
-        <p style={{ maxWidth: "420px", color: "#f3e5ab", fontSize: "0.95rem" }}>
-          Your current account does not have administrator permissions for the
-          PoojaDekho Admin Panel.
-        </p>
-        <Link
-          to="/"
-          style={{
-            padding: "0.65rem 1.5rem",
-            borderRadius: "6px",
-            background: "#c46a24",
-            color: "#fff8e9",
-            textDecoration: "none",
-            fontWeight: 600,
-          }}
+        <div
+          className="sacred-frame"
+          style={{ maxWidth: "460px", width: "100%", padding: "2.8rem 2.2rem" }}
         >
-          Return Home
-        </Link>
+          <SacredEmblem size={44} color="#c46a24" />
+          <h1
+            style={{
+              fontFamily: "Cormorant Garamond, serif",
+              fontSize: "2.1rem",
+              marginTop: "1rem",
+              color: "#472d22",
+            }}
+          >
+            Administrator Access Required
+          </h1>
+          <LotusDivider style={{ margin: "1rem auto" }} />
+          <p style={{ color: "#7c5e4e", fontSize: "0.92rem", lineHeight: 1.65 }}>
+            Your current account does not have administrator permissions for the
+            PoojaDekho Admin Panel.
+          </p>
+          <Link
+            to="/"
+            style={{
+              display: "inline-block",
+              marginTop: "1.5rem",
+              padding: "0.7rem 1.8rem",
+              borderRadius: "4px",
+              background: "#c46a24",
+              color: "#fff8e9",
+              textDecoration: "none",
+              fontSize: "0.88rem",
+              fontWeight: 500,
+            }}
+          >
+            Return to Portal
+          </Link>
+        </div>
       </div>
     );
   }

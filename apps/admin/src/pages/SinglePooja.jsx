@@ -11,7 +11,7 @@ const POOJA_API = `${API_BASE_URL}/pooja-details`;
 const SERVER_URL = "http://localhost:8000";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>🕉️ No Image</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>🕉️ No Image</text></svg>";
 
 const getMediaUrl = (filePath) => {
   if (!filePath) return "";
@@ -140,12 +140,12 @@ const VedicDatePicker = ({ selectedDate, onDateSelect }) => {
   return (
     <div
       style={{
-        background: "rgba(15, 0, 3, 0.95)",
-        border: "1px solid var(--gold-border, #d4af37)",
+        background: "#fffdf7",
+        border: "1px solid var(--gold-border, #b58a3b)",
         borderRadius: "12px",
         padding: "1rem",
         marginTop: "0.5rem",
-        boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
+        boxShadow: "0 10px 25px rgba(71, 45, 34, 0.42)",
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
@@ -154,8 +154,8 @@ const VedicDatePicker = ({ selectedDate, onDateSelect }) => {
           onClick={handlePrevMonth}
           style={{
             background: "rgba(212, 175, 55, 0.15)",
-            border: "1px solid var(--gold-border, #d4af37)",
-            color: "var(--gold-bright, #fbbf24)",
+            border: "1px solid var(--gold-border, #b58a3b)",
+            color: "var(--gold-bright, #c46a24)",
             borderRadius: "6px",
             padding: "0.3rem 0.7rem",
             cursor: "pointer",
@@ -164,7 +164,7 @@ const VedicDatePicker = ({ selectedDate, onDateSelect }) => {
         >
           ←
         </button>
-        <span style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", fontWeight: "700", fontSize: "1rem" }}>
+        <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright, #c46a24)", fontWeight: "700", fontSize: "1rem" }}>
           {monthNames[month]} {year}
         </span>
         <button
@@ -172,8 +172,8 @@ const VedicDatePicker = ({ selectedDate, onDateSelect }) => {
           onClick={handleNextMonth}
           style={{
             background: "rgba(212, 175, 55, 0.15)",
-            border: "1px solid var(--gold-border, #d4af37)",
-            color: "var(--gold-bright, #fbbf24)",
+            border: "1px solid var(--gold-border, #b58a3b)",
+            color: "var(--gold-bright, #c46a24)",
             borderRadius: "6px",
             padding: "0.3rem 0.7rem",
             cursor: "pointer",
@@ -184,7 +184,7 @@ const VedicDatePicker = ({ selectedDate, onDateSelect }) => {
         </button>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", textAlign: "center", marginBottom: "0.5rem", fontSize: "0.75rem", fontWeight: "700", color: "var(--text-gold, #f3e5ab)" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", textAlign: "center", marginBottom: "0.5rem", fontSize: "0.75rem", fontWeight: "700", color: "var(--text-gold, #5a3e31)" }}>
         {dayNames.map((d) => (
           <div key={d}>{d}</div>
         ))}
@@ -208,9 +208,9 @@ const VedicDatePicker = ({ selectedDate, onDateSelect }) => {
               onClick={() => onDateSelect(dateString)}
               style={{
                 height: "34px",
-                border: isSelected ? "2px solid var(--gold-bright, #fbbf24)" : "1px solid rgba(212, 175, 55, 0.15)",
+                border: isSelected ? "2px solid var(--gold-bright, #c46a24)" : "1px solid rgba(212, 175, 55, 0.15)",
                 borderRadius: "8px",
-                background: isSelected ? "linear-gradient(135deg, #d4af37, #b8860b)" : isPast ? "rgba(40, 0, 8, 0.3)" : "rgba(25, 0, 5, 0.7)",
+                background: isSelected ? "linear-gradient(135deg, #b58a3b, #9e4f14)" : isPast ? "rgba(40, 0, 8, 0.3)" : "rgba(25, 0, 5, 0.7)",
                 color: isSelected ? "#000" : isPast ? "rgba(255, 255, 255, 0.2)" : "#fff",
                 fontWeight: isSelected ? "800" : "500",
                 fontSize: "0.85rem",
@@ -236,8 +236,8 @@ const AddressCard = ({ address, isSelected, onSelect, onEdit, onDelete, isDeleti
     <div
       onClick={() => onSelect(address)}
       style={{
-        border: isSelected ? "2px solid var(--gold-bright, #fbbf24)" : "1px solid rgba(212, 175, 55, 0.3)",
-        background: isSelected ? "rgba(212, 175, 55, 0.12)" : "rgba(20, 0, 4, 0.6)",
+        border: isSelected ? "2px solid var(--gold-bright, #c46a24)" : "1px solid rgba(212, 175, 55, 0.3)",
+        background: isSelected ? "rgba(212, 175, 55, 0.12)" : "#fffdf7",
         borderRadius: "12px",
         padding: "1rem",
         marginBottom: "0.8rem",
@@ -248,8 +248,8 @@ const AddressCard = ({ address, isSelected, onSelect, onEdit, onDelete, isDeleti
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.4rem" }}>
         <span
           style={{
-            background: isSelected ? "var(--gold-bright, #fbbf24)" : "rgba(212, 175, 55, 0.2)",
-            color: isSelected ? "#000" : "var(--gold-bright, #fbbf24)",
+            background: isSelected ? "var(--gold-bright, #c46a24)" : "rgba(212, 175, 55, 0.2)",
+            color: isSelected ? "#000" : "var(--gold-bright, #c46a24)",
             padding: "0.2rem 0.6rem",
             borderRadius: "12px",
             fontSize: "0.75rem",
@@ -263,7 +263,7 @@ const AddressCard = ({ address, isSelected, onSelect, onEdit, onDelete, isDeleti
           <button
             type="button"
             onClick={() => onEdit(address)}
-            style={{ background: "transparent", border: "none", color: "var(--gold-bright, #fbbf24)", cursor: "pointer", fontSize: "0.8rem", textDecoration: "underline" }}
+            style={{ background: "transparent", border: "none", color: "var(--gold-bright, #c46a24)", cursor: "pointer", fontSize: "0.8rem", textDecoration: "underline" }}
           >
             Edit
           </button>
@@ -271,18 +271,18 @@ const AddressCard = ({ address, isSelected, onSelect, onEdit, onDelete, isDeleti
             type="button"
             disabled={isDeleting}
             onClick={() => onDelete(address._id)}
-            style={{ background: "transparent", border: "none", color: "#f87171", cursor: "pointer", fontSize: "0.8rem", textDecoration: "underline" }}
+            style={{ background: "transparent", border: "none", color: "#9b2c2c", cursor: "pointer", fontSize: "0.8rem", textDecoration: "underline" }}
           >
             {isDeleting ? "Deleting..." : "Delete"}
           </button>
         </div>
       </div>
 
-      <div style={{ color: "#fff", fontWeight: "600", fontSize: "0.95rem" }}>{address.fullName}</div>
-      <div style={{ color: "var(--text-gold, #d1d5db)", fontSize: "0.85rem", marginTop: "0.2rem" }}>
+      <div style={{ color: "#472d22", fontWeight: "600", fontSize: "0.95rem" }}>{address.fullName}</div>
+      <div style={{ color: "var(--text-gold, #7c5e4e)", fontSize: "0.85rem", marginTop: "0.2rem" }}>
         📞 {address.phoneNumber}
       </div>
-      <div style={{ color: "var(--text-gold, #9ca3af)", fontSize: "0.85rem", marginTop: "0.4rem", lineHeight: "1.4" }}>
+      <div style={{ color: "var(--text-gold, #7c5e4e)", fontSize: "0.85rem", marginTop: "0.4rem", lineHeight: "1.4" }}>
         {address.addressLine1}
         {address.addressLine2 ? `, ${address.addressLine2}` : ""}<br />
         {address.city}, {address.state} - {address.pincode}, {address.country || "India"}
@@ -333,10 +333,10 @@ const AddressForm = ({ initialData, onSubmit, onCancel, isSubmitting, title = "A
   const inputStyle = {
     width: "100%",
     padding: "0.65rem 0.8rem",
-    background: "rgba(15, 0, 3, 0.8)",
+    background: "#fffdf7",
     border: "1px solid var(--gold-border, rgba(212, 175, 55, 0.4))",
     borderRadius: "8px",
-    color: "#fff",
+    color: "#472d22",
     fontSize: "0.9rem",
     outline: "none",
   };
@@ -344,14 +344,14 @@ const AddressForm = ({ initialData, onSubmit, onCancel, isSubmitting, title = "A
   const labelStyle = {
     display: "block",
     fontSize: "0.8rem",
-    color: "var(--text-gold, #fbbf24)",
+    color: "var(--text-gold, #c46a24)",
     marginBottom: "0.3rem",
     fontWeight: "600",
   };
 
   return (
     <form onSubmit={handleSubmit} style={{ textAlign: "left" }}>
-      <h3 style={{ color: "var(--gold-bright, #fbbf24)", fontFamily: "Cinzel, serif", fontSize: "1.1rem", marginBottom: "1rem" }}>
+      <h3 style={{ color: "var(--gold-bright, #c46a24)", fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: "1.1rem", marginBottom: "1rem" }}>
         {title}
       </h3>
 
@@ -359,19 +359,19 @@ const AddressForm = ({ initialData, onSubmit, onCancel, isSubmitting, title = "A
         <div>
           <label style={labelStyle}>Full Name *</label>
           <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="e.g. Rahul Sharma" style={inputStyle} />
-          {errors.fullName && <span style={{ color: "#f87171", fontSize: "0.75rem" }}>{errors.fullName}</span>}
+          {errors.fullName && <span style={{ color: "#9b2c2c", fontSize: "0.75rem" }}>{errors.fullName}</span>}
         </div>
         <div>
           <label style={labelStyle}>Phone Number *</label>
           <input type="tel" name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} placeholder="+91 98765 43210" style={inputStyle} />
-          {errors.phoneNumber && <span style={{ color: "#f87171", fontSize: "0.75rem" }}>{errors.phoneNumber}</span>}
+          {errors.phoneNumber && <span style={{ color: "#9b2c2c", fontSize: "0.75rem" }}>{errors.phoneNumber}</span>}
         </div>
       </div>
 
       <div style={{ marginBottom: "0.8rem" }}>
         <label style={labelStyle}>Address Line 1 *</label>
         <input type="text" name="addressLine1" value={formData.addressLine1} onChange={handleChange} placeholder="Flat/House No, Building, Street" style={inputStyle} />
-        {errors.addressLine1 && <span style={{ color: "#f87171", fontSize: "0.75rem" }}>{errors.addressLine1}</span>}
+        {errors.addressLine1 && <span style={{ color: "#9b2c2c", fontSize: "0.75rem" }}>{errors.addressLine1}</span>}
       </div>
 
       <div style={{ marginBottom: "0.8rem" }}>
@@ -383,17 +383,17 @@ const AddressForm = ({ initialData, onSubmit, onCancel, isSubmitting, title = "A
         <div>
           <label style={labelStyle}>City *</label>
           <input type="text" name="city" value={formData.city} onChange={handleChange} placeholder="Mumbai" style={inputStyle} />
-          {errors.city && <span style={{ color: "#f87171", fontSize: "0.75rem" }}>{errors.city}</span>}
+          {errors.city && <span style={{ color: "#9b2c2c", fontSize: "0.75rem" }}>{errors.city}</span>}
         </div>
         <div>
           <label style={labelStyle}>State *</label>
           <input type="text" name="state" value={formData.state} onChange={handleChange} placeholder="Maharashtra" style={inputStyle} />
-          {errors.state && <span style={{ color: "#f87171", fontSize: "0.75rem" }}>{errors.state}</span>}
+          {errors.state && <span style={{ color: "#9b2c2c", fontSize: "0.75rem" }}>{errors.state}</span>}
         </div>
         <div>
           <label style={labelStyle}>Pincode *</label>
           <input type="text" name="pincode" value={formData.pincode} onChange={handleChange} placeholder="400001" style={inputStyle} />
-          {errors.pincode && <span style={{ color: "#f87171", fontSize: "0.75rem" }}>{errors.pincode}</span>}
+          {errors.pincode && <span style={{ color: "#9b2c2c", fontSize: "0.75rem" }}>{errors.pincode}</span>}
         </div>
       </div>
 
@@ -414,11 +414,11 @@ const AddressForm = ({ initialData, onSubmit, onCancel, isSubmitting, title = "A
 
       <div style={{ display: "flex", gap: "0.8rem", justifyContent: "flex-end", marginTop: "1.2rem" }}>
         {onCancel && (
-          <button type="button" onClick={onCancel} style={{ padding: "0.65rem 1.2rem", background: "transparent", border: "1px solid var(--gold-border, rgba(212, 175, 55, 0.4))", color: "#d1d5db", borderRadius: "8px", cursor: "pointer" }}>
+          <button type="button" onClick={onCancel} style={{ padding: "0.65rem 1.2rem", background: "transparent", border: "1px solid var(--gold-border, rgba(212, 175, 55, 0.4))", color: "#7c5e4e", borderRadius: "8px", cursor: "pointer" }}>
             Cancel
           </button>
         )}
-        <button type="submit" disabled={isSubmitting} style={{ padding: "0.65rem 1.4rem", background: "linear-gradient(135deg, #d4af37, #b8860b)", border: "none", color: "#000", fontWeight: "700", borderRadius: "8px", cursor: "pointer" }}>
+        <button type="submit" disabled={isSubmitting} style={{ padding: "0.65rem 1.4rem", background: "linear-gradient(135deg, #b58a3b, #9e4f14)", border: "none", color: "#fff8e9", fontWeight: "700", borderRadius: "8px", cursor: "pointer" }}>
           {isSubmitting ? "Saving..." : "Save Address"}
         </button>
       </div>
@@ -441,10 +441,10 @@ const PoojaDetailsStep = ({ pooja, bookingDetails, onChange, onDateChange, onNex
   const inputStyle = {
     width: "100%",
     padding: "0.75rem",
-    background: "rgba(15, 0, 3, 0.8)",
+    background: "#fffdf7",
     border: "1px solid var(--gold-border, rgba(212, 175, 55, 0.4))",
     borderRadius: "8px",
-    color: "#fff",
+    color: "#472d22",
     fontSize: "0.9rem",
     outline: "none",
   };
@@ -452,7 +452,7 @@ const PoojaDetailsStep = ({ pooja, bookingDetails, onChange, onDateChange, onNex
   const labelStyle = {
     display: "block",
     fontSize: "0.85rem",
-    color: "var(--text-gold, #fbbf24)",
+    color: "var(--text-gold, #c46a24)",
     marginBottom: "0.3rem",
     fontWeight: "600",
     textAlign: "left",
@@ -465,10 +465,10 @@ const PoojaDetailsStep = ({ pooja, bookingDetails, onChange, onDateChange, onNex
           <img src={getMediaUrl(pooja.poojaThumbnail)} alt={pooja.title} style={{ width: "70px", height: "70px", borderRadius: "8px", objectFit: "cover" }} />
         )}
         <div style={{ textAlign: "left" }}>
-          <h4 style={{ color: "var(--gold-bright, #fbbf24)", fontSize: "1.1rem", margin: 0, fontFamily: "Cinzel, serif" }}>
+          <h4 style={{ color: "var(--gold-bright, #c46a24)", fontSize: "1.1rem", margin: 0, fontFamily: "Cormorant Garamond, Georgia, serif" }}>
             {pooja.title}
           </h4>
-          <div style={{ color: "#4ade80", fontWeight: "800", fontSize: "1.1rem", marginTop: "0.2rem" }}>
+          <div style={{ color: "#2f6b48", fontWeight: "800", fontSize: "1.1rem", marginTop: "0.2rem" }}>
             ₹{pooja.price}
           </div>
         </div>
@@ -503,10 +503,10 @@ const PoojaDetailsStep = ({ pooja, bookingDetails, onChange, onDateChange, onNex
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderColor: showCalendar ? "var(--gold-bright, #fbbf24)" : "rgba(212, 175, 55, 0.4)"
+            borderColor: showCalendar ? "var(--gold-bright, #c46a24)" : "rgba(212, 175, 55, 0.4)"
           }}
         >
-          <span style={{ color: bookingDetails.poojaDate ? "#fff" : "#9ca3af" }}>
+          <span style={{ color: bookingDetails.poojaDate ? "#fff" : "#7c5e4e" }}>
             {bookingDetails.poojaDate
               ? new Date(bookingDetails.poojaDate).toLocaleDateString("en-IN", {
                   weekday: "short",
@@ -533,7 +533,7 @@ const PoojaDetailsStep = ({ pooja, bookingDetails, onChange, onDateChange, onNex
         )}
       </div>
 
-      <button type="submit" style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #d4af37, #b8860b)", border: "none", color: "#000", fontWeight: "700", fontSize: "1rem", borderRadius: "8px", cursor: "pointer" }}>
+      <button type="submit" style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #b58a3b, #9e4f14)", border: "none", color: "#fff8e9", fontWeight: "700", fontSize: "1rem", borderRadius: "8px", cursor: "pointer" }}>
         Proceed to Address →
       </button>
     </form>
@@ -626,7 +626,7 @@ const AddressSelectionStep = ({ isLoggedIn, selectedAddress, onSelectAddress, on
           onCancel={null}
         />
         <div style={{ marginTop: "1rem" }}>
-          <button type="button" onClick={onBack} style={{ padding: "0.65rem 1.2rem", background: "transparent", border: "1px solid rgba(212, 175, 55, 0.4)", color: "#d1d5db", borderRadius: "8px", cursor: "pointer" }}>
+          <button type="button" onClick={onBack} style={{ padding: "0.65rem 1.2rem", background: "transparent", border: "1px solid rgba(212, 175, 55, 0.4)", color: "#7c5e4e", borderRadius: "8px", cursor: "pointer" }}>
             ← Back
           </button>
         </div>
@@ -652,33 +652,33 @@ const AddressSelectionStep = ({ isLoggedIn, selectedAddress, onSelectAddress, on
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-        <h3 style={{ color: "var(--gold-bright, #fbbf24)", fontSize: "1.1rem", margin: 0, fontFamily: "Cinzel, serif" }}>
+        <h3 style={{ color: "var(--gold-bright, #c46a24)", fontSize: "1.1rem", margin: 0, fontFamily: "Cormorant Garamond, Georgia, serif" }}>
           Select Address
         </h3>
         <button
           type="button"
           onClick={() => setShowAddForm(true)}
-          style={{ background: "transparent", border: "1px solid var(--gold-bright, #fbbf24)", color: "var(--gold-bright, #fbbf24)", padding: "0.4rem 0.8rem", borderRadius: "6px", fontSize: "0.8rem", cursor: "pointer", fontWeight: "600" }}
+          style={{ background: "transparent", border: "1px solid var(--gold-bright, #c46a24)", color: "var(--gold-bright, #c46a24)", padding: "0.4rem 0.8rem", borderRadius: "6px", fontSize: "0.8rem", cursor: "pointer", fontWeight: "600" }}
         >
           + Add New Address
         </button>
       </div>
 
       {loading ? (
-        <div style={{ color: "var(--gold-bright, #fbbf24)", padding: "2rem 0", textAlign: "center" }}>
+        <div style={{ color: "var(--gold-bright, #c46a24)", padding: "2rem 0", textAlign: "center" }}>
           ⏳ Loading saved addresses...
         </div>
       ) : error ? (
-        <div style={{ color: "#f87171", padding: "1rem", border: "1px solid #f87171", borderRadius: "8px", textAlign: "center" }}>
+        <div style={{ color: "#9b2c2c", padding: "1rem", border: "1px solid #9b2c2c", borderRadius: "8px", textAlign: "center" }}>
           {error}
-          <button type="button" onClick={fetchAddresses} style={{ display: "block", margin: "0.5rem auto 0 auto", color: "#fbbf24", background: "transparent", border: "none", cursor: "pointer", textDecoration: "underline" }}>
+          <button type="button" onClick={fetchAddresses} style={{ display: "block", margin: "0.5rem auto 0 auto", color: "#c46a24", background: "transparent", border: "none", cursor: "pointer", textDecoration: "underline" }}>
             Retry
           </button>
         </div>
       ) : addresses.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "2rem 0", color: "var(--text-gold, #9ca3af)" }}>
+        <div style={{ textAlign: "center", padding: "2rem 0", color: "var(--text-gold, #7c5e4e)" }}>
           <p>No saved addresses found.</p>
-          <button type="button" onClick={() => setShowAddForm(true)} style={{ marginTop: "0.5rem", padding: "0.6rem 1.2rem", background: "linear-gradient(135deg, #d4af37, #b8860b)", border: "none", color: "#000", borderRadius: "8px", fontWeight: "700", cursor: "pointer" }}>
+          <button type="button" onClick={() => setShowAddForm(true)} style={{ marginTop: "0.5rem", padding: "0.6rem 1.2rem", background: "linear-gradient(135deg, #b58a3b, #9e4f14)", border: "none", color: "#fff8e9", borderRadius: "8px", fontWeight: "700", cursor: "pointer" }}>
             Add Address Now
           </button>
         </div>
@@ -699,7 +699,7 @@ const AddressSelectionStep = ({ isLoggedIn, selectedAddress, onSelectAddress, on
       )}
 
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: "1.5rem" }}>
-        <button type="button" onClick={onBack} style={{ padding: "0.65rem 1.2rem", background: "transparent", border: "1px solid rgba(212, 175, 55, 0.4)", color: "#d1d5db", borderRadius: "8px", cursor: "pointer" }}>
+        <button type="button" onClick={onBack} style={{ padding: "0.65rem 1.2rem", background: "transparent", border: "1px solid rgba(212, 175, 55, 0.4)", color: "#7c5e4e", borderRadius: "8px", cursor: "pointer" }}>
           ← Back
         </button>
         <button
@@ -708,9 +708,9 @@ const AddressSelectionStep = ({ isLoggedIn, selectedAddress, onSelectAddress, on
           onClick={onNext}
           style={{
             padding: "0.65rem 1.4rem",
-            background: !selectedAddress ? "#4b5563" : "linear-gradient(135deg, #d4af37, #b8860b)",
+            background: !selectedAddress ? "#4b5563" : "linear-gradient(135deg, #b58a3b, #9e4f14)",
             border: "none",
-            color: "#000",
+            color: "#fff8e9",
             fontWeight: "700",
             borderRadius: "8px",
             cursor: !selectedAddress ? "not-allowed" : "pointer",
@@ -726,28 +726,28 @@ const AddressSelectionStep = ({ isLoggedIn, selectedAddress, onSelectAddress, on
 const BookingReviewStep = ({ pooja, bookingDetails, address, onBack, onConfirm, isSubmitting }) => {
   return (
     <div>
-      <h3 style={{ color: "var(--gold-bright, #fbbf24)", fontSize: "1.2rem", fontFamily: "Cinzel, serif", marginBottom: "1rem", textAlign: "center" }}>
+      <h3 style={{ color: "var(--gold-bright, #c46a24)", fontSize: "1.2rem", fontFamily: "Cormorant Garamond, Georgia, serif", marginBottom: "1rem", textAlign: "center" }}>
         Review Booking Details
       </h3>
 
-      <div style={{ background: "rgba(20, 0, 4, 0.7)", border: "1px solid rgba(212, 175, 55, 0.3)", borderRadius: "12px", padding: "1.2rem", textAlign: "left", marginBottom: "1.5rem" }}>
+      <div style={{ background: "#fffdf7", border: "1px solid rgba(212, 175, 55, 0.3)", borderRadius: "12px", padding: "1.2rem", textAlign: "left", marginBottom: "1.5rem" }}>
         <div style={{ borderBottom: "1px dashed rgba(212, 175, 55, 0.3)", paddingBottom: "0.8rem", marginBottom: "0.8rem" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-gold, #9ca3af)" }}>Pooja</div>
-          <div style={{ color: "var(--gold-bright, #fbbf24)", fontWeight: "700", fontSize: "1.05rem" }}>{pooja.title}</div>
-          <div style={{ color: "#4ade80", fontWeight: "800", fontSize: "1.1rem", marginTop: "0.2rem" }}>₹{pooja.price}</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-gold, #7c5e4e)" }}>Pooja</div>
+          <div style={{ color: "var(--gold-bright, #c46a24)", fontWeight: "700", fontSize: "1.05rem" }}>{pooja.title}</div>
+          <div style={{ color: "#2f6b48", fontWeight: "800", fontSize: "1.1rem", marginTop: "0.2rem" }}>₹{pooja.price}</div>
         </div>
 
         <div style={{ borderBottom: "1px dashed rgba(212, 175, 55, 0.3)", paddingBottom: "0.8rem", marginBottom: "0.8rem" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-gold, #9ca3af)" }}>Booking Details</div>
-          <div style={{ color: "#fff", fontSize: "0.9rem", marginTop: "0.2rem" }}>📅 <strong>Date:</strong> {bookingDetails.poojaDate}</div>
-          <div style={{ color: "#fff", fontSize: "0.9rem", marginTop: "0.2rem" }}>👤 <strong>Name:</strong> {bookingDetails.fullName}</div>
-          <div style={{ color: "#fff", fontSize: "0.9rem", marginTop: "0.2rem" }}>📞 <strong>Mobile:</strong> {bookingDetails.mobile}</div>
-          <div style={{ color: "#fff", fontSize: "0.9rem", marginTop: "0.2rem" }}>✉️ <strong>Email:</strong> {bookingDetails.email}</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-gold, #7c5e4e)" }}>Booking Details</div>
+          <div style={{ color: "#472d22", fontSize: "0.9rem", marginTop: "0.2rem" }}>📅 <strong>Date:</strong> {bookingDetails.poojaDate}</div>
+          <div style={{ color: "#472d22", fontSize: "0.9rem", marginTop: "0.2rem" }}>👤 <strong>Name:</strong> {bookingDetails.fullName}</div>
+          <div style={{ color: "#472d22", fontSize: "0.9rem", marginTop: "0.2rem" }}>📞 <strong>Mobile:</strong> {bookingDetails.mobile}</div>
+          <div style={{ color: "#472d22", fontSize: "0.9rem", marginTop: "0.2rem" }}>✉️ <strong>Email:</strong> {bookingDetails.email}</div>
         </div>
 
         <div>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-gold, #9ca3af)" }}>Address</div>
-          <div style={{ color: "#fff", fontSize: "0.85rem", marginTop: "0.2rem", lineHeight: "1.4" }}>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-gold, #7c5e4e)" }}>Address</div>
+          <div style={{ color: "#472d22", fontSize: "0.85rem", marginTop: "0.2rem", lineHeight: "1.4" }}>
             {address?.addressLine1}
             {address?.addressLine2 ? `, ${address.addressLine2}` : ""}<br />
             {address?.city}, {address?.state} - {address?.pincode}
@@ -756,7 +756,7 @@ const BookingReviewStep = ({ pooja, bookingDetails, address, onBack, onConfirm, 
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <button type="button" disabled={isSubmitting} onClick={onBack} style={{ padding: "0.75rem 1.2rem", background: "transparent", border: "1px solid rgba(212, 175, 55, 0.4)", color: "#d1d5db", borderRadius: "8px", cursor: "pointer" }}>
+        <button type="button" disabled={isSubmitting} onClick={onBack} style={{ padding: "0.75rem 1.2rem", background: "transparent", border: "1px solid rgba(212, 175, 55, 0.4)", color: "#7c5e4e", borderRadius: "8px", cursor: "pointer" }}>
           ← Edit Details
         </button>
         <button
@@ -765,9 +765,9 @@ const BookingReviewStep = ({ pooja, bookingDetails, address, onBack, onConfirm, 
           onClick={onConfirm}
           style={{
             padding: "0.75rem 1.6rem",
-            background: "linear-gradient(135deg, #d4af37, #b8860b)",
+            background: "linear-gradient(135deg, #b58a3b, #9e4f14)",
             border: "none",
-            color: "#000",
+            color: "#fff8e9",
             fontWeight: "800",
             fontSize: "1rem",
             borderRadius: "8px",
@@ -790,23 +790,23 @@ const BookingSuccess = ({ bookingResult, pooja, bookingDetails, onClose }) => {
   return (
     <div style={{ textAlign: "center", padding: "1rem 0" }}>
       <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>✅</div>
-      <h2 style={{ fontFamily: "Cinzel, serif", color: "#4ade80", fontSize: "1.6rem", margin: "0 0 0.5rem 0" }}>
+      <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "#2f6b48", fontSize: "1.6rem", margin: "0 0 0.5rem 0" }}>
         Pooja Booked Successfully!
       </h2>
-      <p style={{ color: "var(--text-gold, #d1d5db)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>
+      <p style={{ color: "var(--text-gold, #7c5e4e)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>
         May Lord Ganesha bless you with happiness and prosperity. Our team will contact you shortly.
       </p>
 
-      <div style={{ background: "rgba(20, 0, 4, 0.8)", border: "1px solid rgba(212, 175, 55, 0.4)", borderRadius: "12px", padding: "1rem", textAlign: "left", marginBottom: "1.5rem" }}>
-        <div style={{ fontSize: "0.8rem", color: "#fbbf24", marginBottom: "0.3rem" }}>
+      <div style={{ background: "#fffdf7", border: "1px solid rgba(212, 175, 55, 0.4)", borderRadius: "12px", padding: "1rem", textAlign: "left", marginBottom: "1.5rem" }}>
+        <div style={{ fontSize: "0.8rem", color: "#c46a24", marginBottom: "0.3rem" }}>
           Booking ID: <strong>#{bookingId}</strong>
         </div>
-        <div style={{ color: "#fff", fontSize: "0.95rem" }}><strong>Ritual:</strong> {pooja?.title}</div>
-        <div style={{ color: "#fff", fontSize: "0.95rem", marginTop: "0.2rem" }}><strong>Date:</strong> {bookingDetails?.poojaDate}</div>
-        <div style={{ color: "#fff", fontSize: "0.95rem", marginTop: "0.2rem" }}><strong>Devotee:</strong> {bookingDetails?.fullName}</div>
+        <div style={{ color: "#472d22", fontSize: "0.95rem" }}><strong>Ritual:</strong> {pooja?.title}</div>
+        <div style={{ color: "#472d22", fontSize: "0.95rem", marginTop: "0.2rem" }}><strong>Date:</strong> {bookingDetails?.poojaDate}</div>
+        <div style={{ color: "#472d22", fontSize: "0.95rem", marginTop: "0.2rem" }}><strong>Devotee:</strong> {bookingDetails?.fullName}</div>
       </div>
 
-      <button type="button" onClick={onClose} style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #d4af37, #b8860b)", border: "none", color: "#000", fontWeight: "800", fontSize: "1rem", borderRadius: "8px", cursor: "pointer" }}>
+      <button type="button" onClick={onClose} style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #b58a3b, #9e4f14)", border: "none", color: "#fff8e9", fontWeight: "800", fontSize: "1rem", borderRadius: "8px", cursor: "pointer" }}>
         Done
       </button>
     </div>
@@ -817,14 +817,14 @@ const BookingError = ({ errorMessage, onRetry }) => {
   return (
     <div style={{ textAlign: "center", padding: "1rem 0" }}>
       <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>❌</div>
-      <h2 style={{ fontFamily: "Cinzel, serif", color: "#f87171", fontSize: "1.5rem", margin: "0 0 0.5rem 0" }}>
+      <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "#9b2c2c", fontSize: "1.5rem", margin: "0 0 0.5rem 0" }}>
         Booking Failed
       </h2>
-      <p style={{ color: "#fca5a5", fontSize: "0.95rem", background: "rgba(239, 68, 68, 0.1)", padding: "0.8rem", borderRadius: "8px", border: "1px solid rgba(239, 68, 68, 0.3)", marginBottom: "1.5rem" }}>
+      <p style={{ color: "#9b2c2c", fontSize: "0.95rem", background: "rgba(239, 68, 68, 0.1)", padding: "0.8rem", borderRadius: "8px", border: "1px solid rgba(239, 68, 68, 0.3)", marginBottom: "1.5rem" }}>
         {errorMessage || "We were unable to complete your booking. Please try again."}
       </p>
 
-      <button type="button" onClick={onRetry} style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #d4af37, #b8860b)", border: "none", color: "#000", fontWeight: "800", fontSize: "1rem", borderRadius: "8px", cursor: "pointer" }}>
+      <button type="button" onClick={onRetry} style={{ width: "100%", padding: "0.85rem", background: "linear-gradient(135deg, #b58a3b, #9e4f14)", border: "none", color: "#fff8e9", fontWeight: "800", fontSize: "1rem", borderRadius: "8px", cursor: "pointer" }}>
         Try Again
       </button>
     </div>
@@ -909,7 +909,7 @@ const BookPoojaModal = ({ isOpen, onClose, pooja, user }) => {
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: "rgba(0, 0, 0, 0.85)",
+        backgroundColor: "rgba(71, 45, 34, 0.42)",
         backdropFilter: "blur(5px)",
         zIndex: 9999,
         display: "flex",
@@ -920,7 +920,7 @@ const BookPoojaModal = ({ isOpen, onClose, pooja, user }) => {
     >
       <div
         style={{
-          background: "var(--card-bg, #1f0206)",
+          background: "var(--card-bg, #fffdf7)",
           border: "2px solid var(--gold-border, rgba(212, 175, 55, 0.6))",
           borderRadius: "16px",
           width: "100%",
@@ -928,31 +928,31 @@ const BookPoojaModal = ({ isOpen, onClose, pooja, user }) => {
           maxHeight: "90vh",
           overflowY: "auto",
           padding: "1.8rem",
-          boxShadow: "0 20px 50px rgba(0,0,0,0.8)",
+          boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
           position: "relative",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.2rem", borderBottom: "1px solid rgba(212, 175, 55, 0.2)", paddingBottom: "0.8rem" }}>
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright, #fbbf24)", fontSize: "1.3rem", margin: 0 }}>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright, #c46a24)", fontSize: "1.3rem", margin: 0 }}>
             🪔 Book Sacred Ritual
           </h2>
           <button
             type="button"
             disabled={isSubmitting}
             onClick={onClose}
-            style={{ background: "transparent", border: "none", color: "#d1d5db", fontSize: "1.5rem", cursor: "pointer", lineHeight: 1 }}
+            style={{ background: "transparent", border: "none", color: "#7c5e4e", fontSize: "1.5rem", cursor: "pointer", lineHeight: 1 }}
           >
             ✕
           </button>
         </div>
 
         {currentStep <= 3 && (
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "1.5rem", fontSize: "0.8rem", color: "var(--text-gold, #d1d5db)" }}>
-            <span style={{ fontWeight: currentStep === 1 ? "700" : "400", color: currentStep === 1 ? "#fbbf24" : "inherit" }}>1. Details & Date</span>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "1.5rem", fontSize: "0.8rem", color: "var(--text-gold, #7c5e4e)" }}>
+            <span style={{ fontWeight: currentStep === 1 ? "700" : "400", color: currentStep === 1 ? "#c46a24" : "inherit" }}>1. Details & Date</span>
             <span>→</span>
-            <span style={{ fontWeight: currentStep === 2 ? "700" : "400", color: currentStep === 2 ? "#fbbf24" : "inherit" }}>2. Address</span>
+            <span style={{ fontWeight: currentStep === 2 ? "700" : "400", color: currentStep === 2 ? "#c46a24" : "inherit" }}>2. Address</span>
             <span>→</span>
-            <span style={{ fontWeight: currentStep === 3 ? "700" : "400", color: currentStep === 3 ? "#fbbf24" : "inherit" }}>3. Review</span>
+            <span style={{ fontWeight: currentStep === 3 ? "700" : "400", color: currentStep === 3 ? "#c46a24" : "inherit" }}>3. Review</span>
           </div>
         )}
 
@@ -1056,7 +1056,7 @@ const SinglePooja = () => {
         <Navbar />
         <div style={{ maxWidth: "800px", margin: "4rem auto", padding: "2rem", background: "var(--card-bg)", borderRadius: "16px", border: "1px solid var(--gold-border)", textAlign: "center" }}>
           <div style={{ fontSize: "3rem", marginBottom: "0.5rem" }}>⚠️</div>
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "#fca5a5" }}>Pooja Not Found</h2>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "#9b2c2c" }}>Pooja Not Found</h2>
           <p style={{ color: "var(--text-gold)", margin: "1rem 0" }}>{errorMessage || "The requested ritual does not exist."}</p>
           <button className="btn-action" onClick={() => navigate("/pooja-offerings")}>
             ← Back to All Poojas
@@ -1088,11 +1088,11 @@ const SinglePooja = () => {
             <div
               style={{
                 height: "380px",
-                background: "#1a0004",
+                background: "#fffdf7",
                 borderRadius: "16px",
                 border: "2px solid var(--gold-border)",
                 overflow: "hidden",
-                boxShadow: "0 10px 30px rgba(0,0,0,0.6)",
+                boxShadow: "0 10px 30px rgba(71, 45, 34, 0.42)",
                 marginBottom: "1rem",
                 position: "relative",
               }}
@@ -1107,7 +1107,7 @@ const SinglePooja = () => {
                 style={{ width: "100%", height: "100%", objectFit: "cover", cursor: "pointer" }}
                 onClick={() => setLightboxIndex(allPhotos.indexOf(selectedPhoto))}
               />
-              <span style={{ position: "absolute", bottom: "10px", right: "10px", background: "rgba(0,0,0,0.75)", color: "var(--gold-bright)", padding: "0.3rem 0.8rem", borderRadius: "6px", fontSize: "0.8rem" }}>
+              <span style={{ position: "absolute", bottom: "10px", right: "10px", background: "rgba(71, 45, 34, 0.42)", color: "var(--gold-bright)", padding: "0.3rem 0.8rem", borderRadius: "6px", fontSize: "0.8rem" }}>
                 🔍 Click to Expand
               </span>
             </div>
@@ -1155,12 +1155,12 @@ const SinglePooja = () => {
                 </span>
               )}
 
-              <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "2.3rem", lineHeight: "1.2", marginBottom: "1rem" }}>
+              <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "2.3rem", lineHeight: "1.2", marginBottom: "1rem" }}>
                 {pooja.title}
               </h1>
 
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.8rem", marginBottom: "1.5rem" }}>
-                <span style={{ fontSize: "2rem", fontWeight: "800", color: "#4ade80" }}>
+                <span style={{ fontSize: "2rem", fontWeight: "800", color: "#2f6b48" }}>
                   ₹{pooja.price}
                 </span>
                 <span style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>
@@ -1200,7 +1200,7 @@ const SinglePooja = () => {
         </div>
 
         <div className="panel-card" style={{ marginBottom: "3rem" }}>
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "1rem" }}>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.4rem", marginBottom: "1rem" }}>
             📖 About This Ritual
           </h2>
           <p style={{ color: "var(--text-gold)", fontSize: "1rem", lineHeight: "1.7", whiteSpace: "pre-line" }}>
@@ -1231,10 +1231,10 @@ const SinglePooja = () => {
       {/* LIGHTBOX MODAL */}
       {lightboxIndex !== null && (
         <div
-          style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.95)", zIndex: 4000, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}
+          style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(71, 45, 34, 0.42)", zIndex: 4000, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}
           onClick={() => setLightboxIndex(null)}
         >
-          <button onClick={() => setLightboxIndex(null)} style={{ position: "absolute", top: "20px", right: "20px", background: "transparent", border: "none", color: "#fff", fontSize: "2rem", cursor: "pointer" }}>✕</button>
+          <button onClick={() => setLightboxIndex(null)} style={{ position: "absolute", top: "20px", right: "20px", background: "transparent", border: "none", color: "#472d22", fontSize: "2rem", cursor: "pointer" }}>✕</button>
           <img src={allPhotos[lightboxIndex]} alt="Expanded View" style={{ maxWidth: "90vw", maxHeight: "85vh", objectFit: "contain", borderRadius: "8px", border: "1px solid var(--gold-border)" }} onClick={(e) => e.stopPropagation()} />
         </div>
       )}

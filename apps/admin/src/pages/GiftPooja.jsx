@@ -17,23 +17,23 @@ const GiftPooja = () => {
     <div className="gift-pooja-container">
       <style>{`
         :root {
-          --primary-maroon: #4a000b;
-          --secondary-maroon: #2b0006;
-          --deep-dark: #1a0004;
-          --saffron-orange: #d97706;
-          --saffron-gold: #f59e0b;
-          --gold-bright: #fbbf24;
-          --gold-light: #fef3c7;
-          --gold-border: #d4af37;
-          --card-bg: rgba(43, 0, 6, 0.85);
-          --card-bg-light: rgba(74, 0, 11, 0.6);
-          --text-gold: #f3e5ab;
-          --text-light: #fffdf5;
+          --primary-maroon: #f8eed8;
+          --secondary-maroon: #f8eed8;
+          --deep-dark: #fffdf7;
+          --saffron-orange: #c46a24;
+          --saffron-gold: #c46a24;
+          --gold-bright: #c46a24;
+          --gold-light: #f8eed8;
+          --gold-border: #b58a3b;
+          --card-bg: #fffdf7;
+          --card-bg-light: #f8eed8;
+          --text-gold: #5a3e31;
+          --text-light: #472d22;
         }
 
         .gift-pooja-container {
-          font-family: 'Poppins', sans-serif;
-          background: linear-gradient(135deg, #2b0006 0%, #4a000b 50%, #1a0004 100%);
+          font-family: DM Sans, sans-serif;
+          background: linear-gradient(135deg, #f8eed8 0%, #f8eed8 50%, #fffdf7 100%);
           color: var(--text-light);
           min-height: 100vh;
           line-height: 1.6;
@@ -61,7 +61,7 @@ const GiftPooja = () => {
         }
 
         .gift-hero h1 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 2.8rem;
           line-height: 1.2;
@@ -118,7 +118,7 @@ const GiftPooja = () => {
           padding: 2rem;
           text-align: center;
           transition: transform 0.3s ease, border-color 0.3s ease;
-          box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+          box-shadow: 0 8px 25px rgba(71, 45, 34, 0.42);
         }
 
         .why-card:hover {
@@ -132,7 +132,7 @@ const GiftPooja = () => {
         }
 
         .why-card h3 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           font-size: 1.25rem;
           margin-bottom: 0.8rem;
@@ -153,15 +153,15 @@ const GiftPooja = () => {
           border-radius: 18px;
           padding: 3.5rem 2rem;
           margin: 3.5rem 0;
-          box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+          box-shadow: 0 12px 35px rgba(71, 45, 34, 0.42);
         }
 
         .btn-gift-main {
           padding: 1.1rem 3.5rem;
           background: linear-gradient(135deg, var(--saffron-gold) 0%, var(--saffron-orange) 100%);
           border: 2px solid var(--gold-bright);
-          color: #2b0006;
-          font-family: 'Cinzel', serif;
+          color: #f8eed8;
+          font-family: Cormorant Garamond, Georgia, serif;
           font-weight: 800;
           font-size: 1.3rem;
           border-radius: 50px;
@@ -181,7 +181,7 @@ const GiftPooja = () => {
 
         /* How It Works Strip */
         .how-it-works-box {
-          background: rgba(20, 0, 4, 0.7);
+          background: #fffdf7;
           border: 2px solid var(--gold-border);
           border-radius: 18px;
           padding: 2.5rem;
@@ -210,11 +210,11 @@ const GiftPooja = () => {
           align-items: center;
           justify-content: center;
           margin: 0 auto 1rem auto;
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
         }
 
         .step-item h4 {
-          font-family: 'Cinzel', serif;
+          font-family: Cormorant Garamond, Georgia, serif;
           color: var(--gold-bright);
           margin-bottom: 0.5rem;
         }
@@ -251,7 +251,7 @@ const GiftPooja = () => {
       <main className="gift-section">
 
         <div className="how-it-works-box">
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", textAlign: "center", fontSize: "1.8rem" }}>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", textAlign: "center", fontSize: "1.8rem" }}>
             How Gift-A-Pooja Works
           </h2>
 
@@ -285,7 +285,7 @@ const GiftPooja = () => {
 
         {/* WHY GIFT A POOJA SECTION */}
         <section style={{ textAlign: "center", marginBottom: "3rem" }}>
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "2rem" }}>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "2rem" }}>
             Why Gift A Sacred Ritual?
           </h2>
           <p style={{ color: "var(--text-gold)", maxWidth: "700px", margin: "0.5rem auto 0 auto", fontSize: "0.95rem" }}>
@@ -321,7 +321,7 @@ const GiftPooja = () => {
 
         {/* SINGLE CTA BUTTON SECTION */}
         <section className="gift-cta-box">
-          <h2 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "2rem", marginBottom: "0.8rem" }}>
+          <h2 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "2rem", marginBottom: "0.8rem" }}>
             Ready To Bless Someone Today?
           </h2>
           <p style={{ color: "var(--text-gold)", maxWidth: "600px", margin: "0 auto 2.2rem auto", fontSize: "0.95rem" }}>
@@ -340,11 +340,11 @@ const GiftPooja = () => {
       <footer style={{ background: "var(--deep-dark)", borderTop: "2px solid var(--gold-border)", padding: "3rem 5% 1.5rem 5%", marginTop: "3rem" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "2.5rem", marginBottom: "2rem" }}>
           <div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", marginBottom: "1rem" }}>Divine Pooja</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", marginBottom: "1rem" }}>PoojaDekho</h3>
             <p style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>Your trusted platform for authentic Vedic rituals, certified pandits, and pure samagri delivery.</p>
           </div>
           <div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", marginBottom: "1rem" }}>Quick Links</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", marginBottom: "1rem" }}>Quick Links</h3>
             <ul style={{ listStyle: "none", padding: 0 }}>
               <li style={{ marginBottom: "0.5rem" }}><Link to="/view-pooja" style={{ color: "var(--text-gold)", textDecoration: "none" }}>Services</Link></li>
               <li style={{ marginBottom: "0.5rem" }}><Link to="/gift-pooja" style={{ color: "var(--text-gold)", textDecoration: "none" }}>Gift A Pooja</Link></li>
@@ -352,13 +352,13 @@ const GiftPooja = () => {
             </ul>
           </div>
           <div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", marginBottom: "1rem" }}>Contact Support</h3>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", marginBottom: "1rem" }}>Contact Support</h3>
             <p style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>📞 +91 98765 43210</p>
             <p style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>✉️ support@divinepooja.com</p>
           </div>
         </div>
         <div style={{ textAlign: "center", borderTop: "1px solid rgba(212, 175, 55, 0.2)", paddingTop: "1.5rem", fontSize: "0.8rem", color: "var(--text-gold)" }}>
-          &copy; {new Date().getFullYear()} Divine Pooja Services. All Rights Reserved.
+          &copy; {new Date().getFullYear()} PoojaDekho Services. All Rights Reserved.
         </div>
       </footer>
     </div>

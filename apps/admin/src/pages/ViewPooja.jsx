@@ -7,7 +7,7 @@ const CATEGORY_API = "http://localhost:8000/api/v1/poojaCategory";
 const SERVER_URL = "http://localhost:8000";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%232b0006'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-size='14'>🕉️ No Image</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140' viewBox='0 0 100 140'><rect width='100%' height='100%' fill='%23f8eed8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23c46a24' font-size='14'>🕉️ No Image</text></svg>";
 
 const getMediaUrl = (filePath) => {
   if (!filePath) return "";
@@ -118,7 +118,7 @@ const ViewPooja = () => {
       <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "2rem 1rem" }}>
         {/* Banner Section */}
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <h1 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "2.4rem", marginBottom: "0.4rem" }}>
+          <h1 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "2.4rem", marginBottom: "0.4rem" }}>
             🪔 Sacred Pooja Offerings
           </h1>
           <p style={{ color: "var(--text-gold)", fontSize: "1rem" }}>
@@ -142,8 +142,8 @@ const ViewPooja = () => {
               padding: "0.5rem 1.2rem",
               borderRadius: "20px",
               border: "1px solid var(--gold-border)",
-              background: selectedCategory === "" ? "var(--saffron-gold)" : "rgba(20, 0, 4, 0.7)",
-              color: selectedCategory === "" ? "#2b0006" : "var(--gold-bright)",
+              background: selectedCategory === "" ? "var(--saffron-gold)" : "#fffdf7",
+              color: selectedCategory === "" ? "#f8eed8" : "var(--gold-bright)",
               fontWeight: selectedCategory === "" ? "700" : "500",
               cursor: "pointer",
               whiteSpace: "nowrap",
@@ -161,8 +161,8 @@ const ViewPooja = () => {
                 padding: "0.5rem 1.2rem",
                 borderRadius: "20px",
                 border: "1px solid var(--gold-border)",
-                background: selectedCategory === cat._id ? "var(--saffron-gold)" : "rgba(20, 0, 4, 0.7)",
-                color: selectedCategory === cat._id ? "#2b0006" : "var(--gold-bright)",
+                background: selectedCategory === cat._id ? "var(--saffron-gold)" : "#fffdf7",
+                color: selectedCategory === cat._id ? "#f8eed8" : "var(--gold-bright)",
                 fontWeight: selectedCategory === cat._id ? "700" : "500",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
@@ -207,7 +207,7 @@ const ViewPooja = () => {
             <div
               style={{
                 display: "flex",
-                background: "rgba(20, 0, 4, 0.7)",
+                background: "#fffdf7",
                 border: "1px solid var(--gold-border)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -218,7 +218,7 @@ const ViewPooja = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   cursor: "pointer",
@@ -231,7 +231,7 @@ const ViewPooja = () => {
                 style={{
                   padding: "0.4rem 0.9rem",
                   background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#2b0006" : "var(--text-gold)",
+                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
                   border: "none",
                   fontWeight: "600",
                   cursor: "pointer",
@@ -244,7 +244,7 @@ const ViewPooja = () => {
         </div>
 
         {errorMessage && (
-          <div style={{ background: "rgba(220, 38, 38, 0.2)", border: "1px solid var(--danger-red)", color: "#fca5a5", padding: "0.8rem", borderRadius: "8px", marginBottom: "1.5rem" }}>
+          <div style={{ background: "rgba(220, 38, 38, 0.2)", border: "1px solid var(--danger-red)", color: "#9b2c2c", padding: "0.8rem", borderRadius: "8px", marginBottom: "1.5rem" }}>
             ⚠️ {errorMessage}
           </div>
         )}
@@ -258,7 +258,7 @@ const ViewPooja = () => {
         ) : poojas.length === 0 ? (
           <div style={{ textAlign: "center", padding: "4rem 1rem", background: "var(--card-bg)", borderRadius: "12px", border: "1px solid var(--gold-border)" }}>
             <div style={{ fontSize: "3.5rem", marginBottom: "0.8rem" }}>🪔</div>
-            <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.3rem" }}>
+            <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.3rem" }}>
               No Poojas Found
             </h3>
             <p style={{ color: "var(--text-gold)", fontSize: "0.9rem", marginTop: "0.3rem" }}>
@@ -289,7 +289,7 @@ const ViewPooja = () => {
                   onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
                   onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 >
-                  <div style={{ height: "200px", background: "#1a0004", overflow: "hidden", position: "relative" }}>
+                  <div style={{ height: "200px", background: "#fffdf7", overflow: "hidden", position: "relative" }}>
                     <img
                       src={thumbUrl || FALLBACK_IMAGE}
                       alt={pooja.title}
@@ -305,12 +305,12 @@ const ViewPooja = () => {
                         position: "absolute",
                         bottom: "10px",
                         right: "10px",
-                        background: "rgba(0, 0, 0, 0.85)",
+                        background: "rgba(71, 45, 34, 0.42)",
                         border: "1px solid var(--gold-border)",
                         padding: "0.25rem 0.75rem",
                         borderRadius: "8px",
                         fontWeight: "700",
-                        color: "#4ade80",
+                        color: "#2f6b48",
                         fontSize: "0.95rem",
                       }}
                     >
@@ -323,7 +323,7 @@ const ViewPooja = () => {
                           position: "absolute",
                           top: "10px",
                           left: "10px",
-                          background: "rgba(20, 0, 4, 0.85)",
+                          background: "#fffdf7",
                           color: "var(--gold-bright)",
                           border: "1px solid var(--gold-border)",
                           padding: "0.2rem 0.6rem",
@@ -339,7 +339,7 @@ const ViewPooja = () => {
 
                   <div style={{ padding: "1.2rem", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <div>
-                      <h3 style={{ fontFamily: "Cinzel, serif", color: "var(--gold-bright)", fontSize: "1.15rem", marginBottom: "0.5rem" }}>
+                      <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.15rem", marginBottom: "0.5rem" }}>
                         {pooja.title}
                       </h3>
                       <p
@@ -394,7 +394,7 @@ const ViewPooja = () => {
                         {serialNo}
                       </td>
                       <td>
-                        <div style={{ width: "50px", height: "50px", background: "#1a0004", borderRadius: "6px", border: "1px solid var(--gold-border)", overflow: "hidden" }}>
+                        <div style={{ width: "50px", height: "50px", background: "#fffdf7", borderRadius: "6px", border: "1px solid var(--gold-border)", overflow: "hidden" }}>
                           <img
                             src={thumbUrl || FALLBACK_IMAGE}
                             alt={pooja.title}
@@ -412,7 +412,7 @@ const ViewPooja = () => {
                           {pooja.poojaCategory?.categoryName || "N/A"}
                         </span>
                       </td>
-                      <td style={{ color: "#4ade80", fontWeight: "700" }}>₹{pooja.price}</td>
+                      <td style={{ color: "#2f6b48", fontWeight: "700" }}>₹{pooja.price}</td>
                       <td style={{ maxWidth: "320px", whiteSpace: "normal" }}>{pooja.poojaDescription}</td>
                       <td style={{ textAlign: "center" }}>
                         <button className="btn-action" style={{ padding: "0.4rem 0.8rem", fontSize: "0.8rem" }}>
@@ -433,7 +433,7 @@ const ViewPooja = () => {
             <button
               onClick={() => handlePageChange(pagination.currentPage - 1)}
               disabled={pagination.currentPage === 1}
-              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "rgba(20, 0, 4, 0.8)", color: "var(--gold-bright)", cursor: "pointer" }}
+              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "#fffdf7", color: "var(--gold-bright)", cursor: "pointer" }}
             >
               Previous
             </button>
@@ -445,8 +445,8 @@ const ViewPooja = () => {
                   padding: "0.5rem 0.9rem",
                   borderRadius: "6px",
                   border: "1px solid var(--gold-border)",
-                  background: p === pagination.currentPage ? "var(--gold-bright)" : "rgba(20, 0, 4, 0.8)",
-                  color: p === pagination.currentPage ? "#2b0006" : "var(--text-gold)",
+                  background: p === pagination.currentPage ? "var(--gold-bright)" : "#fffdf7",
+                  color: p === pagination.currentPage ? "#f8eed8" : "var(--text-gold)",
                   fontWeight: "700",
                   cursor: "pointer",
                 }}
@@ -457,7 +457,7 @@ const ViewPooja = () => {
             <button
               onClick={() => handlePageChange(pagination.currentPage + 1)}
               disabled={pagination.currentPage === pagination.totalPages}
-              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "rgba(20, 0, 4, 0.8)", color: "var(--gold-bright)", cursor: "pointer" }}
+              style={{ padding: "0.5rem 1rem", borderRadius: "6px", border: "1px solid var(--gold-border)", background: "#fffdf7", color: "var(--gold-bright)", cursor: "pointer" }}
             >
               Next
             </button>
