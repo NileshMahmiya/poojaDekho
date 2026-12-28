@@ -57,3 +57,10 @@
 - Added thin App Router routes `src/app/forgot-password/page.js` and `src/app/reset-password/page.js` wrapped in `AuthShell`.
 - Verified `cd apps/website && npm run build` succeeded in 2.0s across all 8 generated routes.
 - **Next:** Phase 8 — Backend integration & auth testing.
+
+## 2026-12-28 — Phase 8: Backend Integration & Auth Testing
+- Added `apps/api/tests/http-rbac.test.js` (Node built-in `node:test` + `fetch`, ephemeral Express server).
+- Verified health `GET /`, structured `404`, CORS allowlist (`localhost:3000`, `localhost:5173` allowed with credentials; evil origin blocked with `403`), auth validation & cookie clearing on `/logout`, `resetToken` check, full 19-route RBAC matrix (`401` unauth, `403` normal user, admin passthrough), cross-user profile/role-escalation blocks, and real Panchang calculation for Ujjain.
+- Test suite result: **33/33 passing across 9 suites (601ms)**.
+- Updated `docs/API_DOCUMENTATION.md` to reflect all implemented Phase 3B/8 contracts.
+- **Next:** Phase 9 — React Admin restructuring, cookie auth migration, and bug fixes (`apps/admin`).

@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-28
-- **Current Phase:** Phase 7 Completed (`/forgot-password` & `/reset-password` pages — all 5 initial website pages done!)
-- **Next Task:** **Phase 8 — Backend Integration & Auth Testing across `apps/website` & `apps/api`**
+- **Current Phase:** Phase 8 Completed (HTTP integration & RBAC testing — 33/33 tests passing)
+- **Next Task:** **Phase 9 — React Admin Restructuring & Fixes (`apps/admin`)**
 
 ---
 
@@ -91,13 +91,13 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 5:** Built modular 7-section Homepage (`/`): `HeroSection`, `DailyMantraBanner` (live `/daily-mantra/random-mantra`), `SacredOfferings` (live `/poojaCategory` filter tabs + `/pooja-details` cards with loading/empty/retry states), `HowItWorks` (jaali 3-step progression), `TraditionFeature` (letterpress Bhagavad Gita plate + promises), `PanchangTeaser` (printed Almanac folio + live city-selectable `/panchang/get-panchang`), `FinalCta`, and `panchang.service.js`. `next build` verified cleanly (1.7s, 145 kB First Load JS).
 - **Phase 6:** Built `/login` and `/register` pages inside the shared heritage `AuthShell`, using Formik + Yup, reusable `FormInput`/`PasswordInput` (with visibility toggles), `AlertBanner`, toast notifications, warm password strength meter on registration, and **Remember Me exclusively on `/login`** (wired to HttpOnly cookie session TTL). `next build` verified cleanly (2.3s).
 - **Phase 7:** Built `/forgot-password` (2-step email → 6-digit OTP verification with 60s resend cooldown, step indicator, anti-enumeration copy, in-memory `resetToken` handoff) and `/reset-password` (guarded against direct access without `resetToken`, password strength meter, visibility toggles, clears sessions & redirects to `/login`). All 5 initial Next.js website pages + themed 404 verified cleanly with `next build` (2.0s).
+- **Phase 8:** Added `apps/api/tests/http-rbac.test.js` covering health, structured `404`, CORS allowlist (`403` on evil origin), auth validation & logout cookie clearing, **19-route RBAC matrix (`401` unauth / `403` normal user / admin passthrough)**, privilege-escalation protection, and real Panchang computation for Ujjain. **33/33 tests passing (601ms)**; updated `docs/API_DOCUMENTATION.md` to match verified implementation.
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).
 
 ## 9. Pending Features (Upcoming Phases)
-- **Phase 8:** Backend integration & auth testing (full live E2E auth matrix + API tests).
-- **Phase 9:** React Admin refactoring into `features/*`, centralized Axios client, route guards, broken-link fixes.
+- **Phase 9:** React Admin refactoring into `features/*`, centralized Axios client (`withCredentials: true`), route guards, broken-link fixes.
 - **Phase 10:** Cross-app integration & E2E testing.
 - **Phase 11:** Security hardening, performance, SEO & production readiness.
 

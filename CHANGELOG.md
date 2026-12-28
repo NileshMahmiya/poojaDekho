@@ -13,6 +13,7 @@ All notable changes to PoojaDekho are documented in this file.
 - Added `apps/api/tests/security-auth.test.js` using Node built-in test runner.
 
 ### Added
+- Added HTTP-level integration & RBAC test suite (`apps/api/tests/http-rbac.test.js`) verifying CORS allowlist, cookie logout clearing, `resetToken` validation, 19-route RBAC matrix (`401`/`403`), and live Panchang computation — 33/33 tests passing (Phase 8).
 - Built `/forgot-password` (2-step email → 6-digit OTP with 60s resend countdown) and `/reset-password` (in-memory signed `resetToken` guard, password strength meter, visibility toggles) inside the shared heritage `AuthShell` (Phase 7).
 - Built `/login` (with Remember Me + password toggle) and `/register` (no Remember Me + password strength indicator + password toggles) using Formik + Yup inside the shared heritage `AuthShell` (Phase 6).
 - Built complete 7-section editorial Homepage (`/`) in `apps/website` with live pooja category filtering, pooja offerings grid, random daily mantra banner, city-selectable live Panchang Almanac folio, jaali 3-step progression, letterpress Bhagavad Gita tradition plate, and graceful loading/empty/error states (Phase 5).
