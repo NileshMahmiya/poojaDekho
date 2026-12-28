@@ -70,8 +70,8 @@ export function SiteHeader() {
     process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:5173/admin";
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-gold/30 bg-cream/95 backdrop-blur-md">
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-gold/75 to-transparent" />
+    <header className="no-print sticky top-0 z-40 border-b border-gold/40 bg-ivory/95 shadow-[0_6px_24px_-16px_rgba(78,25,16,0.28)] backdrop-blur-md">
+      <div className="h-[3px] w-full bg-gradient-to-r from-sindoor via-saffron to-gold" />
 
       <Container className="flex h-[74px] items-center justify-between gap-4">
         <BrandLogo />
@@ -89,15 +89,15 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`sacred-focus relative rounded-sm text-[13px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 ${
+                className={`sacred-focus relative rounded-sm px-1 py-1 text-[13px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 ${
                   isActive
                     ? "font-semibold text-sindoor"
-                    : "font-medium text-ink hover:text-saffron"
+                    : "font-medium text-brown/85 hover:text-saffron"
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute right-0 -bottom-2 left-0 h-[1.5px] bg-sindoor" />
+                  <span className="absolute right-0 -bottom-1.5 left-0 h-[2px] rounded-full bg-gradient-to-r from-sindoor via-saffron to-gold" />
                 )}
               </Link>
             );
@@ -115,9 +115,9 @@ export function SiteHeader() {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label="Account menu"
                 aria-expanded={menuOpen}
-                className="sacred-focus flex cursor-pointer items-center gap-2 rounded-sm border border-gold/40 bg-ivory px-2.5 py-1.5 text-sm text-brown transition-colors hover:border-saffron/70"
+                className="sacred-focus flex cursor-pointer items-center gap-2 rounded-full border border-gold/55 bg-parchment/45 py-1 pl-1.5 pr-3 text-sm text-brown transition-all hover:border-saffron hover:bg-saffron-soft/70"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brown font-display text-xs font-semibold tracking-wider text-cream">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sindoor to-saffron font-display text-xs font-semibold tracking-wider text-cream shadow-sm">
                   {isAuthenticated ? (
                     initials(user?.fullName)
                   ) : (

@@ -56,38 +56,57 @@ export default function AboutUsPage() {
               </p>
             </div>
 
-            <div className="relative overflow-hidden rounded-sm border border-gold/45 bg-brown px-8 py-12 text-center text-cream sm:px-14">
-              <MandalaWatermark className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 text-gold-light opacity-[0.07]" />
+            <div className="temple-banner relative overflow-hidden rounded-sm border border-gold/55 px-8 py-14 text-center text-cream shadow-[var(--shadow-sacred)] sm:px-14">
+              <div className="toran-line absolute inset-x-0 top-0 h-[3px]" />
+              <div
+                aria-hidden="true"
+                className="animate-diya-glow pointer-events-none absolute top-1/2 left-1/2 h-[220px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/25 blur-3xl"
+              />
+              <MandalaWatermark className="pointer-events-none absolute top-1/2 left-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 text-gold-light opacity-[0.1]" />
               <div className="relative z-10">
-                <SacredEmblem className="mx-auto h-10 w-10 text-gold-light" />
-                <p className="font-devanagari mt-5 text-2xl text-cream sm:text-3xl">
+                <SacredEmblem className="mx-auto h-11 w-11 text-gold-light" />
+                <p className="font-devanagari mt-5 text-2xl font-semibold text-cream sm:text-3xl">
                   श्रद्धावान् लभते ज्ञानम्
                 </p>
                 <LotusDivider tone="light" className="my-4" />
-                <p className="mx-auto max-w-md text-sm text-cream/78">
-                  Bhagavad Gita IV.39 — Sincerity and steady devotion remain the
+                <p className="mx-auto max-w-md text-sm text-cream/85">
+                  Bhagavad Gita IV.39 &mdash; Sincerity and steady devotion remain the
                   foundation of everything we undertake.
                 </p>
               </div>
+              <div className="toran-line absolute inset-x-0 bottom-0 h-[3px]" />
             </div>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {VALUES.map((val) => (
-                <div key={val.title} className="border-t border-gold/40 pt-5">
-                  <h2 className="font-display text-2xl font-semibold text-brown">
-                    {val.title}
-                  </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                    {val.desc}
-                  </p>
-                </div>
-              ))}
+              {VALUES.map((val, idx) => {
+                const stripes = [
+                  "from-sindoor to-saffron",
+                  "from-saffron to-gold",
+                  "from-sacred-green to-gold",
+                ];
+                return (
+                  <div
+                    key={val.title}
+                    className="elevated-card relative overflow-hidden rounded-sm p-6"
+                  >
+                    <div
+                      className={`absolute inset-x-0 top-0 h-[4px] bg-gradient-to-r ${stripes[idx % stripes.length]}`}
+                    />
+                    <h2 className="mt-1 font-display text-2xl font-semibold text-brown">
+                      {val.title}
+                    </h2>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                      {val.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="text-center">
               <Link
                 href="/book-pooja"
-                className="sacred-focus inline-flex rounded-sm bg-saffron px-8 py-3 text-xs font-semibold tracking-[0.12em] text-cream uppercase shadow-[var(--shadow-btn)] hover:bg-saffron-deep"
+                className="sacred-focus inline-flex rounded-sm bg-gradient-to-r from-sindoor to-saffron px-8 py-3.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase shadow-[var(--shadow-sindoor)] transition-all hover:-translate-y-0.5 hover:opacity-95"
               >
                 Explore Our Poojas
               </Link>

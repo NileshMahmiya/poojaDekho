@@ -32,6 +32,8 @@ All notable changes to PoojaDekho are documented in this file.
 - Added 13 documentation files in `docs/` covering audit, architecture, database, API, auth, security, testing, deployment, requirements, roadmap, log, overview, and decisions (ADRs).
 
 ### Changed
+- Removed `EnquiryForm` from `/contact-us` so it displays only email and mobile number (`apps/website/src/data/contact.js`, shared with `SiteFooter`); kept `EnquiryForm` exclusively on `/consult-panditji`.
+- Elevated `apps/website` visual design with richer marigold-saffron, temple sindoor, luminous brass gold, velvet `.temple-banner` radial glows, `.toran-line` dividers, `.silk-wash` sections, color-coded Panchang reading tiles, and lifted gradient-accented cards (zero emojis).
 - Unified `apps/admin` UI across all pages, shells, auth screens, tables, and forms to match the `apps/website` heritage Hindu editorial theme (`#FFF8E9`, `#C46A24`, `#B58A3B`, `#472D22`, `Cormorant Garamond` + `DM Sans`).
 - Improved admin role detection (case-insensitive) and **Admin Panel** button visibility/routing on profile dropdowns across both `apps/admin` and `apps/website` (`/admin`, desktop & mobile).
 - Migrated `apps/admin` to HttpOnly cookie auth with centralized `apiClient.js`, `AuthContext`, `ProtectedRoute`/`ProtectedAdminRoute`, normalized `/admin/*` routes, real admin header/logout, and fixed `home.jsx` casing, `Login`, `ForgotPassword` (`resetToken`), `ChangePassword`, `MyProfile` (`/update-me`), `DashboardHome` links, and `ManageSamagriList` delete fallback (Phase 9).

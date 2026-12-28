@@ -3,7 +3,7 @@ import { Spinner } from "./Spinner";
 
 const VARIANTS = {
   primary:
-    "bg-saffron text-cream border border-saffron hover:bg-saffron-deep hover:border-saffron-deep shadow-[var(--shadow-btn)]",
+    "bg-gradient-to-r from-sindoor via-saffron to-saffron text-cream border border-saffron-deep/30 hover:opacity-95 shadow-[var(--shadow-btn)]",
   secondary:
     "bg-transparent text-brown border border-brown/35 hover:border-saffron hover:text-saffron hover:bg-saffron/5",
   goldOutline:

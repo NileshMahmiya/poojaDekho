@@ -1,45 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core PoojaDekho Heritage Palette (enriched with Sindoor & Tulsi Sage) */
-  --color-cream: #fff8e9;
-  --color-ivory: #fffdf7;
-  --color-parchment: #f6e9ce;
-  --color-parchment-deep: #ead6af;
-  --color-saffron: #c46a24;
-  --color-saffron-deep: #9e4f14;
-  --color-saffron-soft: #f5e2cf;
-  --color-sindoor: #6e241c;
-  --color-sindoor-soft: #f5e7e5;
-  --color-gold: #b58a3b;
-  --color-gold-light: #d7b670;
-  --color-brown: #472d22;
-  --color-brown-deep: #2b1a12;
-  --color-ink: #5a3e31;
-  --color-ink-muted: #7c5e4e;
-  --color-sacred-green: #2f5d46;
-  --color-sacred-green-bg: #ecf3ef;
-  --color-kumkum: #9b2c2c;
-  --color-kumkum-bg: #f9eded;
+  /* Enriched PoojaDekho Sacred Palette: Silk Cream, Marigold Kesar, Temple Sindoor, Brass Gold & Teak */
+  --color-cream: #fff7e6;
+  --color-ivory: #fffdf9;
+  --color-parchment: #f8e6c2;
+  --color-parchment-deep: #edd09a;
+  --color-saffron: #d96b16;
+  --color-saffron-deep: #b34b0b;
+  --color-saffron-glow: #f28c28;
+  --color-saffron-soft: #ffedd5;
+  --color-sindoor: #7e1f1a;
+  --color-sindoor-deep: #531310;
+  --color-sindoor-soft: #fae6e4;
+  --color-gold: #c8962e;
+  --color-gold-light: #ebc873;
+  --color-brown: #3b1f14;
+  --color-brown-deep: #24110a;
+  --color-ink: #533528;
+  --color-ink-muted: #765543;
+  --color-sacred-green: #1f5c43;
+  --color-sacred-green-bg: #e7f4ee;
+  --color-kumkum: #a12323;
+  --color-kumkum-bg: #fbe9e9;
 
   /* Typography */
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", Georgia, serif;
 
-  /* Restrained editorial shadows */
-  --shadow-sacred: 0 14px 36px -14px rgba(71, 45, 34, 0.16);
-  --shadow-card: 0 4px 20px -8px rgba(71, 45, 34, 0.09);
-  --shadow-btn: 0 6px 18px -6px rgba(196, 106, 36, 0.42);
+  /* Warm luminous shadows */
+  --shadow-sacred: 0 22px 50px -18px rgba(78, 25, 16, 0.24);
+  --shadow-card: 0 10px 30px -14px rgba(96, 48, 20, 0.16);
+  --shadow-card-hover: 0 22px 44px -16px rgba(126, 31, 26, 0.22);
+  --shadow-btn: 0 10px 26px -8px rgba(217, 107, 22, 0.52);
+  --shadow-sindoor: 0 12px 28px -10px rgba(126, 31, 26, 0.45);
 }
 
 :root {
   color-scheme: light;
-  --surface-canvas: #fff8e9;
-  --surface-card: #fffdf7;
-  --surface-parchment: #f6e9ce;
-  --border-gold-subtle: rgba(181, 138, 59, 0.3);
-  --border-gold-strong: rgba(181, 138, 59, 0.58);
+  --surface-canvas: #fff7e6;
+  --surface-card: #fffdf9;
+  --surface-parchment: #f8e6c2;
+  --border-gold-subtle: rgba(200, 150, 46, 0.36);
+  --border-gold-strong: rgba(200, 150, 46, 0.65);
 }
 
 html {
@@ -49,19 +53,20 @@ html {
 
 body {
   background-color: var(--surface-canvas);
-  color: #472d22;
+  color: #3b1f14;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(181, 138, 59, 0.08), transparent 40%),
-    radial-gradient(circle at 88% 92%, rgba(110, 36, 28, 0.045), transparent 44%);
+    radial-gradient(circle at 8% 12%, rgba(242, 140, 40, 0.09), transparent 38%),
+    radial-gradient(circle at 92% 42%, rgba(200, 150, 46, 0.09), transparent 42%),
+    radial-gradient(circle at 18% 88%, rgba(126, 31, 26, 0.06), transparent 45%);
 }
 
 ::selection {
-  background-color: #c46a24;
-  color: #fff8e9;
+  background-color: #d96b16;
+  color: #fffdf9;
 }
 
 .font-display {
@@ -72,33 +77,78 @@ body {
   font-family: var(--font-devanagari);
 }
 
-/* Heritage double-hairline card frame */
+/* Radiant temple-sanctum velvet backdrop (used for Mantra, PageHeader, Closing CTA, Panchang panel) */
+.temple-banner {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242, 140, 40, 0.28), transparent 58%),
+    radial-gradient(circle at 12% 100%, rgba(200, 150, 46, 0.16), transparent 45%),
+    linear-gradient(145deg, #5d1713 0%, #3b1a12 48%, #28110b 100%);
+}
+
+/* Subtle warm kalava / toran ribbon accent line */
+.toran-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #7e1f1a 16%,
+    #d96b16 38%,
+    #ebc873 50%,
+    #d96b16 62%,
+    #7e1f1a 84%,
+    transparent 100%
+  );
+}
+
+/* Warm sunlit silk section background */
+.silk-wash {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(242, 140, 40, 0.14), transparent 44%),
+    radial-gradient(circle at 85% 80%, rgba(200, 150, 46, 0.15), transparent 48%),
+    linear-gradient(180deg, #fae9c9 0%, #f5dfb4 100%);
+}
+
+/* Heritage double-hairline lifted card frame */
 .sacred-frame {
   position: relative;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold-subtle);
   box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .sacred-frame::after {
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid rgba(181, 138, 59, 0.14);
+  border: 1px solid rgba(200, 150, 46, 0.18);
   border-radius: inherit;
   pointer-events: none;
 }
 
-/* Subtle jaali lattice surface */
+/* Crisp warm elevated card without inner inset border */
+.elevated-card {
+  background-color: var(--surface-card);
+  border: 1px solid rgba(200, 150, 46, 0.34);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.elevated-card:hover {
+  border-color: rgba(217, 107, 22, 0.58);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Rich jaali lattice surface with warm saffron-amber undertone */
 .jaali-surface {
-  background-color: #f6e9ce;
+  background-color: #f8e5bf;
   background-image:
-    linear-gradient(45deg, rgba(181, 138, 59, 0.07) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(181, 138, 59, 0.07) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(181, 138, 59, 0.07) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(181, 138, 59, 0.07) 75%);
-  background-size: 38px 38px;
-  background-position: 0 0, 0 19px, 19px -19px, -19px 0;
+    radial-gradient(circle at 50% 0%, rgba(242, 140, 40, 0.18), transparent 60%),
+    linear-gradient(45deg, rgba(168, 105, 32, 0.085) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(168, 105, 32, 0.085) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(168, 105, 32, 0.085) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(168, 105, 32, 0.085) 75%);
+  background-size: 100% 100%, 36px 36px, 36px 36px, 36px 36px, 36px 36px;
+  background-position: 0 0, 0 0, 0 18px, 18px -18px, -18px 0;
 }
 
 .temple-arch {
@@ -107,8 +157,25 @@ body {
 }
 
 .sacred-focus:focus-visible {
-  outline: 2px solid #b58a3b;
+  outline: 2px solid #d96b16;
   outline-offset: 2px;
+}
+
+/* Gentle breathing diya glow */
+@keyframes diyaGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.animate-diya-glow {
+  animation: diyaGlow 5.5s ease-in-out infinite;
 }
 
 /* Smooth continuous carousel marquee */
@@ -124,7 +191,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: sacredMarquee 38s linear infinite;
+  animation: sacredMarquee 36s linear infinite;
   will-change: transform;
 }
 
@@ -154,6 +221,7 @@ body {
     scroll-behavior: auto;
   }
   .animate-sacred-in,
+  .animate-diya-glow,
   .marquee-track {
     animation: none !important;
   }
@@ -176,9 +244,10 @@ body {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  .sacred-frame {
+  .sacred-frame,
+  .elevated-card {
     box-shadow: none !important;
-    border: 1px solid #b58a3b !important;
+    border: 1px solid #c8962e !important;
     break-inside: avoid;
   }
   .sacred-frame::after {

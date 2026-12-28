@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Sunrise, Sunset } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { LotusDivider, MandalaWatermark, SacredEmblem } from "@/components/ui/BrandMark";
+import { MandalaWatermark, SacredEmblem } from "@/components/ui/BrandMark";
 import { LocationSearchInput } from "@/components/panchang/LocationSearchInput";
 import {
   DEFAULT_LOCATION,
@@ -16,7 +16,8 @@ const LABELS = {
   en: {
     eyebrow: "Dainik Panchang",
     heading: "Today's Panchang at a Glance",
-    subtitle: "Choose a date, location, and language to inspect auspicious Vedic timings.",
+    subtitle:
+      "Choose a date, location, and language to inspect auspicious Vedic timings.",
     vara: "Vara",
     tithi: "Tithi",
     nakshatra: "Nakshatra",
@@ -28,7 +29,8 @@ const LABELS = {
     abhijit: "Abhijit Muhurta",
     rahu: "Rahu Kalam",
     cta: "View Complete Panchang",
-    offline: "Live Panchang timings appear once the PoojaDekho API server is running.",
+    offline:
+      "Live Panchang timings appear once the PoojaDekho API server is running.",
   },
   hi: {
     eyebrow: "दैनिक पंचांग",
@@ -100,28 +102,28 @@ export function PanchangSneakPeek() {
   )}&lang=${lang}`;
 
   return (
-    <section className="jaali-surface border-y border-gold/25 py-20 sm:py-24">
+    <section className="jaali-surface border-y border-gold/35 py-20 sm:py-24">
       <Container>
-        <div className="sacred-frame overflow-hidden rounded-sm">
+        <div className="overflow-hidden rounded-sm border border-gold/50 bg-ivory shadow-[var(--shadow-sacred)]">
+          <div className="toran-line h-[4px] w-full" />
           <div className="grid lg:grid-cols-12">
-            {/* Left Almanac Controls Column */}
-            <div className="relative flex flex-col justify-between overflow-hidden bg-brown p-8 text-cream sm:p-10 lg:col-span-4">
-              <MandalaWatermark className="pointer-events-none absolute -bottom-24 -left-24 h-[340px] w-[340px] text-gold-light opacity-[0.07]" />
+            {/* Left Radiant Sindoor-Teak Almanac Panel */}
+            <div className="temple-banner relative flex flex-col justify-between overflow-hidden p-8 text-cream sm:p-10 lg:col-span-4">
+              <MandalaWatermark className="pointer-events-none absolute -bottom-24 -left-24 h-[350px] w-[350px] text-gold-light opacity-[0.1]" />
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3">
-                  <SacredEmblem className="h-8 w-8 text-gold-light" />
-                  {/* English / Hindi Switch */}
+                  <SacredEmblem className="h-9 w-9 text-gold-light" />
                   <div
                     role="group"
                     aria-label="Panchang language"
-                    className="inline-flex rounded-sm border border-gold-light/40 bg-brown-deep/60 p-0.5 text-[11px] font-medium"
+                    className="inline-flex rounded-sm border border-gold-light/45 bg-brown-deep/65 p-0.5 text-[11px] font-semibold"
                   >
                     <button
                       type="button"
                       onClick={() => setLang("en")}
-                      className={`cursor-pointer rounded-sm px-2.5 py-1 transition-colors ${
+                      className={`cursor-pointer rounded-sm px-3 py-1 transition-colors ${
                         lang === "en"
-                          ? "bg-saffron text-cream"
+                          ? "bg-saffron text-cream shadow-sm"
                           : "text-cream/75 hover:text-cream"
                       }`}
                     >
@@ -130,9 +132,9 @@ export function PanchangSneakPeek() {
                     <button
                       type="button"
                       onClick={() => setLang("hi")}
-                      className={`font-devanagari cursor-pointer rounded-sm px-2.5 py-1 transition-colors ${
+                      className={`font-devanagari cursor-pointer rounded-sm px-3 py-1 transition-colors ${
                         lang === "hi"
-                          ? "bg-saffron text-cream"
+                          ? "bg-saffron text-cream shadow-sm"
                           : "text-cream/75 hover:text-cream"
                       }`}
                     >
@@ -141,17 +143,19 @@ export function PanchangSneakPeek() {
                   </div>
                 </div>
 
-                <p className="mt-6 text-[11px] tracking-[0.22em] text-gold-light uppercase">
+                <p className="mt-6 text-[11px] font-semibold tracking-[0.22em] text-gold-light uppercase">
                   {t.eyebrow}
                 </p>
                 <h2
-                  className={`mt-2 text-3xl font-semibold text-cream sm:text-4xl ${
-                    lang === "hi" ? "font-devanagari leading-snug" : "font-display leading-tight"
+                  className={`mt-2 text-3xl font-semibold text-cream sm:text-[2.35rem] ${
+                    lang === "hi"
+                      ? "font-devanagari leading-snug"
+                      : "font-display leading-tight"
                   }`}
                 >
                   {t.heading}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-cream/75">
+                <p className="mt-3 text-sm leading-relaxed text-cream/80">
                   {t.subtitle}
                 </p>
               </div>
@@ -160,14 +164,14 @@ export function PanchangSneakPeek() {
                 <div className="relative">
                   <Calendar
                     className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-saffron"
-                    strokeWidth={1.7}
+                    strokeWidth={1.8}
                   />
                   <input
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     aria-label="Select Panchang date"
-                    className="w-full rounded-sm border border-gold/45 bg-ivory py-2 pl-9 pr-3 text-sm text-brown focus:border-saffron focus:outline-none"
+                    className="w-full rounded-sm border border-gold-light/60 bg-ivory py-2.5 pl-9 pr-3 text-sm font-medium text-brown shadow-sm focus:border-saffron focus:outline-none"
                   />
                 </div>
                 <LocationSearchInput
@@ -178,89 +182,96 @@ export function PanchangSneakPeek() {
               </div>
             </div>
 
-            {/* Right Readings Column */}
-            <div className="relative z-10 flex flex-col justify-between p-8 sm:p-10 lg:col-span-8 lg:p-12">
+            {/* Right Color-Coded Readings Column */}
+            <div className="relative z-10 flex flex-col justify-between p-8 sm:p-10 lg:col-span-8 lg:p-11">
               {loading ? (
-                <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                   {Array.from({ length: 6 }).map((_, i) => (
-                    <div key={i} className="space-y-2 border-t border-gold/25 pt-3.5">
-                      <div className="h-2.5 w-16 animate-pulse rounded-sm bg-parchment" />
-                      <div className="h-6 w-28 animate-pulse rounded-sm bg-parchment" />
+                    <div
+                      key={i}
+                      className="space-y-2 rounded-sm border border-gold/25 bg-cream p-4"
+                    >
+                      <div className="h-2.5 w-14 animate-pulse rounded-sm bg-parchment" />
+                      <div className="h-6 w-24 animate-pulse rounded-sm bg-parchment" />
                     </div>
                   ))}
                 </div>
               ) : offline || !panchang ? (
-                <div className="rounded-sm border border-gold/35 bg-parchment/45 p-6 text-sm text-ink-muted">
+                <div className="rounded-sm border border-gold/40 bg-saffron-soft/60 p-6 text-sm text-brown">
                   {t.offline}
                 </div>
               ) : (
                 <>
                   <dl
-                    className={`grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 ${
+                    className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${
                       lang === "hi" ? "font-devanagari" : ""
                     }`}
                   >
                     {[
-                      { label: t.vara, value: panchang.vara },
-                      { label: t.tithi, value: panchang.tithi?.[0]?.name },
-                      { label: t.nakshatra, value: panchang.nakshatra?.[0]?.name },
-                      { label: t.paksha, value: panchang.paksha },
-                      { label: t.masa, value: panchang.masa },
-                      { label: t.yoga, value: panchang.yoga?.[0]?.name },
+                      { label: t.vara, value: panchang.vara, accent: "border-t-sindoor" },
+                      { label: t.tithi, value: panchang.tithi?.[0]?.name, accent: "border-t-saffron" },
+                      { label: t.nakshatra, value: panchang.nakshatra?.[0]?.name, accent: "border-t-gold" },
+                      { label: t.paksha, value: panchang.paksha, accent: "border-t-gold" },
+                      { label: t.masa, value: panchang.masa, accent: "border-t-saffron" },
+                      { label: t.yoga, value: panchang.yoga?.[0]?.name, accent: "border-t-sindoor" },
                     ].map((cell) => (
-                      <div key={cell.label} className="border-t border-gold/30 pt-3.5">
-                        <dt className="text-[11px] font-medium tracking-[0.14em] text-ink-muted uppercase">
+                      <div
+                        key={cell.label}
+                        className={`rounded-sm border border-gold/30 border-t-[3px] bg-cream/75 p-4 ${cell.accent}`}
+                      >
+                        <dt className="text-[10px] font-semibold tracking-[0.16em] text-ink-muted uppercase">
                           {cell.label}
                         </dt>
-                        <dd className="mt-1 font-display text-2xl font-semibold text-brown">
+                        <dd className="mt-1.5 font-display text-2xl font-semibold text-brown">
                           {safeText(cell.value)}
                         </dd>
                       </div>
                     ))}
                   </dl>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-gold/25 pt-5 text-sm text-brown">
-                    <span className="inline-flex items-center gap-2">
-                      <Sunrise className="h-4 w-4 text-saffron" strokeWidth={1.7} />
-                      <span className="text-ink-muted">{t.sunrise}:</span>
-                      <span className="font-medium">{panchang.sunrise || "—"}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <Sunset className="h-4 w-4 text-saffron" strokeWidth={1.7} />
-                      <span className="text-ink-muted">{t.sunset}:</span>
-                      <span className="font-medium">{panchang.sunset || "—"}</span>
-                    </span>
-                    {panchang.abhijitMuhurta?.start && (
-                      <span className="text-xs text-ink-muted">
-                        {t.abhijit}:{" "}
-                        <strong className="font-medium text-sacred-green">
-                          {panchang.abhijitMuhurta.start} &ndash; {panchang.abhijitMuhurta.end}
-                        </strong>
+                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-sm border border-saffron/30 bg-saffron-soft/65 px-4 py-3 text-sm text-brown">
+                      <span className="inline-flex items-center gap-2">
+                        <Sunrise className="h-4 w-4 text-saffron" strokeWidth={1.9} />
+                        <span className="text-ink-muted">{t.sunrise}:</span>
+                        <span className="font-semibold">{panchang.sunrise || "—"}</span>
                       </span>
-                    )}
-                    {panchang.rahuKalam?.start && (
-                      <span className="text-xs text-ink-muted">
-                        {t.rahu}:{" "}
-                        <strong className="font-medium text-sindoor">
-                          {panchang.rahuKalam.start} &ndash; {panchang.rahuKalam.end}
-                        </strong>
+                      <span className="inline-flex items-center gap-2">
+                        <Sunset className="h-4 w-4 text-sindoor" strokeWidth={1.9} />
+                        <span className="text-ink-muted">{t.sunset}:</span>
+                        <span className="font-semibold">{panchang.sunset || "—"}</span>
                       </span>
-                    )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-sm border border-gold/30 bg-ivory px-4 py-3 text-xs">
+                      {panchang.abhijitMuhurta?.start && (
+                        <span className="inline-flex items-center gap-1.5 rounded-sm bg-sacred-green-bg px-2.5 py-1 font-medium text-sacred-green">
+                          {t.abhijit}: {panchang.abhijitMuhurta.start} &ndash;{" "}
+                          {panchang.abhijitMuhurta.end}
+                        </span>
+                      )}
+                      {panchang.rahuKalam?.start && (
+                        <span className="inline-flex items-center gap-1.5 rounded-sm bg-sindoor-soft px-2.5 py-1 font-medium text-sindoor">
+                          {t.rahu}: {panchang.rahuKalam.start} &ndash;{" "}
+                          {panchang.rahuKalam.end}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </>
               )}
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gold/25 pt-6">
-                <p className="text-xs text-ink-muted">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-gold/30 pt-6">
+                <p className="text-xs font-medium text-ink-muted">
                   {location.city}
                   {location.state ? `, ${location.state}` : ""} &middot; IST
                 </p>
                 <Link
                   href={fullPanchangHref}
-                  className="sacred-focus inline-flex items-center gap-2 rounded-sm bg-saffron px-6 py-2.5 text-xs font-semibold tracking-[0.1em] text-cream uppercase shadow-[var(--shadow-btn)] transition-colors hover:bg-saffron-deep"
+                  className="sacred-focus inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-sindoor to-saffron px-6 py-2.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase shadow-[var(--shadow-btn)] transition-opacity hover:opacity-95"
                 >
                   <span>{t.cta}</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.9} />
                 </Link>
               </div>
             </div>

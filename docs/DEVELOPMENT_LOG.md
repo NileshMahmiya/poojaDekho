@@ -116,3 +116,10 @@
   - Added dedicated routes: `/book-pooja`, `/poojas/[id]`, `/track-booking`, `/panchang`, `/consult-panditji`, `/gift-pooja`, `/about-us`, `/contact-us`, `/my-bookings`, `/my-profile`, `/change-password`.
   - Updated `SiteHeader` with exact logged-out (`Booking Status`, `Sign In`, `Create Account`) and logged-in (`Admin Panel` if admin, `My Bookings`, `My Profile`, `Change Password`, `Logout`) menus.
   - Audited `apps/website/src/` (0 emojis, 0 old `/daily-mantra` references) and verified `next build` (**18/18 static pages generated cleanly**).
+
+## 2026-12-29 — Contact Page Simplification & Rich Visual UI Elevation (`apps/website`)
+- Added `apps/website/src/data/contact.js` as single source of truth for email and mobile number (shared by `/contact-us` and `SiteFooter`).
+- Updated `/contact-us` to display **only email and mobile number** (removed `EnquiryForm` completely; `/contact-us` route payload dropped to 835 B). `EnquiryForm` is now used **exclusively** on `/consult-panditji`.
+- Enriched `globals.css` with vivid marigold-saffron (`#D96B16`), deep temple sindoor (`#7E1F1A`), luminous brass gold (`#C8962E`), teak (`#3B1F14`), tulsi green (`#1F5C43`), `.temple-banner`, `.toran-line`, `.silk-wash`, `.elevated-card`, and subtle `.animate-diya-glow`.
+- Elevated `SiteHeader`, `SiteFooter`, `PageHeader`, `Button`, `MantraOpeningBand`, `MostSellingCarousel`, `PanchangSneakPeek`, `WhyGiftPooja`, `WhyChooseUs`, `ClosingInvite`, `about-us`, `gift-pooja`, `consult-panditji`, and `contact-us` with warm radial glows, brass accents, gradient medallions, and stronger contrast (zero emojis).
+- Verified `apps/website`: 0 emojis, `next build` clean in **3.1s** (18/18 static pages).

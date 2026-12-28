@@ -6,12 +6,13 @@ import {
   MandalaWatermark,
 } from "@/components/ui/BrandMark";
 import { Container } from "@/components/ui/Container";
+import { CONTACT_INFO } from "@/data/contact";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print relative overflow-hidden bg-brown text-cream">
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-gold to-transparent" />
-      <MandalaWatermark className="pointer-events-none absolute -right-32 -bottom-32 h-[420px] w-[420px] text-gold-light opacity-[0.06]" />
+    <footer className="no-print temple-banner relative overflow-hidden text-cream">
+      <div className="toran-line h-[3px] w-full" />
+      <MandalaWatermark className="pointer-events-none absolute -right-32 -bottom-32 h-[420px] w-[420px] text-gold-light opacity-[0.09]" />
 
       <Container className="relative py-14">
         <div className="grid gap-10 md:grid-cols-12">
@@ -53,12 +54,21 @@ export function SiteFooter() {
               Sewa Desk
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-cream/75">
-              For auspicious muhurat or family ceremony guidance, write to our
-              coordinators anytime.
+              Reach our coordinators directly by email or phone for any
+              assistance.
             </p>
-            <p className="mt-3 font-display text-lg text-gold-light">
-              support@poojadekho.com
-            </p>
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="mt-3 block font-display text-lg text-gold-light transition-colors hover:text-cream"
+            >
+              {CONTACT_INFO.email}
+            </a>
+            <a
+              href={CONTACT_INFO.mobileHref}
+              className="mt-1 block text-sm font-medium text-cream/90 transition-colors hover:text-gold-light"
+            >
+              {CONTACT_INFO.mobileDisplay}
+            </a>
           </div>
         </div>
 
