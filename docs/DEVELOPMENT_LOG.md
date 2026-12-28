@@ -43,3 +43,10 @@
 - Note: Image generation for 2 extra secondary photos returned temporary HTTP 503 capacity errors; crafted letterpress sandalwood/gold editorial plates instead (zero broken image paths; photos can be swapped in anytime later).
 - Verified `cd apps/website && npm run build` succeeded in 1.7s with zero errors (145 kB First Load JS on `/`).
 - **Next:** Phase 6 — Login (`/login`) & Registration (`/register`) pages using Formik + Yup inside `AuthShell`.
+
+## 2026-12-28 — Phase 6: Login & Registration Pages (`apps/website`)
+- Built `src/components/auth/LoginForm.jsx` (Formik + Yup, password toggle, **Remember Me** checkbox wired to backend HttpOnly cookie TTL, Forgot Password link, auto-redirect when already signed in, inline + toast feedback).
+- Built `src/components/auth/RegisterForm.jsx` (Formik + Yup, full name/email/password/confirmPassword, password toggles, warm strength indicator, **NO Remember Me**, inline + toast feedback, redirect to `/login`).
+- Added thin App Router routes `src/app/login/page.js` and `src/app/register/page.js` wrapped in `AuthShell`.
+- Verified `cd apps/website && npm run build` succeeded in 2.3s (`/login`: 1.35 kB, `/register`: 1.55 kB).
+- **Next:** Phase 7 — Forgot Password (`/forgot-password`) & Reset Password (`/reset-password`).
