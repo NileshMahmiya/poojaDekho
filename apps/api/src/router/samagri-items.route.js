@@ -1,25 +1,35 @@
 import express from "express";
-import { createSamagriItem, fetchAllSamagriItems, fetchSingleSamagriItem, updateSamagriItem, deleteSamagriItem } from "../controller/samagri-item.controller.js";
+import {
+  createSamagriItem,
+  deleteSamagriItem,
+  fetchAllSamagriItems,
+  fetchSingleSamagriItem,
+  updateSamagriItem,
+} from "../controller/samagri-item.controller.js";
+import authMiddleware from "../middleware/auth.middleware.js";
+import authorization from "../middleware/authorization.middleware.js";
 
-const samagriItemsRouter = express.Router()
+const samagriItemsRouter = express.Router();
 
-
-samagriItemsRouter.post("/create-samagri-items", createSamagriItem);
-
-
-
+samagriItemsRouter.post(
+  "/create-samagri-items",
+  authMiddleware,
+  authorization,
+  createSamagriItem
+);
 samagriItemsRouter.get("/get-all-items", fetchAllSamagriItems);
-
-
 samagriItemsRouter.get("/get-item/:id", fetchSingleSamagriItem);
-
-
-
-samagriItemsRouter.put("/update-item/:id", updateSamagriItem);
-
-
-
-samagriItemsRouter.delete("/delete-item/:id", deleteSamagriItem)
+samagriItemsRouter.put(
+  "/update-item/:id",
+  authMiddleware,
+  authorization,
+  updateSamagriItem
+);
+samagriItemsRouter.delete(
+  "/delete-item/:id",
+  authMiddleware,
+  authorization,
+  deleteSamagriItem
+);
 
 export default samagriItemsRouter;
-

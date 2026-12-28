@@ -162,24 +162,14 @@ export const fetchAllPoojaDetails = async (req, res) => {
       .skip(skip)
       .limit(limit);
 
-    if (poojas.length === 0) {
-      return res.status(404).json({
-        message: search
-          ? "No Poojas Found For This Search"
-          : "No Poojas Found",
-        poojas: [],
-        pagination: {
-          currentPage: page,
-          limit,
-          totalPoojas,
-          totalPages,
-        },
-        search,
-      });
-    }
-
     return res.status(200).json({
-      message: "All Poojas Fetched Successfully",
+      success: true,
+      message:
+        poojas.length === 0
+          ? search
+            ? "No Poojas Found For This Search"
+            : "No Poojas Found"
+          : "All Poojas Fetched Successfully",
       poojas,
       pagination: {
         currentPage: page,

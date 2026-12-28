@@ -1,39 +1,33 @@
+import crypto from "crypto";
+import mongoose from "mongoose";
 import BookedPooja from "../models/booked.pooja.model.js";
 import PoojaDetails from "../models/pooja.model.js";
 import bookingSuccessEmail from "../services/bookingSuccessEmail.js";
 import sendMail from "../utils/send.main.js";
-import mongoose from "mongoose";
+
+const generateBookingId = () =>
+  `PD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 
 export const bookPooja = async (req, res) => {
   try {
-    const {
-      pooja,
-      poojaDate,
-      fullName,
-      mobile,
-      email,
-      address,
-    } = req.body;
-
+    const { pooja, poojaDate, fullName, mobile, email, address } = req.body;
     const userId = req.user?._id || null;
-    console.group(userId)
 
-    if (
-      !pooja ||
-      !poojaDate ||
-      !fullName ||
-      !mobile ||
-      !address
-    ) {
+    if (!pooja || !poojaDate || !fullName || !mobile || !address) {
       return res.status(400).json({
-        message:
-          "Pooja, Pooja date, full name, mobile and address are required",
+        message: "Pooja, Pooja date, full name, mobile and address are required",
+        status: false,
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(pooja)) {
+      return res.status(400).json({
+        message: "Invalid pooja ID",
         status: false,
       });
     }
 
     const selectedPooja = await PoojaDetails.findById(pooja);
-
     if (!selectedPooja) {
       return res.status(404).json({
         message: "Pooja not found",
@@ -41,7 +35,8 @@ export const bookPooja = async (req, res) => {
       });
     }
 
-    const bookingId = Math.floor(Math.random()*9999999)
+    const normalizedEmail = email?.trim().toLowerCase();
+    const bookingId = generateBookingId();
 
     const booking = await BookedPooja.create({
       user: userId,
@@ -49,32 +44,29 @@ export const bookPooja = async (req, res) => {
       poojaDate: new Date(poojaDate),
       fullName: fullName.trim(),
       mobile: mobile.trim(),
-      email: email?.trim().toLowerCase(),
+      email: normalizedEmail,
       address,
       status: "pending",
-      bookingID:bookingId
+      bookingID: bookingId,
     });
 
-    try {
-      await sendMail({
-        to: email,
-        subject: `Pooja Booking Confirmed - ${selectedPooja.name}`,
-        html: bookingSuccessEmail({
-          pooja: selectedPooja.name,
-          poojaDate: new Date(poojaDate),
-          fullName: fullName.trim(),
-          mobile: mobile.trim(),
-          email: email?.trim().toLowerCase(),
-          address,
-        }),
-      });
-
-      console.log("Booking confirmation email sent");
-    } catch (mailError) {
-      console.log(
-        "Email sending failed:",
-        mailError.message
-      );
+    if (normalizedEmail) {
+      try {
+        await sendMail({
+          to: normalizedEmail,
+          subject: `Pooja Booking Confirmed - ${selectedPooja.title} (${bookingId})`,
+          html: bookingSuccessEmail({
+            pooja: selectedPooja.title,
+            poojaDate: new Date(poojaDate),
+            fullName: fullName.trim(),
+            mobile: mobile.trim(),
+            email: normalizedEmail,
+            address,
+          }),
+        });
+      } catch (mailError) {
+        console.error("Booking email sending failed:", mailError.message);
+      }
     }
 
     return res.status(201).json({
@@ -82,10 +74,8 @@ export const bookPooja = async (req, res) => {
       status: true,
       booking,
     });
-
   } catch (err) {
-    console.log(err);
-
+    console.error("BookPooja Error:", err);
     return res.status(500).json({
       message: "Something went wrong while booking Pooja",
       status: false,
@@ -103,14 +93,15 @@ export const fetchAllBookedPooja = async (req, res) => {
       pooja = "",
     } = req.query;
 
-    const pageNumber = Math.max(parseInt(page), 1);
-    const limitNumber = Math.max(parseInt(limit), 1);
+    const pageNumber = Math.max(parseInt(page, 10) || 1, 1);
+    const limitNumber = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
     const skip = (pageNumber - 1) * limitNumber;
 
     const filter = {};
 
     if (search.trim()) {
       filter.$or = [
+        { bookingID: { $regex: search.trim(), $options: "i" } },
         { fullName: { $regex: search.trim(), $options: "i" } },
         { mobile: { $regex: search.trim(), $options: "i" } },
         { email: { $regex: search.trim(), $options: "i" } },
@@ -122,28 +113,31 @@ export const fetchAllBookedPooja = async (req, res) => {
     }
 
     if (pooja.trim()) {
+      if (!mongoose.Types.ObjectId.isValid(pooja.trim())) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid pooja ID filter",
+        });
+      }
       filter.pooja = pooja.trim();
     }
 
     const totalBookings = await BookedPooja.countDocuments(filter);
 
     const bookings = await BookedPooja.find(filter)
-      .populate("user", "fullName email mobile")
-      .populate("pooja", "name")
+      .populate("user", "fullName email")
+      .populate("pooja")
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(limitNumber)
-      .populate("pooja");
+      .limit(limitNumber);
 
     const totalPages = Math.ceil(totalBookings / limitNumber);
 
     return res.status(200).json({
       success: true,
       message: "Booked pooja fetched successfully",
-
       data: {
         bookings,
-
         pagination: {
           totalBookings,
           totalPages,
@@ -156,11 +150,9 @@ export const fetchAllBookedPooja = async (req, res) => {
     });
   } catch (error) {
     console.error("Fetch all booked pooja error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Failed to fetch booked pooja",
-      error: error.message,
     });
   }
 };
@@ -177,13 +169,7 @@ export const updateBookedPoojaStatus = async (req, res) => {
       });
     }
 
-    const allowedStatuses = [
-      "pending",
-      "processing",
-      "completed",
-      "cancelled",
-    ];
-
+    const allowedStatuses = ["pending", "processing", "completed", "cancelled"];
     if (!status || !allowedStatuses.includes(status)) {
       return res.status(400).json({
         success: false,
@@ -194,16 +180,11 @@ export const updateBookedPoojaStatus = async (req, res) => {
 
     const booking = await BookedPooja.findByIdAndUpdate(
       id,
-      {
-        status,
-      },
-      {
-        new: true,
-        runValidators: true,
-      }
+      { status },
+      { new: true, runValidators: true }
     )
-      .populate("user", "fullName email mobile")
-      .populate("pooja", "name");
+      .populate("user", "fullName email")
+      .populate("pooja", "title price poojaThumbnail");
 
     if (!booking) {
       return res.status(404).json({
@@ -219,11 +200,9 @@ export const updateBookedPoojaStatus = async (req, res) => {
     });
   } catch (error) {
     console.error("Update booked pooja status error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Failed to update booking status",
-      error: error.message,
     });
   }
 };

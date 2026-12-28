@@ -116,25 +116,14 @@ export const fetchAllQuantityTypes = async (req, res) => {
         .limit(limit)
         .sort({ createdAt: -1 });
 
-    if (quantityTypes.length === 0) {
-      return res.status(404).json({
-        message: search
-          ? "No Quantity Types Found For This Search"
-          : "No Quantity Types Found",
-        quantityTypes: [],
-        pagination: {
-          currentPage: page,
-          limit: limit,
-          totalQuantityType: totalQuantityType,
-          totalPages: totalPages,
-        },
-        search,
-      });
-    }
-
     return res.status(200).json({
+      success: true,
       message:
-        "All Quantity Types Fetched Successfully",
+        quantityTypes.length === 0
+          ? search
+            ? "No Quantity Types Found For This Search"
+            : "No Quantity Types Found"
+          : "All Quantity Types Fetched Successfully",
       quantityTypes,
       pagination: {
         currentPage: page,

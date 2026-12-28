@@ -127,27 +127,14 @@ export const fetchAllSamagriItems = async (req, res) => {
 
  
 
-    if (samagriItems.length === 0) {
-      return res.status(404).json({
-        message: search
-          ? "No Samagri Items Found For This Search"
-          : "No Samagri Items Found",
-
-        samagriItems: [],
-
-        pagination: {
-          currentPage: page,
-          limit: limit,
-          totalSamagriItems: totalSamagriItems,
-          totalPages: totalPages,
-        },
-      });
-    }
-
-
     return res.status(200).json({
+      success: true,
       message:
-        "Samagri Items Fetched Successfully",
+        samagriItems.length === 0
+          ? search
+            ? "No Samagri Items Found For This Search"
+            : "No Samagri Items Found"
+          : "Samagri Items Fetched Successfully",
 
       samagriItems,
 

@@ -1,6 +1,5 @@
 import Book from "../models/book.model.js";
 import fs from "fs/promises";
-import citySeach from "./citySearch.controller.js";
 
 
 
@@ -37,15 +36,20 @@ export const createBook = async (req, res) => {
     }
 
 
-    const coverImage = req.files.bookCoverImage[0];
-    const pdfFile = req.files.bookPdf[0];
+    const coverImage = req.files?.bookCoverImage?.[0];
+    const pdfFile = req.files?.bookPdf?.[0];
 
-  
+    if (!coverImage || !pdfFile) {
+      return res.status(400).json({
+        success: false,
+        message: "Both book cover image and PDF file are required",
+      });
+    }
+
     const book = await Book.create({
       bookTitle: bookTitle.trim(),
       bookDescription: bookDescription.trim(),
-
-     
+      bookCoverImage: coverImage.path,
       bookPdfUrl: pdfFile.path,
     });
 
@@ -117,27 +121,16 @@ export const fetchAllBooks = async (req, res) => {
     const books = await Book.find(query)
       .skip(skip)
       .limit(limit)
-      .sort({ createdAt: -1 })
-      .select("-bookCoverImage");
-
-    if (books.length === 0) {
-      return res.status(404).json({
-        message: search
-          ? "No Books Found For This Search"
-          : "No Books Found",
-        books: [],
-        pagination: {
-          currentPage: page,
-          limit: limit,
-          totalBooks: totalBooks,
-          totalPages: totalPages,
-        },
-        search,
-      });
-    }
+      .sort({ createdAt: -1 });
 
     return res.status(200).json({
-      message: "All Books Fetched Successfully",
+      success: true,
+      message:
+        books.length === 0
+          ? search
+            ? "No Books Found For This Search"
+            : "No Books Found"
+          : "All Books Fetched Successfully",
       books,
       pagination: {
         currentPage: page,

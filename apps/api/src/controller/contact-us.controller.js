@@ -2,6 +2,7 @@ import ContactUs from "../models/ContactUs.model.js";
 import contactUsEmailTemplate from "../services/contactUsEmailTemplate.js";
 import sendMail from "../utils/send.main.js";
 import contactUsThankYouEmail from "../services/contactUsThankYouEmail.js";
+import escapeHtml from "../utils/escapeHtml.js";
 
 export const contactUs = async (req, res) => {
   try {
@@ -31,11 +32,11 @@ export const contactUs = async (req, res) => {
         to: process.env.ADMIN_EMAIL,
         subject: `new enquiry recieved`,
         html: contactUsEmailTemplate(
-          ContactUsAdd.fullName,
-          ContactUsAdd.mobile,
-          ContactUsAdd.email,
-          ContactUsAdd.queryType,
-          ContactUsAdd.message,
+          escapeHtml(ContactUsAdd.fullName),
+          escapeHtml(ContactUsAdd.mobile),
+          escapeHtml(ContactUsAdd.email),
+          escapeHtml(ContactUsAdd.queryType),
+          escapeHtml(ContactUsAdd.message),
         ),
       });
      
@@ -49,11 +50,11 @@ export const contactUs = async (req, res) => {
         to: ContactUsAdd.email,
         subject: `thank you for contacting Us`,
         html: contactUsThankYouEmail(
-          ContactUsAdd.fullName,
+          escapeHtml(ContactUsAdd.fullName),
 
-          ContactUsAdd.email,
-          ContactUsAdd.queryType,
-          ContactUsAdd.message,
+          escapeHtml(ContactUsAdd.email),
+          escapeHtml(ContactUsAdd.queryType),
+          escapeHtml(ContactUsAdd.message),
         ),
       });
    
@@ -66,8 +67,9 @@ export const contactUs = async (req, res) => {
       message: "Enquiry recieved thankyou",
     });
   } catch (err) {
-    console.log(err);
-    return res.status(400).json({
+    console.error("ContactUs Error:", err);
+    return res.status(500).json({
+      success: false,
       message: "something went wrong in contact us api",
     });
   }
@@ -85,7 +87,9 @@ export const fetchAllContactUs = async (req, res) => {
       status,
     } = req.query;
 
-    const skip = (page - 1) * limit;
+    const pageNum = Math.max(parseInt(page, 10) || 1, 1);
+    const limitNum = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
+    const skip = (pageNum - 1) * limitNum;
 
     
     const filter = {};
@@ -107,23 +111,21 @@ export const fetchAllContactUs = async (req, res) => {
   
     const contacts = await ContactUs.find(filter)
       .sort({ createdAt: -1 })
-      .skip(Number(skip))
-      .limit(Number(limit));
+      .skip(skip)
+      .limit(limitNum);
 
-    
     const totalContacts = await ContactUs.countDocuments(filter);
 
     return res.status(200).json({
+      success: true,
       status: true,
       message: "All contact enquiries fetched successfully",
-
       contacts,
-
       pagination: {
-        currentPage: Number(page),
-        limit: Number(limit),
+        currentPage: pageNum,
+        limit: limitNum,
         totalContacts,
-        totalPages: Math.ceil(totalContacts / limit),
+        totalPages: Math.ceil(totalContacts / limitNum),
       },
     });
 

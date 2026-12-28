@@ -104,10 +104,12 @@ const bookedPoojaSchema = new mongoose.Schema(
       type: bookingAddressSchema,
       required: true,
     },
-bookingID:{
-    type:String,
-    required:true
-}
+    bookingID: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
 
   },
   {

@@ -5,14 +5,34 @@ import cors from "cors";
 
 export const app = express();
 
-// 1. Enable CORS for all headers and methods
-app.use(cors({
-  origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization", "Accept","X-Requested-With"],
-}));
+const allowedOrigins = (
+  process.env.CORS_ORIGINS || "http://localhost:3000,http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-// 2. Body parsers (must have extended: true)
+// 1. Strict CORS allowlist with credentials support for HttpOnly cookies
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow server-to-server / curl / Postman requests without an Origin header
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "Accept",
+      "X-Requested-With",
+    ],
+  })
+);
+
+// 2. Body parsers
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -39,6 +59,7 @@ import authMiddleware from "./middleware/auth.middleware.js";
 import traceRouter from "./router/traceBooking.route.js";
 import samagriListRouter from "./router/samagriList.route.js";
 import bookCategoryRouter from "./router/bookCategory.route.js";
+import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js";
 
 app.use("/api/v1/poojaCategory", PoojaCategoryRouter);
 app.use("/api/v1/book", BookRouter);
@@ -57,8 +78,15 @@ app.use("/api/v1/search", searchRouter);
 app.use("/api/v1/myBookings", authMiddleware, myBookingsRouter);
 app.use("/api/v1/trace", traceRouter);
 app.use("/api/v1/samagriList", samagriListRouter);
-app.use("/api/v1/book-category", bookCategoryRouter)
+app.use("/api/v1/book-category", bookCategoryRouter);
 
 app.get("/", (req, res) => {
-  res.send("hello everyone");
+  res.json({
+    success: true,
+    message: "PoojaDekho API is running",
+  });
 });
+
+// 5. 404 & global error handling
+app.use(notFoundHandler);
+app.use(errorHandler);

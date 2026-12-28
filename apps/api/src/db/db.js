@@ -1,9 +1,14 @@
 import mongoose from "mongoose";
 
+const connectDb = async () => {
+  const mongoUri = process.env.MONGO_URI;
 
-const connectDb = async ()=>{
-   await  mongoose.connect("mongodb://localhost:27017/testpoojadekho")
-   console.log("connect to database")
-}
+  if (!mongoUri) {
+    throw new Error("MONGO_URI is not defined in environment variables");
+  }
 
-export default connectDb
+  await mongoose.connect(mongoUri);
+  console.log("Connected to MongoDB database");
+};
+
+export default connectDb;

@@ -90,24 +90,14 @@ export const fetchAllPoojaCategory = async (req, res) => {
       .limit(limit)
       .sort({ createdAt: -1 });
 
-    if (categories.length === 0) {
-      return res.status(404).json({
-        message: search
-          ? "No Category Found For This Search"
-          : "No Category Found",
-        categories: [],
-        pagination: {
-          currentPage: page,
-          limit: limit,
-          totalPoojaCategory: totalPoojaCategory,
-          totalPages: totalPages,
-        },
-        search,
-      });
-    }
-
     return res.status(200).json({
-      message: "All Categories Fetched Successfully",
+      success: true,
+      message:
+        categories.length === 0
+          ? search
+            ? "No Category Found For This Search"
+            : "No Category Found"
+          : "All Categories Fetched Successfully",
       categories,
       pagination: {
         currentPage: page,

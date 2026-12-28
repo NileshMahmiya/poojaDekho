@@ -1,4 +1,5 @@
+import crypto from "crypto";
 
-export const genrateOtp = ()=>{
-    return Math.floor(100000+Math.random()*999999)
-}
+export const genrateOtp = () => {
+  return crypto.randomInt(100000, 1000000);
+};

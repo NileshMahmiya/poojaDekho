@@ -1,20 +1,25 @@
-const authorization = async (req, res, next) => {
-  try {
-    if (req.user.userType !== "admin") {
+export const authorize = (...allowedRoles) => {
+  return (req, res, next) => {
+    if (!req.user) {
       return res.status(401).json({
-        message: "Unauthorized",
+        success: false,
         status: false,
+        message: "Authentication required",
+      });
+    }
+
+    if (!allowedRoles.includes(req.user.userType)) {
+      return res.status(403).json({
+        success: false,
+        status: false,
+        message: "Forbidden: insufficient permissions",
       });
     }
 
     next();
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({
-      message: "Something Went Wrong in authorization ",
-      status: false,
-    });
-  }
+  };
 };
 
-export default authorization
+const authorization = authorize("admin");
+
+export default authorization;

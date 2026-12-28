@@ -17,7 +17,7 @@ export const addAddress = async (req, res) => {
       addressType,
       isDefault,
     } = req.body;
-r
+
     const addressCount = await UserAddress.countDocuments({ user: userId });
 
     
@@ -88,7 +88,7 @@ export const getAllAddresses = async (req, res) => {
 export const getSingleAddress = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { addressId } = req.params;
+    const addressId = req.params.addressId || req.params.id;
 
     const address = await UserAddress.findOne({
       _id: addressId,
@@ -120,7 +120,7 @@ export const getSingleAddress = async (req, res) => {
 export const updateAddress = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { addressId } = req.params;
+    const addressId = req.params.addressId || req.params.id;
 
     const address = await UserAddress.findOne({
       _id: addressId,
@@ -187,7 +187,7 @@ export const updateAddress = async (req, res) => {
 export const deleteAddress = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { addressId } = req.params;
+    const addressId = req.params.addressId || req.params.id;
 
     const address = await UserAddress.findOne({
       _id: addressId,
@@ -230,7 +230,7 @@ export const deleteAddress = async (req, res) => {
 export const setDefaultAddress = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { addressId } = req.params;
+    const addressId = req.params.addressId || req.params.id;
 
     const address = await UserAddress.findOne({
       _id: addressId,

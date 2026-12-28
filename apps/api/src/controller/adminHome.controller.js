@@ -1,6 +1,6 @@
 import Book from "../models/book.model.js";
 import BookedPooja from "../models/booked.pooja.model.js";
-import User from "../models/user.model.js";
+import User from "../models/User.model.js";
 import PoojaDetails from "../models/pooja.model.js";
 import ContactUs from "../models/ContactUs.model.js";
 

@@ -97,24 +97,14 @@ export const fetchAllDailyMantras = async (req, res) => {
       .skip(skip)
       .limit(limit);
 
-    if (mantras.length === 0) {
-      return res.status(404).json({
-        message: search
-          ? "No Mantras Found For This Search"
-          : "No Mantras Found",
-        mantras: [],
-        pagination: {
-          currentPage: page,
-          limit,
-          totalMantras,
-          totalPages,
-        },
-        search,
-      });
-    }
-
     return res.status(200).json({
-      message: "All Daily Mantras Fetched Successfully",
+      success: true,
+      message:
+        mantras.length === 0
+          ? search
+            ? "No Mantras Found For This Search"
+            : "No Mantras Found"
+          : "All Daily Mantras Fetched Successfully",
       mantras,
       pagination: {
         currentPage: page,

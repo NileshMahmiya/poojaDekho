@@ -52,10 +52,34 @@ const userSchema = new mongoose.Schema(
   otpLastSentAt: {
     type: Date,
   },
+  otpAttempts: {
+    type: Number,
+    default: 0,
+  },
   isOtpVerified:{
     type:Boolean,
     default:false
-  }
+  },
+  refreshTokens: [
+    {
+      tokenHash: {
+        type: String,
+        required: true,
+      },
+      expiresAt: {
+        type: Date,
+        required: true,
+      },
+      rememberMe: {
+        type: Boolean,
+        default: false,
+      },
+      createdAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
+  ],
   },
   {
     timestamps: true,
