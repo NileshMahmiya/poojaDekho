@@ -1,0 +1,16 @@
+# Development Roadmap — PoojaDekho
+
+| Phase | Name | Status | Dependencies | Objectives & Deliverables |
+|---|---|---|---|---|
+| **1** | Existing Project Audit | ✅ Done | — | Full read-only inspection of backend, frontend, models, routes, controllers, styles. |
+| **2** | Architecture & Decisions | ✅ Done | Phase 1 | Approved monorepo structure, JS for Next.js, HttpOnly cookie auth, hardened reset flow, RBAC lockdown, roadmap. |
+| **3** | Git Init, Restructuring & Docs Baseline | ✅ Done | Phase 2 | Git initialized on `main`, `apps/api`, `apps/admin`, `apps/website`, `packages/shared`, `.gitignore`, `.env.example`, `LICENSE`, unused files removed, root + 13 `docs/*.md` files created. |
+| **3B** | Critical Backend Security, Auth & Bug Fixes | ⏳ Next | Phase 3 | `MONGO_URI`, CORS allowlist, `User.model.js` casing fix, HttpOnly cookies + `/auth/me` + `/auth/logout` + refresh tokens, signed `resetToken` + `crypto.randomInt` OTP + attempt lockout, RBAC lockdown (`403`), `userType` escalation fix, `userAddress`/`book`/`bookedPooja`/`myBookings`/`changePassword` bug fixes, global error handler, `200 []` empty lists. |
+| **4** | Next.js Public Website Foundation | Pending | Phase 3 | Scaffold `apps/website` (Next.js App Router, **JavaScript**), Tailwind CSS with `#FFF8E9`/`#C46A24`/`#B58A3B`/`#472D22` tokens, Formik, Yup, Axios (`withCredentials: true`), fonts, UI primitives, `Navbar`, `Footer`, `AuthLayout`, `AuthContext`, toast system. |
+| **5** | Homepage Development | Pending | Phase 4 | Modular premium devotional `/` page wired to live pooja & mantra APIs with loading/error states and subtle motion. |
+| **6** | Login & Registration Pages | Pending | Phases 3B, 4 | `/login` (with Remember Me + password toggle) and `/register` (NO Remember Me + password toggle) using Formik + Yup. |
+| **7** | Forgot & Reset Password Pages | Pending | Phases 3B, 6 | `/forgot-password` (request/verify OTP + resend timer) and `/reset-password` (signed `resetToken` + password rules). |
+| **8** | Backend Integration & Auth Testing | Pending | Phases 5–7 | Automated API tests + cross-app auth matrix (user, admin, unauth, refresh, logout, reset). |
+| **9** | React Admin Restructuring | Pending | Phases 3B, 8 | Refactor `apps/admin` into `features/*`, centralized Axios client (`withCredentials: true`), `ProtectedAdminRoute`, admin logout, fixed Dashboard links, split 700–1,300 line monoliths, fix Linux `home.jsx` casing & `ChangePassword`/`MyProfile` bugs. |
+| **10** | Integration & E2E Testing | Pending | Phase 9 | Full end-to-end verification across all 3 apps; lint & build gates clean. |
+| **11** | Security, Performance & Production Readiness | Pending | Phase 10 | `helmet`, rate limits, upload hardening, SEO/sitemap, image optimization, deployment verification, final docs. |
