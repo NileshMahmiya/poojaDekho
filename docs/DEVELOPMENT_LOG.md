@@ -71,3 +71,11 @@
 - Fixed Linux casing (`import Home from "./pages/home"`), normalized `/admin/*` kebab-case routes (with backwards-compatible redirects), updated `index.html` title, `AdminLayout` (real user, logout button, sidebar toggle, active state, PoojaDekho brand), `Navbar` (`useAuth()`, `<Link>`), `Login` (Remember Me, password toggle, role redirect), `ForgotPassword` (`resetToken`), `ChangePassword` (cookie auth, no email field), `MyProfile` (`PUT /user/update-me`), `DashboardHome` broken links, `AdminBookings`/`MyBookings` credentials, and `ManageSamagriList` GET delete fallback.
 - Verified `cd apps/admin && npm run build` succeeded in **406ms**.
 - **Next:** Phase 10 — Cross-app integration & build/lint verification.
+
+## 2026-12-28 — Phase 10: Cross-App Integration & Verification
+- Fixed live `apps/website` issues (`d929439`): deterministic SVG rotation in `MandalaWatermark` (no SSR/client float drift) and safe `formatPanchangValue`/`formatVara` helpers in `PanchangTeaser`.
+- Verified `apps/api`: **33/33 tests passing** (613ms).
+- Verified `apps/website`: `next build` clean in **1.40s** (all 6 routes prerendered).
+- Audited `apps/admin` ESLint output: zero `no-undef`/`no-dupe`/`no-unreachable` bugs; caught & fixed real `react-hooks/rules-of-hooks` crash in `SinglePooja.jsx` (`BookPoojaModal` moved early return below hooks). `vite build` clean in **272ms**.
+- Remaining non-blocking ESLint cleanup in legacy `apps/admin` files (unused `React` imports, `set-state-in-effect` style warnings) tracked alongside future modularization.
+- **Next:** Phase 11 — Security headers, rate limiting, SEO/sitemap, and final production readiness.

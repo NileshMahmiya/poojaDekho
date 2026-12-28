@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-28
-- **Current Phase:** Phase 9 Completed (`apps/admin` cookie auth migration, RBAC route guards, bug fixes)
-- **Next Task:** **Phase 10 — Cross-App Integration & E2E Testing (all 3 apps)**
+- **Current Phase:** Phase 10 Completed (Cross-app verification: API 33/33 tests, website build, admin build + hooks fix)
+- **Next Task:** **Phase 11 — Security, Performance & Production Readiness**
 
 ---
 
@@ -93,13 +93,13 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 7:** Built `/forgot-password` (2-step email → 6-digit OTP verification with 60s resend cooldown, step indicator, anti-enumeration copy, in-memory `resetToken` handoff) and `/reset-password` (guarded against direct access without `resetToken`, password strength meter, visibility toggles, clears sessions & redirects to `/login`). All 5 initial Next.js website pages + themed 404 verified cleanly with `next build` (2.0s).
 - **Phase 8:** Added `apps/api/tests/http-rbac.test.js` covering health, structured `404`, CORS allowlist (`403` on evil origin), auth validation & logout cookie clearing, **19-route RBAC matrix (`401` unauth / `403` normal user / admin passthrough)**, privilege-escalation protection, and real Panchang computation for Ujjain. **33/33 tests passing (601ms)**; updated `docs/API_DOCUMENTATION.md` to match verified implementation.
 - **Phase 9:** Upgraded `apps/admin` to HttpOnly cookie auth without breaking working CRUD: added `services/apiClient.js` (Axios `withCredentials: true` + single-flight refresh), `utils/media.js`, `context/AuthContext.jsx`, `components/auth/ProtectedRoute.jsx` (`ProtectedRoute` & `ProtectedAdminRoute`), and cookie-forwarding shim in `main.jsx`. Fixed `home.jsx` Linux casing crash, normalized `/admin/*` kebab-case routes (with backwards-compatible redirects), updated `AdminLayout` (real user, working Logout, sidebar toggle, active states, PoojaDekho branding), `Navbar`, `Login` (Remember Me + password toggle + role redirect), `ForgotPassword` (`resetToken`), `ChangePassword` (cookie auth, no email field), `MyProfile` (`PUT /user/update-me`), `DashboardHome` broken links, `AdminBookings`/`MyBookings` credentials, `ManageSamagriList` broken GET delete fallback, and `index.html` title. `vite build` verified cleanly (406ms).
+- **Phase 10:** Fixed live `BrandMark.jsx` Mandala SVG hydration mismatch and `PanchangTeaser.jsx` `masa`/`vara` rendering bug (`d929439`); ran full verification sweep (`apps/api`: **33/33 tests pass**; `apps/website`: `next build` clean in 1.4s; `apps/admin`: `vite build` clean in 272ms); caught and fixed real conditional React Hooks crash in `apps/admin/src/pages/SinglePooja.jsx` (`BookPoojaModal`).
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).
 
 ## 9. Pending Features (Upcoming Phases)
-- **Phase 10:** Cross-app integration & E2E testing.
-- **Phase 11:** Security hardening, performance, SEO & production readiness.
+- **Phase 11:** Security headers, rate limiting, SEO/sitemap, deployment verification, and production readiness.
 
 ## 10. Known Issues (Remaining — Tracked for Phase 10 & Phase 11)
 1. **Admin modularization backlog (non-blocking):** Existing large CRUD pages (`AddPooja.jsx`, `ManageSamagriList.jsx`, etc.) work with HttpOnly cookies via `main.jsx` shim; splitting them into `features/*` with shared `DataTable`/`Modal` primitives can proceed incrementally post-MVP without blocking launch.

@@ -5,6 +5,8 @@ All notable changes to PoojaDekho are documented in this file.
 ## [Unreleased]
 
 ### Security & Fixes (Phase 3B)
+- Fixed `MandalaWatermark` SSR/client float hydration mismatch and `PanchangTeaser` `masa`/`vara` object rendering in `apps/website` (`d929439`).
+- Fixed conditional React Hooks crash in `apps/admin/src/pages/SinglePooja.jsx` `BookPoojaModal` during Phase 10 verification sweep.
 - Switched `apps/api/src/db/db.js` to `process.env.MONGO_URI` and replaced wildcard CORS with allowlisted `CORS_ORIGINS` + `credentials: true`.
 - Implemented HttpOnly cookie auth (`accessToken` + rotated hashed `refreshToken`), `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`, and `POST /api/v1/auth/refresh-token`.
 - Hardened password reset with `crypto.randomInt` 6-digit OTP, generic anti-enumeration responses, 5-attempt lockout, and short-lived signed `resetToken`.

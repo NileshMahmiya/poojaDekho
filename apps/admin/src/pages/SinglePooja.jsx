@@ -835,8 +835,6 @@ const BookingError = ({ errorMessage, onRetry }) => {
 // MASTER BOOKING MODAL CONTAINER
 // ==========================================
 const BookPoojaModal = ({ isOpen, onClose, pooja, user }) => {
-  if (!isOpen || !pooja) return null;
-
   const isLoggedIn = Boolean(user && (user._id || user.id));
   const [currentStep, setCurrentStep] = useState(1);
 
@@ -853,11 +851,14 @@ const BookPoojaModal = ({ isOpen, onClose, pooja, user }) => {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
+    if (!isOpen) return;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, []);
+  }, [isOpen]);
+
+  if (!isOpen || !pooja) return null;
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
