@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Sunrise, Sunset } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { MandalaWatermark, SacredEmblem } from "@/components/ui/BrandMark";
 import { LocationSearchInput } from "@/components/panchang/LocationSearchInput";
 import {
   DEFAULT_LOCATION,
@@ -14,10 +13,9 @@ import {
 
 const LABELS = {
   en: {
-    eyebrow: "Dainik Panchang",
-    heading: "Today's Panchang at a Glance",
+    heading: "Today's Panchang",
     subtitle:
-      "Choose a date, location, and language to inspect auspicious Vedic timings.",
+      "Select any date, city, and language to check live Vedic timings before scheduling a ceremony.",
     vara: "Vara",
     tithi: "Tithi",
     nakshatra: "Nakshatra",
@@ -28,14 +26,14 @@ const LABELS = {
     sunset: "Sunset",
     abhijit: "Abhijit Muhurta",
     rahu: "Rahu Kalam",
-    cta: "View Complete Panchang",
+    cta: "View complete Panchang",
     offline:
-      "Live Panchang timings appear once the PoojaDekho API server is running.",
+      "Live Panchang readings load automatically once the PoojaDekho API server is running.",
   },
   hi: {
-    eyebrow: "दैनिक पंचांग",
-    heading: "आज का संक्षिप्त पंचांग",
-    subtitle: "शुभ वैदिक समय देखने के लिए तिथि, स्थान और भाषा चुनें।",
+    heading: "आज का पंचांग",
+    subtitle:
+      "सटीक वैदिक समय देखने के लिए तिथि, शहर और भाषा चुनें।",
     vara: "वार",
     tithi: "तिथि",
     nakshatra: "नक्षत्र",
@@ -102,178 +100,166 @@ export function PanchangSneakPeek() {
   )}&lang=${lang}`;
 
   return (
-    <section className="jaali-surface border-y border-gold/35 py-20 sm:py-24">
+    <section className="bg-twilight py-20 text-chalk sm:py-26">
       <Container>
-        <div className="overflow-hidden rounded-sm border border-gold/50 bg-ivory shadow-[var(--shadow-sacred)]">
-          <div className="toran-line h-[4px] w-full" />
-          <div className="grid lg:grid-cols-12">
-            {/* Left Radiant Sindoor-Teak Almanac Panel */}
-            <div className="temple-banner relative flex flex-col justify-between overflow-hidden p-8 text-cream sm:p-10 lg:col-span-4">
-              <MandalaWatermark className="pointer-events-none absolute -bottom-24 -left-24 h-[350px] w-[350px] text-gold-light opacity-[0.1]" />
-              <div className="relative z-10">
-                <div className="flex items-center justify-between gap-3">
-                  <SacredEmblem className="h-9 w-9 text-gold-light" />
-                  <div
-                    role="group"
-                    aria-label="Panchang language"
-                    className="inline-flex rounded-sm border border-gold-light/45 bg-brown-deep/65 p-0.5 text-[11px] font-semibold"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setLang("en")}
-                      className={`cursor-pointer rounded-sm px-3 py-1 transition-colors ${
-                        lang === "en"
-                          ? "bg-saffron text-cream shadow-sm"
-                          : "text-cream/75 hover:text-cream"
-                      }`}
-                    >
-                      EN
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLang("hi")}
-                      className={`font-devanagari cursor-pointer rounded-sm px-3 py-1 transition-colors ${
-                        lang === "hi"
-                          ? "bg-saffron text-cream shadow-sm"
-                          : "text-cream/75 hover:text-cream"
-                      }`}
-                    >
-                      हिन्दी
-                    </button>
-                  </div>
-                </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Controls */}
+          <div className="lg:col-span-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2
+                className={`text-3xl font-semibold tracking-[-0.025em] text-chalk sm:text-5xl ${
+                  lang === "hi" ? "font-devanagari" : "font-display"
+                }`}
+              >
+                {t.heading}
+              </h2>
 
-                <p className="mt-6 text-[11px] font-semibold tracking-[0.22em] text-gold-light uppercase">
-                  {t.eyebrow}
-                </p>
-                <h2
-                  className={`mt-2 text-3xl font-semibold text-cream sm:text-[2.35rem] ${
-                    lang === "hi"
-                      ? "font-devanagari leading-snug"
-                      : "font-display leading-tight"
+              <div
+                role="group"
+                aria-label="Panchang language"
+                className="inline-flex rounded-full border border-chalk/20 bg-twilight-soft p-1 text-xs font-semibold"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLang("en")}
+                  className={`min-h-[32px] cursor-pointer rounded-full px-3.5 transition-colors ${
+                    lang === "en"
+                      ? "bg-saffron text-white"
+                      : "text-mist hover:text-chalk"
                   }`}
                 >
-                  {t.heading}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-cream/80">
-                  {t.subtitle}
-                </p>
-              </div>
-
-              <div className="relative z-10 mt-8 space-y-3.5 text-brown">
-                <div className="relative">
-                  <Calendar
-                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-saffron"
-                    strokeWidth={1.8}
-                  />
-                  <input
-                    type="date"
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    aria-label="Select Panchang date"
-                    className="w-full rounded-sm border border-gold-light/60 bg-ivory py-2.5 pl-9 pr-3 text-sm font-medium text-brown shadow-sm focus:border-saffron focus:outline-none"
-                  />
-                </div>
-                <LocationSearchInput
-                  value={location}
-                  onSelect={setLocation}
-                  compact
-                />
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang("hi")}
+                  className={`font-devanagari min-h-[32px] cursor-pointer rounded-full px-3.5 transition-colors ${
+                    lang === "hi"
+                      ? "bg-saffron text-white"
+                      : "text-mist hover:text-chalk"
+                  }`}
+                >
+                  हिन्दी
+                </button>
               </div>
             </div>
 
-            {/* Right Color-Coded Readings Column */}
-            <div className="relative z-10 flex flex-col justify-between p-8 sm:p-10 lg:col-span-8 lg:p-11">
-              {loading ? (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  {Array.from({ length: 6 }).map((_, i) => (
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-mist">
+              {t.subtitle}
+            </p>
+
+            <div className="mt-8 space-y-3.5 text-brown">
+              <div className="relative">
+                <Calendar
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-saffron"
+                  strokeWidth={2}
+                />
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  aria-label="Select Panchang date"
+                  className="tabular-nums min-h-[46px] w-full rounded-lg border border-transparent bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/30 focus:outline-none"
+                />
+              </div>
+
+              <LocationSearchInput
+                value={location}
+                onSelect={setLocation}
+                compact
+              />
+            </div>
+
+            <p className="mt-5 text-xs text-mist">
+              {location.city}
+              {location.state ? `, ${location.state}` : ""} &middot; IST
+            </p>
+          </div>
+
+          {/* Right Open Hairline Almanac Ledger (zero mini-card clutter) */}
+          <div className="flex flex-col justify-between lg:col-span-7">
+            {loading ? (
+              <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="space-y-2 border-t border-chalk/15 pt-4">
+                    <div className="h-3 w-14 animate-pulse rounded bg-twilight-soft" />
+                    <div className="h-7 w-24 animate-pulse rounded bg-twilight-soft" />
+                  </div>
+                ))}
+              </div>
+            ) : offline || !panchang ? (
+              <div className="border-t border-chalk/15 pt-6 text-sm leading-relaxed text-mist">
+                {t.offline}
+              </div>
+            ) : (
+              <>
+                <dl
+                  className={`grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 ${
+                    lang === "hi" ? "font-devanagari" : ""
+                  }`}
+                >
+                  {[
+                    { label: t.vara, value: panchang.vara },
+                    { label: t.tithi, value: panchang.tithi?.[0]?.name },
+                    { label: t.nakshatra, value: panchang.nakshatra?.[0]?.name },
+                    { label: t.paksha, value: panchang.paksha },
+                    { label: t.masa, value: panchang.masa },
+                    { label: t.yoga, value: panchang.yoga?.[0]?.name },
+                  ].map((cell) => (
                     <div
-                      key={i}
-                      className="space-y-2 rounded-sm border border-gold/25 bg-cream p-4"
+                      key={cell.label}
+                      className="border-t border-chalk/15 pt-4"
                     >
-                      <div className="h-2.5 w-14 animate-pulse rounded-sm bg-parchment" />
-                      <div className="h-6 w-24 animate-pulse rounded-sm bg-parchment" />
+                      <dt className="text-xs font-medium text-mist">
+                        {cell.label}
+                      </dt>
+                      <dd className="mt-1.5 font-display text-2xl font-medium text-chalk sm:text-[1.7rem]">
+                        {safeText(cell.value)}
+                      </dd>
                     </div>
                   ))}
-                </div>
-              ) : offline || !panchang ? (
-                <div className="rounded-sm border border-gold/40 bg-saffron-soft/60 p-6 text-sm text-brown">
-                  {t.offline}
-                </div>
-              ) : (
-                <>
-                  <dl
-                    className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${
-                      lang === "hi" ? "font-devanagari" : ""
-                    }`}
-                  >
-                    {[
-                      { label: t.vara, value: panchang.vara, accent: "border-t-sindoor" },
-                      { label: t.tithi, value: panchang.tithi?.[0]?.name, accent: "border-t-saffron" },
-                      { label: t.nakshatra, value: panchang.nakshatra?.[0]?.name, accent: "border-t-gold" },
-                      { label: t.paksha, value: panchang.paksha, accent: "border-t-gold" },
-                      { label: t.masa, value: panchang.masa, accent: "border-t-saffron" },
-                      { label: t.yoga, value: panchang.yoga?.[0]?.name, accent: "border-t-sindoor" },
-                    ].map((cell) => (
-                      <div
-                        key={cell.label}
-                        className={`rounded-sm border border-gold/30 border-t-[3px] bg-cream/75 p-4 ${cell.accent}`}
-                      >
-                        <dt className="text-[10px] font-semibold tracking-[0.16em] text-ink-muted uppercase">
-                          {cell.label}
-                        </dt>
-                        <dd className="mt-1.5 font-display text-2xl font-semibold text-brown">
-                          {safeText(cell.value)}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                </dl>
 
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-sm border border-saffron/30 bg-saffron-soft/65 px-4 py-3 text-sm text-brown">
-                      <span className="inline-flex items-center gap-2">
-                        <Sunrise className="h-4 w-4 text-saffron" strokeWidth={1.9} />
-                        <span className="text-ink-muted">{t.sunrise}:</span>
-                        <span className="font-semibold">{panchang.sunrise || "—"}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-2">
-                        <Sunset className="h-4 w-4 text-sindoor" strokeWidth={1.9} />
-                        <span className="text-ink-muted">{t.sunset}:</span>
-                        <span className="font-semibold">{panchang.sunset || "—"}</span>
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-sm border border-gold/30 bg-ivory px-4 py-3 text-xs">
-                      {panchang.abhijitMuhurta?.start && (
-                        <span className="inline-flex items-center gap-1.5 rounded-sm bg-sacred-green-bg px-2.5 py-1 font-medium text-sacred-green">
-                          {t.abhijit}: {panchang.abhijitMuhurta.start} &ndash;{" "}
-                          {panchang.abhijitMuhurta.end}
-                        </span>
-                      )}
-                      {panchang.rahuKalam?.start && (
-                        <span className="inline-flex items-center gap-1.5 rounded-sm bg-sindoor-soft px-2.5 py-1 font-medium text-sindoor">
-                          {t.rahu}: {panchang.rahuKalam.start} &ndash;{" "}
-                          {panchang.rahuKalam.end}
-                        </span>
-                      )}
-                    </div>
+                <div className="mt-10 grid gap-4 border-t border-chalk/15 pt-6 text-sm sm:grid-cols-2">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <span className="tabular-nums inline-flex items-center gap-2 text-chalk">
+                      <Sunrise className="h-4 w-4 text-gold-light" strokeWidth={1.8} />
+                      <span className="text-mist">{t.sunrise}</span>
+                      <span className="font-semibold">{panchang.sunrise || "—"}</span>
+                    </span>
+                    <span className="tabular-nums inline-flex items-center gap-2 text-chalk">
+                      <Sunset className="h-4 w-4 text-saffron" strokeWidth={1.8} />
+                      <span className="text-mist">{t.sunset}</span>
+                      <span className="font-semibold">{panchang.sunset || "—"}</span>
+                    </span>
                   </div>
-                </>
-              )}
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-gold/30 pt-6">
-                <p className="text-xs font-medium text-ink-muted">
-                  {location.city}
-                  {location.state ? `, ${location.state}` : ""} &middot; IST
-                </p>
-                <Link
-                  href={fullPanchangHref}
-                  className="sacred-focus inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-sindoor to-saffron px-6 py-2.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase shadow-[var(--shadow-btn)] transition-opacity hover:opacity-95"
-                >
-                  <span>{t.cta}</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.9} />
-                </Link>
-              </div>
+                  <div className="tabular-nums flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:justify-end">
+                    {panchang.abhijitMuhurta?.start && (
+                      <span className="text-emerald-300">
+                        {t.abhijit}: {panchang.abhijitMuhurta.start} &ndash;{" "}
+                        {panchang.abhijitMuhurta.end}
+                      </span>
+                    )}
+                    {panchang.rahuKalam?.start && (
+                      <span className="text-orange-300">
+                        {t.rahu}: {panchang.rahuKalam.start} &ndash;{" "}
+                        {panchang.rahuKalam.end}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+
+            <div className="mt-10 flex sm:justify-end">
+              <Link
+                href={fullPanchangHref}
+                className="sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
+              >
+                <span>{t.cta}</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={2} />
+              </Link>
             </div>
           </div>
         </div>

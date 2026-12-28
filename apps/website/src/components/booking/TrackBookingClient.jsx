@@ -57,16 +57,16 @@ export function TrackBookingClient() {
   const currentIdx = STATUS_STEPS.findIndex((s) => s.key === trace?.status);
 
   return (
-    <section className="py-14 sm:py-18">
+    <section className="bg-cream py-14 sm:py-20">
       <Container className="max-w-2xl">
         <form
           onSubmit={handleSubmit}
-          className="sacred-frame flex flex-col gap-3 rounded-sm p-6 sm:flex-row sm:p-7"
+          className="hairline-panel flex flex-col gap-3 p-5 sm:flex-row sm:p-6"
         >
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-saffron"
-              strokeWidth={1.7}
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              strokeWidth={1.9}
             />
             <input
               type="text"
@@ -74,11 +74,11 @@ export function TrackBookingClient() {
               onChange={(e) => setBookingId(e.target.value)}
               placeholder="Enter Booking ID (e.g. PD-A1B2C3D4)"
               aria-label="Booking ID"
-              className="w-full rounded-sm border border-gold/45 bg-ivory py-2.5 pl-10 pr-4 font-mono text-sm text-brown placeholder:font-sans placeholder:text-ink-muted/60 focus:border-saffron focus:outline-none"
+              className="tabular-nums min-h-[46px] w-full rounded-lg border border-rule bg-white py-2.5 pr-4 pl-10 font-mono text-sm text-brown placeholder:font-sans placeholder:text-ink-muted/65 focus:border-saffron focus:outline-none"
             />
           </div>
           <Button type="submit" loading={loading}>
-            Track Status
+            Track status
           </Button>
         </form>
 
@@ -87,23 +87,23 @@ export function TrackBookingClient() {
         </div>
 
         {trace && (
-          <div className="sacred-frame mt-8 rounded-sm p-7 sm:p-9">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-gold/25 pb-5">
+          <div className="hairline-panel mt-8 p-7 sm:p-9">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-5">
               <div>
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-ink-muted uppercase">
+                <p className="text-xs font-medium text-ink-muted">
                   Booking Reference
                 </p>
-                <p className="mt-1 font-mono text-xl font-bold text-sindoor">
+                <p className="tabular-nums mt-1 font-mono text-xl font-bold text-brown">
                   {trace.bookingID}
                 </p>
               </div>
               <span
-                className={`rounded-sm border px-3 py-1 text-xs font-semibold tracking-[0.1em] uppercase ${
+                className={`rounded-full px-3.5 py-1 text-xs font-semibold capitalize ${
                   trace.status === "cancelled"
-                    ? "border-kumkum/40 bg-kumkum-bg text-kumkum"
+                    ? "bg-kumkum-bg text-kumkum"
                     : trace.status === "completed"
-                    ? "border-sacred-green/40 bg-sacred-green-bg text-sacred-green"
-                    : "border-gold/55 bg-parchment text-brown"
+                    ? "bg-sacred-green-bg text-sacred-green"
+                    : "bg-saffron-soft text-saffron"
                 }`}
               >
                 {trace.status}
@@ -117,15 +117,13 @@ export function TrackBookingClient() {
                   return (
                     <div
                       key={step.key}
-                      className={`rounded-sm border px-4 py-3 text-center ${
+                      className={`rounded-xl px-4 py-3.5 text-center ${
                         done
-                          ? "border-sacred-green/45 bg-sacred-green-bg text-sacred-green"
-                          : "border-gold/25 bg-cream/60 text-ink-muted"
+                          ? "bg-sacred-green-bg text-sacred-green"
+                          : "bg-parchment text-ink-muted"
                       }`}
                     >
-                      <p className="text-[10px] font-semibold tracking-[0.14em] uppercase">
-                        Step {i + 1}
-                      </p>
+                      <p className="text-xs font-medium">Step {i + 1}</p>
                       <p className="mt-1 font-display text-lg font-semibold">
                         {step.label}
                       </p>
@@ -135,16 +133,16 @@ export function TrackBookingClient() {
               </div>
             )}
 
-            <dl className="grid gap-4 border-t border-gold/25 pt-5 text-sm sm:grid-cols-2">
+            <dl className="grid gap-5 border-t border-rule pt-5 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-ink-muted uppercase">Ceremony</dt>
+                <dt className="text-xs text-ink-muted">Ceremony</dt>
                 <dd className="mt-1 font-display text-xl font-semibold text-brown">
                   {trace.pooja?.title || "Vedic Pooja"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-ink-muted uppercase">Scheduled Date</dt>
-                <dd className="mt-1 font-medium text-brown">
+                <dt className="text-xs text-ink-muted">Scheduled Date</dt>
+                <dd className="tabular-nums mt-1 font-semibold text-brown">
                   {trace.poojaDate
                     ? new Date(trace.poojaDate).toLocaleDateString("en-IN", {
                         day: "numeric",
@@ -155,11 +153,11 @@ export function TrackBookingClient() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-ink-muted uppercase">Devotee</dt>
+                <dt className="text-xs text-ink-muted">Devotee</dt>
                 <dd className="mt-1 text-brown">{trace.customerName || "—"}</dd>
               </div>
               <div>
-                <dt className="text-xs text-ink-muted uppercase">Location</dt>
+                <dt className="text-xs text-ink-muted">Location</dt>
                 <dd className="mt-1 text-brown">
                   {[trace.city, trace.state].filter(Boolean).join(", ") || "—"}
                 </dd>

@@ -1,53 +1,47 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { LotusDivider, MandalaWatermark } from "@/components/ui/BrandMark";
 
 export function ClosingInvite() {
   return (
-    <section className="py-20 sm:py-26">
-      <Container>
-        <div className="temple-banner relative mx-auto max-w-4xl overflow-hidden rounded-sm border border-gold/55 px-7 py-16 text-center text-cream shadow-[var(--shadow-sacred)] sm:px-14">
-          <div className="toran-line absolute inset-x-0 top-0 h-[4px]" />
-          <div
-            aria-hidden="true"
-            className="animate-diya-glow pointer-events-none absolute -top-20 left-1/2 h-[260px] w-[520px] -translate-x-1/2 rounded-full bg-saffron/25 blur-3xl"
+    <section className="bg-twilight">
+      <div className="grid lg:grid-cols-12">
+        <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-6 lg:aspect-auto lg:min-h-[460px]">
+          <Image
+            src="/images/puja-thali.jpg"
+            alt="Overhead view of antique brass puja thali with marigolds, hibiscus, jasmine garland, and lit diya"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
           />
-          <MandalaWatermark className="pointer-events-none absolute -bottom-28 -right-24 h-[340px] w-[340px] text-gold-light opacity-[0.1]" />
-
-          <div className="relative z-10">
-            <p className="inline-flex items-center rounded-full border border-gold-light/40 bg-brown-deep/45 px-4 py-1 text-[10px] font-semibold tracking-[0.24em] text-gold-light uppercase">
-              Auspicious Beginnings
-            </p>
-            <h2 className="mt-4 font-display text-4xl font-semibold text-cream sm:text-[3rem]">
-              Ready to arrange your ceremony?
-            </h2>
-            <LotusDivider tone="light" className="my-5" />
-            <p className="mx-auto max-w-lg text-sm leading-relaxed text-cream/80 sm:text-base">
-              Book directly online with or without an account, or speak with a
-              panditji for guidance on the right vidhi and muhurat.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/book-pooja"
-                className="sacred-focus inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-saffron to-saffron-glow px-8 py-3.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase shadow-[var(--shadow-btn)] transition-all hover:-translate-y-0.5 hover:opacity-95"
-              >
-                Book a Pooja
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.9} />
-              </Link>
-              <Link
-                href="/consult-panditji"
-                className="sacred-focus rounded-sm border border-gold-light/65 bg-brown-deep/35 px-8 py-3.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:bg-gold-light/20"
-              >
-                Consult a Panditji
-              </Link>
-            </div>
-          </div>
-
-          <div className="toran-line absolute inset-x-0 bottom-0 h-[4px]" />
         </div>
-      </Container>
+
+        <div className="flex flex-col justify-center px-6 py-16 text-chalk sm:px-12 lg:col-span-6 lg:px-16 xl:px-20">
+          <h2 className="max-w-lg font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] sm:text-5xl">
+            Ready to arrange your ceremony?
+          </h2>
+          <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-mist">
+            Book online directly with or without an account, or consult a
+            panditji for personal guidance on vidhi and muhurat.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <Link
+              href="/book-pooja"
+              className="sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
+            >
+              Book a Pooja
+              <ArrowRight className="h-4 w-4" strokeWidth={2} />
+            </Link>
+            <Link
+              href="/consult-panditji"
+              className="sacred-focus inline-flex min-h-[48px] items-center rounded-lg border border-chalk/30 px-7 text-sm font-semibold text-chalk transition-colors hover:bg-chalk/10"
+            >
+              Consult a Panditji
+            </Link>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

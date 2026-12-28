@@ -12,7 +12,6 @@ export const metadata = {
 export default function ResetPasswordPage() {
   return (
     <AuthShell
-      eyebrow="Account Security"
       title="Reset Password"
       subtitle="Choose a strong new password to safeguard your PoojaDekho account."
       footer={
@@ -20,7 +19,7 @@ export default function ResetPasswordPage() {
           Need a new code?{" "}
           <Link
             href="/forgot-password"
-            className="sacred-focus rounded-sm font-medium text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
+            className="sacred-focus rounded font-semibold text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
           >
             Start recovery again
           </Link>

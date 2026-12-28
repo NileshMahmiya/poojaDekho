@@ -16,7 +16,6 @@ export default function BookPoojaPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Sacred Offerings"
           title="Book a Pooja"
           subtitle="Select your desired ceremony and submit your sankalp details online — no account required to book."
         />

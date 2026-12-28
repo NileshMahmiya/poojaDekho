@@ -70,13 +70,10 @@ export function SiteHeader() {
     process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:5173/admin";
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-gold/40 bg-ivory/95 shadow-[0_6px_24px_-16px_rgba(78,25,16,0.28)] backdrop-blur-md">
-      <div className="h-[3px] w-full bg-gradient-to-r from-sindoor via-saffron to-gold" />
-
-      <Container className="flex h-[74px] items-center justify-between gap-4">
+    <header className="no-print sticky top-0 z-40 border-b border-rule bg-white">
+      <Container className="flex h-[72px] items-center justify-between gap-4">
         <BrandLogo />
 
-        {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-6 lg:flex"
@@ -89,25 +86,24 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`sacred-focus relative rounded-sm px-1 py-1 text-[13px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 ${
+                className={`sacred-focus relative rounded-sm py-1 text-[14px] whitespace-nowrap transition-colors ${
                   isActive
-                    ? "font-semibold text-sindoor"
-                    : "font-medium text-brown/85 hover:text-saffron"
+                    ? "font-semibold text-saffron"
+                    : "font-medium text-ink-muted hover:text-brown"
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute right-0 -bottom-1.5 left-0 h-[2px] rounded-full bg-gradient-to-r from-sindoor via-saffron to-gold" />
+                  <span className="absolute right-0 -bottom-[21px] left-0 h-[2px] bg-saffron" />
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Account / Profile Menu */}
         <div className="hidden items-center gap-2 lg:flex">
           {loading ? (
-            <div className="h-9 w-9 animate-pulse rounded-full bg-parchment" />
+            <div className="h-10 w-10 animate-pulse rounded-full bg-parchment" />
           ) : (
             <div ref={dropdownRef} className="relative">
               <button
@@ -115,17 +111,17 @@ export function SiteHeader() {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label="Account menu"
                 aria-expanded={menuOpen}
-                className="sacred-focus flex cursor-pointer items-center gap-2 rounded-full border border-gold/55 bg-parchment/45 py-1 pl-1.5 pr-3 text-sm text-brown transition-all hover:border-saffron hover:bg-saffron-soft/70"
+                className="sacred-focus flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-rule bg-cream py-1 pl-1 pr-3 text-sm text-brown transition-colors hover:border-brown/35 hover:bg-parchment"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sindoor to-saffron font-display text-xs font-semibold tracking-wider text-cream shadow-sm">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-twilight text-xs font-semibold text-chalk">
                   {isAuthenticated ? (
                     initials(user?.fullName)
                   ) : (
-                    <User className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    <User className="h-4 w-4" strokeWidth={1.8} />
                   )}
                 </span>
                 {isAuthenticated && (
-                  <span className="max-w-[115px] truncate text-[13px] font-medium">
+                  <span className="max-w-[120px] truncate text-[13px] font-semibold">
                     {user?.fullName}
                   </span>
                 )}
@@ -137,10 +133,10 @@ export function SiteHeader() {
               </button>
 
               {menuOpen && (
-                <div className="animate-sacred-in absolute right-0 mt-2 w-60 rounded-sm border border-gold/45 bg-ivory py-1.5 shadow-[var(--shadow-sacred)]">
+                <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-rule bg-white py-1.5 shadow-[var(--shadow-popover)]">
                   {isAuthenticated ? (
                     <>
-                      <div className="border-b border-gold/25 bg-parchment/55 px-4 py-2.5">
+                      <div className="border-b border-rule px-4 py-3">
                         <p className="truncate text-sm font-semibold text-brown">
                           {user?.fullName}
                         </p>
@@ -150,42 +146,44 @@ export function SiteHeader() {
                       </div>
 
                       {isAdmin && (
-                        <a
-                          href={adminUrl}
-                          className="mx-2 my-1.5 flex items-center justify-center gap-2 rounded-sm bg-saffron px-3 py-2 text-xs font-semibold tracking-[0.06em] text-cream uppercase transition-colors hover:bg-saffron-deep"
-                        >
-                          <Shield className="h-3.5 w-3.5" strokeWidth={1.8} />
-                          Admin Panel
-                        </a>
+                        <div className="px-2 py-2">
+                          <a
+                            href={adminUrl}
+                            className="flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-saffron px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-saffron-deep"
+                          >
+                            <Shield className="h-3.5 w-3.5" strokeWidth={2} />
+                            Admin Panel
+                          </a>
+                        </div>
                       )}
 
                       <Link
                         href="/my-bookings"
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink transition-colors hover:bg-parchment/60 hover:text-brown"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-parchment hover:text-brown"
                       >
-                        <CalendarCheck className="h-4 w-4 text-saffron" strokeWidth={1.7} />
+                        <CalendarCheck className="h-4 w-4 text-saffron" strokeWidth={1.8} />
                         My Bookings
                       </Link>
                       <Link
                         href="/my-profile"
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink transition-colors hover:bg-parchment/60 hover:text-brown"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-parchment hover:text-brown"
                       >
-                        <User className="h-4 w-4 text-saffron" strokeWidth={1.7} />
+                        <User className="h-4 w-4 text-saffron" strokeWidth={1.8} />
                         My Profile
                       </Link>
                       <Link
                         href="/change-password"
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink transition-colors hover:bg-parchment/60 hover:text-brown"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-parchment hover:text-brown"
                       >
-                        <KeyRound className="h-4 w-4 text-saffron" strokeWidth={1.7} />
+                        <KeyRound className="h-4 w-4 text-saffron" strokeWidth={1.8} />
                         Change Password
                       </Link>
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="mt-1 flex w-full cursor-pointer items-center gap-2.5 border-t border-gold/25 px-4 py-2.5 text-left text-sm font-medium text-kumkum transition-colors hover:bg-kumkum-bg"
+                        className="mt-1 flex w-full cursor-pointer items-center gap-2.5 border-t border-rule px-4 py-2.5 text-left text-sm font-medium text-kumkum transition-colors hover:bg-kumkum-bg"
                       >
-                        <LogOut className="h-4 w-4" strokeWidth={1.7} />
+                        <LogOut className="h-4 w-4" strokeWidth={1.8} />
                         Logout
                       </button>
                     </>
@@ -193,20 +191,20 @@ export function SiteHeader() {
                     <>
                       <Link
                         href="/track-booking"
-                        className="flex items-center gap-2.5 border-b border-gold/20 px-4 py-2.5 text-sm font-medium text-sindoor transition-colors hover:bg-parchment/60"
+                        className="flex items-center gap-2.5 border-b border-rule px-4 py-2.5 text-sm font-semibold text-saffron transition-colors hover:bg-saffron-soft"
                       >
-                        <Search className="h-4 w-4" strokeWidth={1.8} />
+                        <Search className="h-4 w-4" strokeWidth={2} />
                         Booking Status
                       </Link>
                       <Link
                         href="/login"
-                        className="block px-4 py-2 text-sm font-medium text-brown transition-colors hover:bg-parchment/60 hover:text-saffron"
+                        className="block px-4 py-2.5 text-sm font-medium text-brown transition-colors hover:bg-parchment"
                       >
                         Sign In
                       </Link>
                       <Link
                         href="/register"
-                        className="block px-4 py-2 text-sm text-ink transition-colors hover:bg-parchment/60 hover:text-brown"
+                        className="block px-4 py-2.5 text-sm text-ink-muted transition-colors hover:bg-parchment hover:text-brown"
                       >
                         Create Account
                       </Link>
@@ -218,43 +216,41 @@ export function SiteHeader() {
           )}
         </div>
 
-        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="sacred-focus cursor-pointer rounded-sm border border-gold/40 p-2 text-brown lg:hidden"
+          className="sacred-focus flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-rule text-brown lg:hidden"
         >
           {mobileOpen ? (
-            <X className="h-5 w-5" strokeWidth={1.7} />
+            <X className="h-5 w-5" strokeWidth={1.8} />
           ) : (
-            <Menu className="h-5 w-5" strokeWidth={1.7} />
+            <Menu className="h-5 w-5" strokeWidth={1.8} />
           )}
         </button>
       </Container>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="animate-sacred-in border-t border-gold/25 bg-ivory lg:hidden">
+        <div className="border-t border-rule bg-white lg:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-sm px-2.5 py-2.5 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
                   pathname === item.href
-                    ? "bg-parchment/70 text-sindoor"
-                    : "text-brown hover:bg-parchment/50"
+                    ? "bg-saffron-soft text-saffron"
+                    : "text-brown hover:bg-parchment"
                 }`}
               >
                 {item.label}
               </Link>
             ))}
 
-            <div className="mt-3 flex flex-col gap-2 border-t border-gold/25 pt-4">
+            <div className="mt-3 flex flex-col gap-2 border-t border-rule pt-4">
               {isAuthenticated ? (
                 <>
-                  <div className="px-2 pb-1">
+                  <div className="px-3 pb-1">
                     <p className="text-sm font-semibold text-brown">
                       {user?.fullName}
                     </p>
@@ -263,34 +259,34 @@ export function SiteHeader() {
                   {isAdmin && (
                     <a
                       href={adminUrl}
-                      className="flex items-center justify-center gap-2 rounded-sm bg-saffron px-4 py-2.5 text-xs font-semibold tracking-[0.06em] text-cream uppercase"
+                      className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-saffron px-4 py-2.5 text-sm font-semibold text-white"
                     >
-                      <Shield className="h-4 w-4" strokeWidth={1.7} />
+                      <Shield className="h-4 w-4" strokeWidth={2} />
                       Admin Panel
                     </a>
                   )}
                   <Link
                     href="/my-bookings"
-                    className="rounded-sm px-2.5 py-2 text-sm text-brown hover:bg-parchment/50"
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-brown hover:bg-parchment"
                   >
                     My Bookings
                   </Link>
                   <Link
                     href="/my-profile"
-                    className="rounded-sm px-2.5 py-2 text-sm text-brown hover:bg-parchment/50"
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-brown hover:bg-parchment"
                   >
                     My Profile
                   </Link>
                   <Link
                     href="/change-password"
-                    className="rounded-sm px-2.5 py-2 text-sm text-brown hover:bg-parchment/50"
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-brown hover:bg-parchment"
                   >
                     Change Password
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex cursor-pointer items-center justify-center gap-2 rounded-sm border border-kumkum/35 px-4 py-2.5 text-sm font-medium text-kumkum hover:bg-kumkum-bg"
+                    className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-kumkum/30 px-4 py-2.5 text-sm font-medium text-kumkum hover:bg-kumkum-bg"
                   >
                     <LogOut className="h-4 w-4" />
                     Logout
@@ -300,19 +296,19 @@ export function SiteHeader() {
                 <>
                   <Link
                     href="/track-booking"
-                    className="rounded-sm border border-gold/55 bg-parchment/60 px-4 py-2.5 text-center text-sm font-medium text-sindoor"
+                    className="flex min-h-[44px] items-center justify-center rounded-lg border border-rule bg-parchment px-4 text-sm font-semibold text-saffron"
                   >
                     Booking Status
                   </Link>
                   <Link
                     href="/login"
-                    className="rounded-sm border border-brown/30 px-4 py-2.5 text-center text-sm font-medium text-brown"
+                    className="flex min-h-[44px] items-center justify-center rounded-lg border border-brown/25 px-4 text-sm font-semibold text-brown"
                   >
                     Sign In
                   </Link>
                   <Link
                     href="/register"
-                    className="rounded-sm bg-saffron px-4 py-2.5 text-center text-sm font-medium text-cream"
+                    className="flex min-h-[44px] items-center justify-center rounded-lg bg-saffron px-4 text-sm font-semibold text-white"
                   >
                     Create Account
                   </Link>

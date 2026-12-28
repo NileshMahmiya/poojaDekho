@@ -47,7 +47,7 @@ export function MyProfileClient() {
   if (loading) {
     return (
       <Container className="py-16">
-        <div className="mx-auto h-64 max-w-md animate-pulse rounded-sm bg-parchment" />
+        <div className="mx-auto h-64 max-w-md animate-pulse rounded-xl bg-parchment" />
       </Container>
     );
   }
@@ -55,7 +55,7 @@ export function MyProfileClient() {
   if (!isAuthenticated) {
     return (
       <Container className="py-20 text-center">
-        <div className="sacred-frame mx-auto max-w-md rounded-sm p-9">
+        <div className="hairline-panel mx-auto max-w-md p-9">
           <h2 className="font-display text-2xl font-semibold text-brown">
             Please sign in
           </h2>
@@ -64,7 +64,7 @@ export function MyProfileClient() {
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex rounded-sm bg-saffron px-6 py-2.5 text-xs font-semibold tracking-[0.1em] text-cream uppercase"
+            className="mt-6 inline-flex min-h-[44px] items-center rounded-lg bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
           >
             Sign In
           </Link>
@@ -74,20 +74,20 @@ export function MyProfileClient() {
   }
 
   return (
-    <section className="py-14 sm:py-18">
+    <section className="bg-cream py-14 sm:py-18">
       <Container className="max-w-lg">
         <form
           onSubmit={formik.handleSubmit}
           noValidate
-          className="sacred-frame space-y-5 rounded-sm p-7 sm:p-9"
+          className="hairline-panel space-y-5 p-7 sm:p-9"
         >
-          <div className="border-b border-gold/25 pb-4">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-saffron uppercase">
-              {user?.userType === "admin" ? "Administrator Account" : "Devotee Account"}
-            </p>
-            <h2 className="mt-1 font-display text-3xl font-semibold text-brown">
+          <div className="border-b border-rule pb-4">
+            <h2 className="font-display text-2xl font-semibold text-brown sm:text-3xl">
               {user?.fullName}
             </h2>
+            <p className="mt-1 text-xs font-medium text-ink-muted">
+              {user?.userType === "admin" ? "Administrator Account" : "Devotee Account"}
+            </p>
           </div>
 
           <AlertBanner type="error" message={serverError} />
@@ -116,7 +116,7 @@ export function MyProfileClient() {
           />
 
           <Button type="submit" size="lg" fullWidth loading={formik.isSubmitting}>
-            Save Changes
+            Save changes
           </Button>
         </form>
       </Container>

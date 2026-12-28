@@ -77,23 +77,21 @@ export function BookingForm({ poojaId, poojaTitle }) {
 
   if (confirmed) {
     return (
-      <div className="sacred-frame rounded-sm p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-sacred-green/35 bg-sacred-green-bg text-sacred-green">
-          <CheckCircle2 className="h-6 w-6" strokeWidth={1.8} />
+      <div className="hairline-panel p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sacred-green-bg text-sacred-green">
+          <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
         </div>
         <h3 className="mt-4 font-display text-3xl font-semibold text-brown">
-          Booking Confirmed
+          Booking confirmed
         </h3>
         <p className="mt-2 text-sm text-ink-muted">
           Your request for <strong className="text-brown">{poojaTitle}</strong> has
           been received. A confirmation email has been sent with this Booking ID.
         </p>
 
-        <div className="mx-auto mt-6 max-w-xs rounded-sm border border-gold bg-parchment/70 px-6 py-4">
-          <p className="text-[10px] font-semibold tracking-[0.22em] text-ink-muted uppercase">
-            Booking ID
-          </p>
-          <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-sindoor">
+        <div className="mx-auto mt-6 max-w-xs rounded-xl bg-parchment px-6 py-4">
+          <p className="text-xs font-medium text-ink-muted">Booking ID</p>
+          <p className="tabular-nums mt-1 font-mono text-2xl font-bold tracking-wider text-brown">
             {confirmed.bookingID}
           </p>
         </div>
@@ -103,9 +101,9 @@ export function BookingForm({ poojaId, poojaTitle }) {
             href={`/track-booking?bookingId=${encodeURIComponent(
               confirmed.bookingID || ""
             )}`}
-            className="sacred-focus rounded-sm bg-saffron px-6 py-2.5 text-xs font-semibold tracking-[0.1em] text-cream uppercase hover:bg-saffron-deep"
+            className="sacred-focus inline-flex min-h-[44px] items-center rounded-lg bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
           >
-            Track Booking Status
+            Track status
           </Link>
           <button
             type="button"
@@ -113,9 +111,9 @@ export function BookingForm({ poojaId, poojaTitle }) {
               setConfirmed(null);
               formik.resetForm();
             }}
-            className="sacred-focus cursor-pointer rounded-sm border border-brown/30 px-6 py-2.5 text-xs font-semibold tracking-[0.1em] text-brown uppercase"
+            className="sacred-focus min-h-[44px] cursor-pointer rounded-lg border border-rule bg-white px-6 text-sm font-semibold text-brown hover:bg-parchment"
           >
-            Book Another
+            Book another
           </button>
         </div>
       </div>
@@ -126,16 +124,13 @@ export function BookingForm({ poojaId, poojaTitle }) {
     <form
       onSubmit={formik.handleSubmit}
       noValidate
-      className="sacred-frame space-y-5 rounded-sm p-6 sm:p-8"
+      className="hairline-panel space-y-5 p-6 sm:p-8"
     >
-      <div className="border-b border-gold/25 pb-4">
-        <p className="text-[10px] font-semibold tracking-[0.22em] text-sindoor uppercase">
-          Reserve Ceremony
-        </p>
-        <h2 className="mt-1 font-display text-3xl font-semibold text-brown">
-          Booking Details
+      <div className="border-b border-rule pb-4">
+        <h2 className="font-display text-2xl font-semibold text-brown sm:text-3xl">
+          Booking details
         </h2>
-        <p className="mt-1 text-xs text-ink-muted">
+        <p className="mt-1 text-sm text-ink-muted">
           No login required. Your unique Booking ID will be emailed immediately.
         </p>
       </div>
@@ -198,10 +193,8 @@ export function BookingForm({ poojaId, poojaTitle }) {
         />
       </div>
 
-      <div className="space-y-4 border-t border-gold/25 pt-4">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-brown uppercase">
-          Ceremony Address
-        </p>
+      <div className="space-y-4 border-t border-rule pt-4">
+        <p className="text-xs font-semibold text-brown">Ceremony Address</p>
 
         <FormInput
           name="addressLine1"
@@ -266,14 +259,8 @@ export function BookingForm({ poojaId, poojaTitle }) {
         </div>
       </div>
 
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        fullWidth
-        loading={formik.isSubmitting}
-      >
-        {formik.isSubmitting ? "Confirming Booking…" : "Confirm Pooja Booking"}
+      <Button type="submit" size="lg" fullWidth loading={formik.isSubmitting}>
+        {formik.isSubmitting ? "Confirming booking…" : "Confirm pooja booking"}
       </Button>
     </form>
   );

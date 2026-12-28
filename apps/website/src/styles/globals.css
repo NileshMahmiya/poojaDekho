@@ -1,185 +1,159 @@
 @import "tailwindcss";
 
 @theme {
-  /* Enriched PoojaDekho Sacred Palette: Silk Cream, Marigold Kesar, Temple Sindoor, Brass Gold & Teak */
-  --color-cream: #fff7e6;
-  --color-ivory: #fffdf9;
-  --color-parchment: #f8e6c2;
-  --color-parchment-deep: #edd09a;
-  --color-saffron: #d96b16;
-  --color-saffron-deep: #b34b0b;
-  --color-saffron-glow: #f28c28;
-  --color-saffron-soft: #ffedd5;
-  --color-sindoor: #7e1f1a;
-  --color-sindoor-deep: #531310;
-  --color-sindoor-soft: #fae6e4;
-  --color-gold: #c8962e;
-  --color-gold-light: #ebc873;
-  --color-brown: #3b1f14;
-  --color-brown-deep: #24110a;
-  --color-ink: #533528;
-  --color-ink-muted: #765543;
-  --color-sacred-green: #1f5c43;
-  --color-sacred-green-bg: #e7f4ee;
-  --color-kumkum: #a12323;
-  --color-kumkum-bg: #fbe9e9;
+  /* PoojaDekho — Kashi Sandstone & Twilight Slate Design System */
+  /* Light canvas & surfaces */
+  --color-cream: #faf8f5;
+  --color-ivory: #ffffff;
+  --color-parchment: #f2ede6;
+  --color-parchment-deep: #e6dfd5;
+
+  /* Dark architectural surfaces (Ganga Twilight) */
+  --color-twilight: #131620;
+  --color-twilight-soft: #1c202e;
+  --color-brown: #1a1614;
+  --color-brown-deep: #10121a;
+
+  /* Primary inks (WCAG AA+ >= 7:1 on light, >= 8:1 on dark) */
+  --color-ink: #2c2623;
+  --color-ink-muted: #5c534e;
+  --color-chalk: #f5f1ea;
+  --color-mist: #b8b0a6;
+
+  /* Intentional liturgical accents */
+  --color-saffron: #c2410c;
+  --color-saffron-deep: #9a3412;
+  --color-saffron-soft: #fff1eb;
+  --color-sindoor: #881b1b;
+  --color-sindoor-soft: #fdf0f0;
+  --color-gold: #9a6b26;
+  --color-gold-light: #e0b86b;
+  --color-rule: #e5ded4;
+
+  /* Semantic */
+  --color-sacred-green: #166534;
+  --color-sacred-green-bg: #ecfdf3;
+  --color-kumkum: #b91c1c;
+  --color-kumkum-bg: #fef2f2;
 
   /* Typography */
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", Georgia, serif;
 
-  /* Warm luminous shadows */
-  --shadow-sacred: 0 22px 50px -18px rgba(78, 25, 16, 0.24);
-  --shadow-card: 0 10px 30px -14px rgba(96, 48, 20, 0.16);
-  --shadow-card-hover: 0 22px 44px -16px rgba(126, 31, 26, 0.22);
-  --shadow-btn: 0 10px 26px -8px rgba(217, 107, 22, 0.52);
-  --shadow-sindoor: 0 12px 28px -10px rgba(126, 31, 26, 0.45);
+  /* Single restrained elevation scale (offset + soft blur, never zero-offset halos) */
+  --shadow-card: 0 8px 28px -12px rgba(19, 22, 32, 0.12);
+  --shadow-card-hover: 0 18px 40px -16px rgba(19, 22, 32, 0.18);
+  --shadow-popover: 0 16px 40px -12px rgba(19, 22, 32, 0.22);
 }
 
 :root {
   color-scheme: light;
-  --surface-canvas: #fff7e6;
-  --surface-card: #fffdf9;
-  --surface-parchment: #f8e6c2;
-  --border-gold-subtle: rgba(200, 150, 46, 0.36);
-  --border-gold-strong: rgba(200, 150, 46, 0.65);
+  caret-color: #c2410c;
+  scrollbar-color: #d4cabd #faf8f5;
+  scrollbar-width: thin;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--surface-canvas);
+  background-color: #faf8f5;
 }
 
 body {
-  background-color: var(--surface-canvas);
-  color: #3b1f14;
+  background-color: #faf8f5;
+  color: #1a1614;
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 8% 12%, rgba(242, 140, 40, 0.09), transparent 38%),
-    radial-gradient(circle at 92% 42%, rgba(200, 150, 46, 0.09), transparent 42%),
-    radial-gradient(circle at 18% 88%, rgba(126, 31, 26, 0.06), transparent 45%);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background-color: #d96b16;
-  color: #fffdf9;
+  background-color: #c2410c;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf8f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4cabd;
+  border-radius: 9999px;
+  border: 2px solid #faf8f5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9a6b26;
 }
 
 .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 .font-devanagari {
   font-family: var(--font-devanagari);
 }
 
-/* Radiant temple-sanctum velvet backdrop (used for Mantra, PageHeader, Closing CTA, Panchang panel) */
-.temple-banner {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(242, 140, 40, 0.28), transparent 58%),
-    radial-gradient(circle at 12% 100%, rgba(200, 150, 46, 0.16), transparent 45%),
-    linear-gradient(145deg, #5d1713 0%, #3b1a12 48%, #28110b 100%);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Subtle warm kalava / toran ribbon accent line */
-.toran-line {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    #7e1f1a 16%,
-    #d96b16 38%,
-    #ebc873 50%,
-    #d96b16 62%,
-    #7e1f1a 84%,
-    transparent 100%
-  );
-}
-
-/* Warm sunlit silk section background */
-.silk-wash {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(242, 140, 40, 0.14), transparent 44%),
-    radial-gradient(circle at 85% 80%, rgba(200, 150, 46, 0.15), transparent 48%),
-    linear-gradient(180deg, #fae9c9 0%, #f5dfb4 100%);
-}
-
-/* Heritage double-hairline lifted card frame */
-.sacred-frame {
-  position: relative;
-  background-color: var(--surface-card);
-  border: 1px solid var(--border-gold-subtle);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.sacred-frame::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(200, 150, 46, 0.18);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-/* Crisp warm elevated card without inner inset border */
-.elevated-card {
-  background-color: var(--surface-card);
-  border: 1px solid rgba(200, 150, 46, 0.34);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.elevated-card:hover {
-  border-color: rgba(217, 107, 22, 0.58);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Rich jaali lattice surface with warm saffron-amber undertone */
-.jaali-surface {
-  background-color: #f8e5bf;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(242, 140, 40, 0.18), transparent 60%),
-    linear-gradient(45deg, rgba(168, 105, 32, 0.085) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(168, 105, 32, 0.085) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(168, 105, 32, 0.085) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(168, 105, 32, 0.085) 75%);
-  background-size: 100% 100%, 36px 36px, 36px 36px, 36px 36px, 36px 36px;
-  background-position: 0 0, 0 0, 0 18px, 18px -18px, -18px 0;
-}
-
-.temple-arch {
-  border-top-left-radius: 9999px;
-  border-top-right-radius: 9999px;
-}
-
+/* Focus ring themed from brand accent */
 .sacred-focus:focus-visible {
-  outline: 2px solid #d96b16;
+  outline: 2px solid #c2410c;
   outline-offset: 2px;
 }
 
-/* Gentle breathing diya glow */
-@keyframes diyaGlow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
+/* Single elevation choice — clean borderless lift on light surfaces */
+.surface-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.animate-diya-glow {
-  animation: diyaGlow 5.5s ease-in-out infinite;
+.surface-card:hover {
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* Smooth continuous carousel marquee */
-@keyframes sacredMarquee {
+/* Flat crisp bordered surface (no wide shadow stacked underneath) */
+.hairline-panel {
+  background-color: #ffffff;
+  border: 1px solid #e5ded4;
+  border-radius: 14px;
+}
+
+/* Back-compat alias kept minimal so legacy references render flat & modern */
+.sacred-frame {
+  background-color: #ffffff;
+  border: 1px solid #e5ded4;
+  border-radius: 14px;
+}
+
+/* Smooth horizontal marquee carousel */
+@keyframes pdMarquee {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -191,7 +165,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: sacredMarquee 36s linear infinite;
+  animation: pdMarquee 42s linear infinite;
   will-change: transform;
 }
 
@@ -200,28 +174,10 @@ body {
   animation-play-state: paused;
 }
 
-/* Subtle fade-in reveal */
-@keyframes sacredFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-sacred-in {
-  animation: sacredFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-sacred-in,
-  .animate-diya-glow,
   .marquee-track {
     animation: none !important;
   }
@@ -233,7 +189,7 @@ body {
   }
 }
 
-/* Clean printable Panchang stylesheet */
+/* Clean print stylesheet for /panchang */
 @media print {
   header,
   footer,
@@ -244,14 +200,13 @@ body {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  .sacred-frame,
-  .elevated-card {
+  .hairline-panel,
+  .surface-card,
+  .sacred-frame {
     box-shadow: none !important;
-    border: 1px solid #c8962e !important;
+    border: 1px solid #d4cabd !important;
+    border-radius: 6px !important;
     break-inside: avoid;
-  }
-  .sacred-frame::after {
-    display: none !important;
   }
   .print-full {
     max-width: 100% !important;

@@ -12,15 +12,15 @@ import { useToast } from "@/hooks/useToast";
 import { extractErrorMessage } from "@/lib/media";
 
 export function EnquiryForm({
-  defaultQueryType = "Pooja Inquiry",
+  defaultQueryType = "Pandit Consultation",
   queryOptions = [
-    "Pooja Inquiry",
-    "Muhurat Guidance",
     "Pandit Consultation",
+    "Muhurat Guidance",
+    "Pooja Inquiry",
     "Gift a Pooja",
-    "General Support",
+    "Custom Anushthan",
   ],
-  submitLabel = "Send Message",
+  submitLabel = "Request Consultation",
 }) {
   const { user } = useAuth();
   const toast = useToast();
@@ -46,10 +46,10 @@ export function EnquiryForm({
           res?.message ||
           "Thank you for reaching out. Our coordinator will contact you shortly.";
         setServerSuccess(msg);
-        toast.success("Enquiry submitted successfully.");
+        toast.success("Consultation request submitted.");
         resetForm();
       } catch (err) {
-        const msg = extractErrorMessage(err, "Failed to submit enquiry.");
+        const msg = extractErrorMessage(err, "Failed to submit request.");
         setServerError(msg);
         toast.error(msg);
       } finally {
@@ -62,8 +62,18 @@ export function EnquiryForm({
     <form
       onSubmit={formik.handleSubmit}
       noValidate
-      className="sacred-frame space-y-5 rounded-sm p-7 sm:p-9"
+      className="hairline-panel space-y-5 p-6 sm:p-9"
     >
+      <div className="border-b border-rule pb-4">
+        <h2 className="font-display text-2xl font-semibold text-brown sm:text-3xl">
+          Request a consultation
+        </h2>
+        <p className="mt-1 text-sm text-ink-muted">
+          Share your occasion and preferred dates — our coordinator will reach
+          out promptly.
+        </p>
+      </div>
+
       <AlertBanner type="error" message={serverError} />
       <AlertBanner type="success" message={serverSuccess} />
 
@@ -114,7 +124,7 @@ export function EnquiryForm({
         <div>
           <label
             htmlFor="queryType"
-            className="mb-1.5 block text-xs font-medium tracking-[0.08em] text-brown uppercase"
+            className="mb-1.5 block text-xs font-semibold text-brown"
           >
             Subject <span className="text-saffron">*</span>
           </label>
@@ -124,7 +134,7 @@ export function EnquiryForm({
             value={formik.values.queryType}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            className="w-full rounded-sm border border-gold/40 bg-ivory px-3.5 py-2.5 text-sm text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-rule bg-white px-3.5 py-2.5 text-sm text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none"
           >
             {queryOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -138,7 +148,7 @@ export function EnquiryForm({
       <div>
         <label
           htmlFor="message"
-          className="mb-1.5 block text-xs font-medium tracking-[0.08em] text-brown uppercase"
+          className="mb-1.5 block text-xs font-semibold text-brown"
         >
           Message <span className="text-saffron">*</span>
         </label>
@@ -150,14 +160,14 @@ export function EnquiryForm({
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           placeholder="Share your ceremony occasion, preferred dates, city, or questions…"
-          className={`w-full rounded-sm border bg-ivory px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/55 focus:outline-none ${
+          className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/65 focus:outline-none ${
             formik.touched.message && formik.errors.message
               ? "border-kumkum focus:ring-2 focus:ring-kumkum/15"
-              : "border-gold/40 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
+              : "border-rule hover:border-brown/35 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
           }`}
         />
         {formik.touched.message && formik.errors.message && (
-          <p role="alert" className="mt-1.5 text-xs text-kumkum">
+          <p role="alert" className="mt-1.5 text-xs font-medium text-kumkum">
             {formik.errors.message}
           </p>
         )}

@@ -15,7 +15,6 @@ export default function MyProfilePage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Account"
           title="My Profile"
           subtitle="Keep your contact details current for smooth ceremony coordination."
         />

@@ -60,8 +60,8 @@ export function LocationSearchInput({ value, onSelect, compact = false }) {
     <div ref={containerRef} className="relative w-full">
       <div className="relative">
         <MapPin
-          className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-saffron"
-          strokeWidth={1.7}
+          className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-saffron"
+          strokeWidth={2}
         />
         <input
           type="text"
@@ -73,27 +73,27 @@ export function LocationSearchInput({ value, onSelect, compact = false }) {
           }}
           placeholder="Search city (e.g. Varanasi, Jaipur)"
           aria-label="Search city for Panchang"
-          className={`w-full rounded-sm border border-gold/45 bg-ivory pl-9 pr-8 text-sm text-brown placeholder:text-ink-muted/60 focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none ${
-            compact ? "py-2" : "py-2.5"
+          className={`w-full rounded-lg border border-rule bg-white pr-9 pl-10 text-sm font-medium text-brown placeholder:text-ink-muted/65 focus:border-saffron focus:ring-2 focus:ring-saffron/20 focus:outline-none ${
+            compact ? "min-h-[46px] py-2.5" : "min-h-[44px] py-2.5"
           }`}
         />
         <Search
           className={`pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 ${
-            searching ? "animate-pulse text-saffron" : "text-ink-muted/60"
+            searching ? "animate-pulse text-saffron" : "text-ink-muted/65"
           }`}
-          strokeWidth={1.7}
+          strokeWidth={1.9}
         />
       </div>
 
       {open && (
-        <div className="absolute z-30 mt-1.5 max-h-60 w-full overflow-y-auto rounded-sm border border-gold/45 bg-ivory py-1 shadow-[var(--shadow-sacred)]">
+        <div className="absolute z-30 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-rule bg-white py-1.5 shadow-[var(--shadow-popover)]">
           {suggestions.length > 0 ? (
             suggestions.map((loc, idx) => (
               <button
                 key={`${loc.city}-${loc.latitude}-${idx}`}
                 type="button"
                 onClick={() => handleChoose(loc)}
-                className="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-sm text-brown transition-colors hover:bg-parchment/70"
+                className="flex min-h-[40px] w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-sm text-brown transition-colors hover:bg-parchment"
               >
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-saffron" />
                 <span className="truncate">{loc.label || loc.city}</span>
@@ -101,17 +101,17 @@ export function LocationSearchInput({ value, onSelect, compact = false }) {
             ))
           ) : (
             <>
-              <p className="px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
-                Quick Select
+              <p className="px-3.5 py-1.5 text-[11px] font-semibold text-ink-muted">
+                Popular cities
               </p>
               {PANCHANG_CITIES.map((loc) => (
                 <button
                   key={loc.city}
                   type="button"
                   onClick={() => handleChoose(loc)}
-                  className="flex w-full cursor-pointer items-center justify-between px-3.5 py-2 text-left text-sm text-brown transition-colors hover:bg-parchment/70"
+                  className="flex min-h-[40px] w-full cursor-pointer items-center justify-between px-3.5 py-2 text-left text-sm text-brown transition-colors hover:bg-parchment"
                 >
-                  <span>{loc.city}</span>
+                  <span className="font-medium">{loc.city}</span>
                   <span className="text-xs text-ink-muted">{loc.state}</span>
                 </button>
               ))}

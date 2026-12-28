@@ -53,7 +53,7 @@ export function ChangePasswordClient() {
   if (loading) {
     return (
       <Container className="py-16">
-        <div className="mx-auto h-64 max-w-md animate-pulse rounded-sm bg-parchment" />
+        <div className="mx-auto h-64 max-w-md animate-pulse rounded-xl bg-parchment" />
       </Container>
     );
   }
@@ -61,7 +61,7 @@ export function ChangePasswordClient() {
   if (!isAuthenticated && !serverSuccess) {
     return (
       <Container className="py-20 text-center">
-        <div className="sacred-frame mx-auto max-w-md rounded-sm p-9">
+        <div className="hairline-panel mx-auto max-w-md p-9">
           <h2 className="font-display text-2xl font-semibold text-brown">
             Please sign in
           </h2>
@@ -70,7 +70,7 @@ export function ChangePasswordClient() {
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex rounded-sm bg-saffron px-6 py-2.5 text-xs font-semibold tracking-[0.1em] text-cream uppercase"
+            className="mt-6 inline-flex min-h-[44px] items-center rounded-lg bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
           >
             Sign In
           </Link>
@@ -80,12 +80,12 @@ export function ChangePasswordClient() {
   }
 
   return (
-    <section className="py-14 sm:py-18">
+    <section className="bg-cream py-14 sm:py-18">
       <Container className="max-w-lg">
         <form
           onSubmit={formik.handleSubmit}
           noValidate
-          className="sacred-frame space-y-5 rounded-sm p-7 sm:p-9"
+          className="hairline-panel space-y-5 p-7 sm:p-9"
         >
           <AlertBanner type="error" message={serverError} />
           <AlertBanner type="success" message={serverSuccess} />
@@ -122,7 +122,7 @@ export function ChangePasswordClient() {
           />
 
           <Button type="submit" size="lg" fullWidth loading={formik.isSubmitting}>
-            Update Password
+            Update password
           </Button>
         </form>
       </Container>

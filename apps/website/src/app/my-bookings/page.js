@@ -15,7 +15,6 @@ export default function MyBookingsPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Account"
           title="My Bookings"
           subtitle="Follow the status of every ceremony reserved with your PoojaDekho account."
         />

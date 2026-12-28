@@ -12,7 +12,6 @@ export const metadata = {
 export default function RegisterPage() {
   return (
     <AuthShell
-      eyebrow="Shubh Aarambh"
       title="Create Account"
       subtitle="Join PoojaDekho to arrange auspicious rituals, preserve samagri guides, and stay connected with tradition."
       footer={
@@ -20,7 +19,7 @@ export default function RegisterPage() {
           Already have an account?{" "}
           <Link
             href="/login"
-            className="sacred-focus rounded-sm font-medium text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
+            className="sacred-focus rounded font-semibold text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
           >
             Sign in here
           </Link>

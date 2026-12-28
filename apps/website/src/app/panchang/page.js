@@ -16,7 +16,6 @@ export default function PanchangPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Vedic Almanac"
           title="Dainik Panchang"
           subtitle="Explore auspicious muhurats, planetary transitions, and Choghadiya in English or Hindi for any date and location."
         />

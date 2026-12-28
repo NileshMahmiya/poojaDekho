@@ -1,24 +1,24 @@
 import React from "react";
 import {
-  Cormorant_Garamond,
-  DM_Sans,
+  Fraunces,
+  Plus_Jakarta_Sans,
   Noto_Serif_Devanagari,
 } from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/components/layout/Providers";
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
+      className={`${fraunces.variable} ${jakarta.variable} ${notoDevanagari.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-cream font-sans text-brown antialiased">
         <Providers>{children}</Providers>

@@ -16,7 +16,6 @@ export default function TrackBookingPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          eyebrow="Booking Status"
           title="Track Your Pooja"
           subtitle="Enter the Booking ID sent to your confirmation email to view real-time status without signing in."
         />

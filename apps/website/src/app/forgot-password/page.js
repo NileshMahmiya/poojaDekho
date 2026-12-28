@@ -12,7 +12,6 @@ export const metadata = {
 export default function ForgotPasswordPage() {
   return (
     <AuthShell
-      eyebrow="Account Recovery"
       title="Forgot Password"
       subtitle="Enter your registered email address to receive a secure 6-digit verification code."
       footer={
@@ -20,7 +19,7 @@ export default function ForgotPasswordPage() {
           Remembered your password?{" "}
           <Link
             href="/login"
-            className="sacred-focus rounded-sm font-medium text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
+            className="sacred-focus rounded font-semibold text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
           >
             Back to Sign In
           </Link>

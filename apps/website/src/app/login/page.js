@@ -12,7 +12,6 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <AuthShell
-      eyebrow="Swagatam"
       title="Welcome Back"
       subtitle="Sign in to access your sacred bookings, saved addresses, and devotional offerings."
       footer={
@@ -20,7 +19,7 @@ export default function LoginPage() {
           New to PoojaDekho?{" "}
           <Link
             href="/register"
-            className="sacred-focus rounded-sm font-medium text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
+            className="sacred-focus rounded font-semibold text-saffron underline-offset-4 hover:text-saffron-deep hover:underline"
           >
             Create an account
           </Link>
