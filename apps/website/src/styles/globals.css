@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core PoojaDekho Devotional Palette */
+  --color-cream: #fff8e9;
+  --color-ivory: #fffdf7;
+  --color-parchment: #f8eed8;
+  --color-parchment-deep: #efe0bf;
+  --color-saffron: #c46a24;
+  --color-saffron-deep: #9e4f14;
+  --color-saffron-soft: #f5e2cf;
+  --color-gold: #b58a3b;
+  --color-gold-light: #d7b670;
+  --color-brown: #472d22;
+  --color-brown-deep: #2e1b13;
+  --color-ink: #5a3e31;
+  --color-ink-muted: #7c5e4e;
+  --color-sacred-green: #2f6b48;
+  --color-sacred-green-bg: #eef5f0;
+  --color-kumkum: #9b2c2c;
+  --color-kumkum-bg: #f9eded;
+
+  /* Typography */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Warm editorial shadows (restrained, never neon/heavy) */
+  --shadow-sacred: 0 12px 32px -12px rgba(71, 45, 34, 0.14);
+  --shadow-card: 0 4px 18px -6px rgba(71, 45, 34, 0.08);
+  --shadow-btn: 0 6px 16px -6px rgba(196, 106, 36, 0.45);
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #fff8e9;
+  --surface-card: #fffdf7;
+  --surface-parchment: #f8eed8;
+  --border-gold-subtle: rgba(181, 138, 59, 0.28);
+  --border-gold-strong: rgba(181, 138, 59, 0.58);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: #472d22;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* Subtle warm handmade-paper feel without external assets */
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(181, 138, 59, 0.07), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(196, 106, 36, 0.06), transparent 44%);
+}
+
+::selection {
+  background-color: #c46a24;
+  color: #fff8e9;
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle traditional temple double-frame border */
+.sacred-frame {
+  position: relative;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-gold-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.sacred-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(181, 138, 59, 0.16);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Subtle jaali diamond lattice background for quiet devotional bands */
+.jaali-surface {
+  background-color: #f8eed8;
+  background-image:
+    linear-gradient(45deg, rgba(181, 138, 59, 0.065) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(181, 138, 59, 0.065) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(181, 138, 59, 0.065) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(181, 138, 59, 0.065) 75%);
+  background-size: 36px 36px;
+  background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+}
+
+/* Temple-arch top framing */
+.temple-arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+/* Refined focus ring matching antique gold/saffron */
+.sacred-focus:focus-visible {
+  outline: 2px solid #b58a3b;
+  outline-offset: 2px;
+}
+
+/* Gentle reveal animation (respects reduced motion) */
+@keyframes sacredFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sacred-in {
+  animation: sacredFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sacred-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

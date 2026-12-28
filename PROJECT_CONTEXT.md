@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-28
-- **Current Phase:** Phase 3B Completed (Backend security, HttpOnly cookie auth, hardened reset flow, RBAC lockdown, bug fixes)
-- **Next Task:** **Phase 4 — Next.js Public Website Foundation (`apps/website`, JavaScript)**
+- **Current Phase:** Phase 4 Completed (Next.js `apps/website` foundation & heritage devotional design system)
+- **Next Task:** **Phase 5 — Homepage Development (`apps/website` live-API `/` page)**
 
 ---
 
@@ -28,7 +28,7 @@ Simple zero-overhead monorepo (independent `package.json` per app, no Turborepo/
 
 | Layer | Technology |
 |---|---|
-| Public Website (`apps/website`) | Next.js (App Router, **JavaScript**), Tailwind CSS, Formik, Yup, Axios *(planned — Phase 4)* |
+| Public Website (`apps/website`) | Next.js `15.5` (App Router, **JavaScript**), React `19`, Tailwind CSS `4`, Formik, Yup, Axios, `lucide-react` |
 | Admin Panel (`apps/admin`) | React `19.2.8`, Vite `8.2.0`, `react-router-dom ^7.18.2`, Axios `^1.19.0`, `html2pdf.js ^0.14.0`, ESLint `10.8` |
 | Backend API (`apps/api`) | Node.js (ESM), Express `^5.2.1`, Mongoose `^9.9.1`, `bcrypt ^6`, `jsonwebtoken ^9`, `multer ^2.2`, `nodemailer ^9`, `@ishubhamx/panchangam-js ^3`, `astronomy-engine ^2.1` |
 | Database | MongoDB Atlas (configured via `MONGO_URI` in gitignored `apps/api/.env`) |
@@ -87,12 +87,12 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 2:** Architecture, auth strategy, and roadmap finalized & approved.
 - **Phase 3:** Git initialized, monorepo restructured (`apps/api`, `apps/admin`, `apps/website`, `packages/shared`), unused files removed, `.gitignore`/`.env.example`/`LICENSE` added, full documentation baseline created.
 - **Phase 3B:** Backend security & auth overhaul completed — `MONGO_URI` env connection, CORS allowlist with `credentials: true`, HttpOnly cookie auth (`accessToken` + rotated `refreshToken`), `GET /auth/me`, `POST /auth/logout`, `POST /auth/refresh-token`, signed short-lived `resetToken` + `crypto.randomInt` 6-digit OTP + 5-attempt lockout, RBAC lockdown (`403 Forbidden`) across all admin reads & catalog mutations, `userType` privilege-escalation fix, `PUT /user/update-me`, Linux `User.model.js` import fixes, `userAddress` stray `r`/param fix + `PATCH /set-default/:addressId`, `createBook` `bookCoverImage` fix, `bookedPooja` `.title` + unique `PD-*` bookingID fix, `myBookings` query fix, `traceBooking` PII redaction, HTML escaping, passwordless `createAccount` email, global error handler, `200 []` empty lists, and 13 passing `node:test` unit tests.
+- **Phase 4:** Scaffolded `apps/website` (Next.js 15 App Router, JavaScript) with cohesive Hindu editorial design system (`#FFF8E9`, `#C46A24`, `#B58A3B`, `#472D22`), `Cormorant Garamond` + `DM Sans`, bespoke devotional photograph (`public/images/sacred-diya.jpg`), geometric diya/lotus/mandala SVG marks, jaali & double-hairline temple frames, reusable UI primitives (`Button`, `FormInput`, `PasswordInput`, `AlertBanner`, `Spinner`, `Container`), `ToastContext`, `AuthContext`, Axios client with `withCredentials: true` + single-flight refresh interceptor, `auth.service.js`, `pooja.service.js`, Yup `auth.schema.js`, `SiteHeader`, `SiteFooter`, `AuthShell`, themed foundation `/` and `404` page. `next build` verified cleanly (3.1s).
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).
 
 ## 9. Pending Features (Upcoming Phases)
-- **Phase 4:** Next.js `apps/website` foundation (JS, App Router, Tailwind CSS, Formik, Yup, design tokens, reusable UI components).
 - **Phase 5:** Premium devotional Homepage (`/`).
 - **Phase 6:** Login (`/login` with Remember Me) & Registration (`/register`, no Remember Me).
 - **Phase 7:** Forgot Password (`/forgot-password`) & Reset Password (`/reset-password`).

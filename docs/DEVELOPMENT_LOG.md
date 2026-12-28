@@ -27,3 +27,12 @@
 - Fixed confirmed bugs: `User.model.js` import casing, `user.controller.js` privilege escalation + passwordless `createAccount.email.js` + `PUT /user/update-me`, `userAddress.controller.js` stray `r` + param mismatch + `PATCH /set-default/:addressId`, `book.controller.js` `bookCoverImage` save, `bookedPooja.controller.js` `.title`/CSPRNG `bookingID`/double populate/`console.group`, `myBookings.controller.js`, `traceBooking.controller.js` PII redaction, `contact-us.controller.js` HTML escaping & pagination, and `200 []` empty lists.
 - Added `apps/api/tests/security-auth.test.js` (`node --test`).
 - **Next:** Phase 4 — Next.js Public Website Foundation (`apps/website`, JavaScript).
+
+## 2026-12-28 — Phase 4: Next.js Public Website Foundation (`apps/website`)
+- Pushed baseline & Phase 3B commits to `https://github.com/NileshMahmiya/poojaDekho.git`.
+- Scaffolded `apps/website` with Next.js 15.5 (App Router, JavaScript), React 19, Tailwind CSS v4, Axios, Formik, Yup, and `lucide-react`.
+- Crafted cohesive heritage Hindu-inspired design system in `src/styles/globals.css`: Cream `#FFF8E9`, Saffron `#C46A24`, Antique Gold `#B58A3B`, Sandalwood Brown `#472D22`, `Cormorant Garamond` + `DM Sans`, temple double-hairline frames, jaali lattice bands, arch framing, and `prefers-reduced-motion` support.
+- Generated bespoke editorial devotional photograph (`public/images/sacred-diya.jpg`) and crafted custom geometric diya/lotus/mandala SVG marks in `src/components/ui/BrandMark.jsx`.
+- Added `src/services/apiClient.js` (`withCredentials: true` + single-flight `/auth/refresh-token` retry), `auth.service.js`, `pooja.service.js`, `auth.schema.js` (Yup), `AuthContext`, `ToastContext`, reusable UI primitives (`Button`, `FormInput`, `PasswordInput`, `AlertBanner`, `Spinner`, `Container`), shared layouts (`SiteHeader`, `SiteFooter`, `AuthShell`), foundation `/` and themed `not-found.js`.
+- Verified `npm run build` compiled cleanly in 3.1s (139 kB First Load JS on `/`).
+- **Next:** Phase 5 — Homepage Development (`/` wired to live pooja & mantra APIs).
