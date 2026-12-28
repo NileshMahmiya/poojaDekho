@@ -34,5 +34,7 @@ All notable changes to PoojaDekho are documented in this file.
 - Moved `frontend/vite-project/` → `apps/admin/` (preserving existing React + Vite app).
 
 ### Removed
+- Removed backend modules for `book`, `bookCategory`, `samagri-item`, `quantity-type`, `samagriList`, and `upload.middleware.js` (16 files) from `apps/api` (local gitignored `uploads/` untouched).
+- Standardized all 7 remaining Mongoose models (`User`, `PoojaCategory`, `PoojaDetails`, `BookedPooja`, `UserAddress`, `ContactUs`, `DailyMantra`) and all remaining controllers with `apiResponse.js`, `asyncHandler.js`, ReDoS-safe `escapeRegex`, bounded pagination, `ObjectId` checks, `select: false` secrets, indexes, and explicit `createdBy: "self" | "admin"` + `createdByAdmin` tracking on `User`. Test suite expanded to 38/38 passing.
 - Removed unused duplicate `apps/admin/src/index.css` (contained debug override).
 - Removed stray empty `frontend/package-lock.json` and empty `frontend/` directory.

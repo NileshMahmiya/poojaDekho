@@ -1,259 +1,148 @@
-
 import DailyMantra from "../models/daily.mantra.model.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import {
+  buildPaginationMeta,
+  cleanString,
+  escapeRegex,
+  isValidObjectId,
+  parsePagination,
+  sendError,
+  sendSuccess,
+} from "../utils/apiResponse.js";
 
-export const createDailyMantra = async (req, res) => {
-  try {
-    const { mantra } = req.body;
+export const createDailyMantra = asyncHandler(async (req, res) => {
+  const { mantra } = req.body || {};
 
-    if (Array.isArray(mantra)) {
-      if (mantra.length === 0) {
-        return res.status(400).json({
-          message: "Mantra array cannot be empty",
-        });
-      }
+  if (Array.isArray(mantra)) {
+    const mantras = mantra
+      .map((item) => ({ mantra: cleanString(item) }))
+      .filter((item) => item.mantra.length >= 3);
 
-      const mantras = mantra
-        .map((item) => ({
-          mantra: item.trim(),
-        }))
-        .filter((item) => item.mantra);
-
-      if (mantras.length === 0) {
-        return res.status(400).json({
-          message: "No valid mantras found",
-        });
-      }
-
-      const createdMantras = await DailyMantra.insertMany(mantras);
-
-      return res.status(201).json({
-        message: "Mantras Created Successfully",
-        totalCreated: createdMantras.length,
-        mantras: createdMantras,
-      });
+    if (mantras.length === 0) {
+      return sendError(res, 400, "Please provide at least one valid mantra");
     }
 
-    if (!mantra || !mantra.trim()) {
-      return res.status(400).json({
-        message: "Mantra is required",
-      });
-    }
-
-    const dailyMantra = await DailyMantra.create({
-      mantra: mantra.trim(),
-    });
-
-    return res.status(201).json({
-      message: "Daily Mantra Created Successfully",
-      dailyMantra,
-    });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something went wrong while creating mantra",
+    const createdMantras = await DailyMantra.insertMany(mantras);
+    return sendSuccess(res, 201, "Mantras created successfully", {
+      totalCreated: createdMantras.length,
+      mantras: createdMantras,
     });
   }
-};
 
-export const fetchAllDailyMantras = async (req, res) => {
-  try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const search = req.query.search?.trim() || "";
+  const cleaned = cleanString(mantra);
+  if (cleaned.length < 3) {
+    return sendError(res, 400, "Mantra must be at least 3 characters long");
+  }
 
-    if (page < 1) {
-      return res.status(400).json({
-        message: "Page must be greater than 0",
-      });
-    }
+  const dailyMantra = await DailyMantra.create({ mantra: cleaned });
+  return sendSuccess(res, 201, "Daily mantra created successfully", {
+    dailyMantra,
+  });
+});
 
-    if (limit < 1) {
-      return res.status(400).json({
-        message: "Limit must be greater than 0",
-      });
-    }
+export const fetchAllDailyMantras = asyncHandler(async (req, res) => {
+  const paging = parsePagination(req.query, 10, 100);
+  if (paging.error) return sendError(res, 400, paging.error);
 
-    const skip = (page - 1) * limit;
+  const search = cleanString(req.query.search);
+  const query = search
+    ? { mantra: { $regex: escapeRegex(search), $options: "i" } }
+    : {};
 
-    const query = {};
-
-    if (search) {
-      query.mantra = {
-        $regex: search,
-        $options: "i",
-      };
-    }
-
-    const totalMantras =
-      await DailyMantra.countDocuments(query);
-
-    const totalPages = Math.ceil(
-      totalMantras / limit
-    );
-
-    const mantras = await DailyMantra.find(query)
+  const [totalMantras, mantras] = await Promise.all([
+    DailyMantra.countDocuments(query),
+    DailyMantra.find(query)
       .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit);
+      .skip(paging.skip)
+      .limit(paging.limit),
+  ]);
 
-    return res.status(200).json({
-      success: true,
-      message:
-        mantras.length === 0
-          ? search
-            ? "No Mantras Found For This Search"
-            : "No Mantras Found"
-          : "All Daily Mantras Fetched Successfully",
+  return sendSuccess(
+    res,
+    200,
+    mantras.length === 0
+      ? search
+        ? "No mantras found for this search"
+        : "No mantras found"
+      : "All daily mantras fetched successfully",
+    {
       mantras,
-      pagination: {
-        currentPage: page,
-        limit,
-        totalMantras,
-        totalPages,
-      },
+      pagination: buildPaginationMeta({
+        page: paging.page,
+        limit: paging.limit,
+        totalItems: totalMantras,
+        totalKey: "totalMantras",
+      }),
       search,
-    });
-  } catch (err) {
-    console.log(err);
+    }
+  );
+});
 
-    return res.status(500).json({
-      message: "Something went wrong while fetching mantras",
-    });
+export const fetchSingleDailyMantra = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid mantra ID");
   }
-};
 
-
-export const fetchSingleDailyMantra = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const mantra = await DailyMantra.findById(id);
-
-    if (!mantra) {
-      return res.status(404).json({
-        message: "Mantra Not Found",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Mantra Fetched Successfully",
-      mantra,
-    });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something went wrong while fetching mantra",
-    });
+  const mantra = await DailyMantra.findById(id);
+  if (!mantra) {
+    return sendError(res, 404, "Mantra not found");
   }
-};
 
+  return sendSuccess(res, 200, "Mantra fetched successfully", { mantra });
+});
 
-export const updateDailyMantra = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { mantra } = req.body;
-
-    if (!mantra || !mantra.trim()) {
-      return res.status(400).json({
-        message: "Mantra is required",
-      });
-    }
-
-    const dailyMantra =
-      await DailyMantra.findById(id);
-
-    if (!dailyMantra) {
-      return res.status(404).json({
-        message: "Mantra Not Found",
-      });
-    }
-
-    const existingMantra =
-      await DailyMantra.findOne({
-        mantra: mantra.trim(),
-        _id: { $ne: id },
-      });
-
-    if (existingMantra) {
-      return res.status(400).json({
-        message: "Mantra already exists",
-      });
-    }
-
-    dailyMantra.mantra = mantra.trim();
-
-    await dailyMantra.save();
-
-    return res.status(200).json({
-      message: "Mantra Updated Successfully",
-      dailyMantra,
-    });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something went wrong while updating mantra",
-    });
+export const updateDailyMantra = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid mantra ID");
   }
-};
 
-
-export const deleteDailyMantra = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const dailyMantra =
-      await DailyMantra.findById(id);
-
-    if (!dailyMantra) {
-      return res.status(404).json({
-        message: "Mantra Not Found",
-      });
-    }
-
-    await DailyMantra.findByIdAndDelete(id);
-
-    return res.status(200).json({
-      message: "Mantra Deleted Successfully",
-    });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something went wrong while deleting mantra",
-    });
+  const cleaned = cleanString(req.body?.mantra);
+  if (cleaned.length < 3) {
+    return sendError(res, 400, "Mantra must be at least 3 characters long");
   }
-};
 
-
-export const fetchRandomDailyMantra = async (req, res) => {
-  try {
-    const result = await DailyMantra.aggregate([
-      {
-        $sample: {
-          size: 1,
-        },
-      },
-    ]);
-
-    if (!result || result.length === 0) {
-      return res.status(404).json({
-        message: "No Mantra Found",
-        mantra: null,
-      });
-    }
-
-    return res.status(200).json({
-      message: "Random Mantra Fetched Successfully",
-      mantra: result[0],
-    });
-  } catch (err) {
-    console.log("Random Mantra Error:", err);
-
-    return res.status(500).json({
-      message: "Something went wrong while fetching random mantra",
-    });
+  const dailyMantra = await DailyMantra.findById(id);
+  if (!dailyMantra) {
+    return sendError(res, 404, "Mantra not found");
   }
-};
+
+  const existing = await DailyMantra.findOne({
+    mantra: cleaned,
+    _id: { $ne: id },
+  });
+  if (existing) {
+    return sendError(res, 409, "Mantra already exists");
+  }
+
+  dailyMantra.mantra = cleaned;
+  await dailyMantra.save();
+
+  return sendSuccess(res, 200, "Mantra updated successfully", { dailyMantra });
+});
+
+export const deleteDailyMantra = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid mantra ID");
+  }
+
+  const deleted = await DailyMantra.findByIdAndDelete(id);
+  if (!deleted) {
+    return sendError(res, 404, "Mantra not found");
+  }
+
+  return sendSuccess(res, 200, "Mantra deleted successfully");
+});
+
+export const fetchRandomDailyMantra = asyncHandler(async (_req, res) => {
+  const result = await DailyMantra.aggregate([{ $sample: { size: 1 } }]);
+  if (!result || result.length === 0) {
+    return sendSuccess(res, 200, "No mantra found", { mantra: null });
+  }
+
+  return sendSuccess(res, 200, "Random mantra fetched successfully", {
+    mantra: result[0],
+  });
+});

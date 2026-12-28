@@ -1,226 +1,152 @@
 import PoojaCategory from "../models/poojaCategory.model.js";
+import PoojaDetails from "../models/pooja.model.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import {
+  buildPaginationMeta,
+  cleanString,
+  escapeRegex,
+  isValidObjectId,
+  parsePagination,
+  sendError,
+  sendSuccess,
+} from "../utils/apiResponse.js";
 
+export const createPoojaCategory = asyncHandler(async (req, res) => {
+  const categoryName = cleanString(req.body?.categoryName);
+  const description = cleanString(req.body?.description);
 
-
-
- 
-export const createPoojaCategory = async (req, res) => {
-  try {
-    const { categoryName, description } = req.body;
-
- 
-    if (!categoryName) {
-      return res.status(400).json({
-        message: "Category name is required",
-      });
-    }
-
-    const existingCategory = await PoojaCategory.findOne({
-      categoryName: categoryName.trim(),
-    });
-
-    if (existingCategory) {
-      return res.status(400).json({
-        message: "Category already exists",
-      });
-    }
-
-    const createCategory = await PoojaCategory.create({
-      categoryName: categoryName.trim(),
-      description,
-    });
-
-    return res.status(201).json({
-      message: "Category created successfully",
-      data: createCategory,
-    });
-  } catch (err) {
-    console.error("Create Pooja Category Error:", err);
-
-    return res.status(500).json({
-      message: "Something went wrong while creating category",
-      error: err.message,
-    });
+  if (!categoryName || !description) {
+    return sendError(res, 400, "Category name and description are required");
   }
-};
 
+  const existingCategory = await PoojaCategory.findOne({ categoryName });
+  if (existingCategory) {
+    return sendError(res, 409, "Category already exists");
+  }
 
+  const category = await PoojaCategory.create({ categoryName, description });
 
+  return sendSuccess(res, 201, "Category created successfully", {
+    data: category,
+    category,
+  });
+});
 
+export const fetchAllPoojaCategory = asyncHandler(async (req, res) => {
+  const paging = parsePagination(req.query, 10, 100);
+  if (paging.error) return sendError(res, 400, paging.error);
 
+  const search = cleanString(req.query.search);
+  const query = search
+    ? { categoryName: { $regex: escapeRegex(search), $options: "i" } }
+    : {};
 
-export const fetchAllPoojaCategory = async (req, res) => {
-  try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const search = req.query.search?.trim() || "";
+  const [totalPoojaCategory, categories] = await Promise.all([
+    PoojaCategory.countDocuments(query),
+    PoojaCategory.find(query)
+      .sort({ createdAt: -1 })
+      .skip(paging.skip)
+      .limit(paging.limit),
+  ]);
 
-    if (page < 1) {
-      return res.status(400).json({
-        message: "Page must be greater than 0",
-      });
-    }
-
-    if (limit < 1) {
-      return res.status(400).json({
-        message: "Limit must be greater than 0",
-      });
-    }
-
-    const skip = (page - 1) * limit;
-
-    const query = {};
-
-    if (search) {
-      query.categoryName = {
-        $regex: search,
-        $options: "i",
-      };
-    }
-
-    const totalPoojaCategory =
-      await PoojaCategory.countDocuments(query);
-
-    const totalPages = Math.ceil(
-      totalPoojaCategory / limit
-    );
-
-    const categories = await PoojaCategory.find(query)
-      .skip(skip)
-      .limit(limit)
-      .sort({ createdAt: -1 });
-
-    return res.status(200).json({
-      success: true,
-      message:
-        categories.length === 0
-          ? search
-            ? "No Category Found For This Search"
-            : "No Category Found"
-          : "All Categories Fetched Successfully",
+  return sendSuccess(
+    res,
+    200,
+    categories.length === 0
+      ? search
+        ? "No categories found for this search"
+        : "No categories found"
+      : "All categories fetched successfully",
+    {
       categories,
-      pagination: {
-        currentPage: page,
-        limit: limit,
-        totalPoojaCategory: totalPoojaCategory,
-        totalPages: totalPages,
-      },
+      pagination: buildPaginationMeta({
+        page: paging.page,
+        limit: paging.limit,
+        totalItems: totalPoojaCategory,
+        totalKey: "totalPoojaCategory",
+      }),
       search,
-    });
-  } catch (err) {
-    console.error(err);
+    }
+  );
+});
 
-    return res.status(500).json({
-      message:
-        "Something Went Wrong While Fetching Categories",
-    });
+export const fetchSinglePoojaCategory = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid category ID");
   }
-};
 
-
-
-
-export const fetchSinglePoojaCategory = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const category = await PoojaCategory.findById(id);
-
-    if (!category) {
-      return res.status(404).json({
-        message: "Pooja Category Not Found",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Pooja Category Fetched Successfully",
-      category,
-    });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something Went Wrong While Fetching Pooja Category",
-    });
+  const category = await PoojaCategory.findById(id);
+  if (!category) {
+    return sendError(res, 404, "Pooja category not found");
   }
-};
 
+  return sendSuccess(res, 200, "Pooja category fetched successfully", {
+    category,
+  });
+});
 
-export const updatePoojaCategory = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { categoryName, description } = req.body;
-
-    const category = await PoojaCategory.findById(id);
-
-    if (!category) {
-      return res.status(404).json({
-        message: "Pooja Category Not Found",
-      });
-    }
-
-
-    if (categoryName) {
-      const existingCategory = await PoojaCategory.findOne({
-        categoryName: categoryName.trim(),
-        _id: { $ne: id },
-      });
-
-      if (existingCategory) {
-        return res.status(400).json({
-          message: "Category Already Exists",
-        });
-      }
-
-      category.categoryName = categoryName.trim();
-    }
-
-    if (description !== undefined) {
-      category.description = description;
-    }
-
-    await category.save();
-
-    return res.status(200).json({
-      message: "Pooja Category Updated Successfully",
-      category,
-    });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something Went Wrong While Updating Pooja Category",
-    });
+export const updatePoojaCategory = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid category ID");
   }
-};
 
+  const category = await PoojaCategory.findById(id);
+  if (!category) {
+    return sendError(res, 404, "Pooja category not found");
+  }
 
-
-
-export const deletePoojaCategory = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const category = await PoojaCategory.findById(id);
-
-    if (!category) {
-      return res.status(404).json({
-        message: "Pooja Category Not Found",
-      });
+  if (req.body?.categoryName !== undefined) {
+    const categoryName = cleanString(req.body.categoryName);
+    if (!categoryName) {
+      return sendError(res, 400, "Category name cannot be empty");
     }
 
-    await PoojaCategory.findByIdAndDelete(id);
-
-    return res.status(200).json({
-      message: "Pooja Category Deleted Successfully",
+    const existing = await PoojaCategory.findOne({
+      categoryName,
+      _id: { $ne: id },
     });
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Something Went Wrong While Deleting Pooja Category",
-    });
+    if (existing) {
+      return sendError(res, 409, "Category already exists");
+    }
+    category.categoryName = categoryName;
   }
-};
 
+  if (req.body?.description !== undefined) {
+    const description = cleanString(req.body.description);
+    if (!description) {
+      return sendError(res, 400, "Description cannot be empty");
+    }
+    category.description = description;
+  }
 
+  await category.save();
+
+  return sendSuccess(res, 200, "Pooja category updated successfully", {
+    category,
+  });
+});
+
+export const deletePoojaCategory = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid category ID");
+  }
+
+  const linkedCount = await PoojaDetails.countDocuments({ poojaCategory: id });
+  if (linkedCount > 0) {
+    return sendError(
+      res,
+      409,
+      `Cannot delete category while ${linkedCount} pooja(s) belong to it`
+    );
+  }
+
+  const deleted = await PoojaCategory.findByIdAndDelete(id);
+  if (!deleted) {
+    return sendError(res, 404, "Pooja category not found");
+  }
+
+  return sendSuccess(res, 200, "Pooja category deleted successfully");
+});

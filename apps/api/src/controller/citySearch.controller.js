@@ -1,49 +1,31 @@
+import asyncHandler from "../utils/asyncHandler.js";
+import { cleanString, sendError, sendSuccess } from "../utils/apiResponse.js";
 
+const citySeach = asyncHandler(async (req, res) => {
+  const query = cleanString(req.query.query);
 
-
-
-const citySeach = async (req, res)=>{
-    try {
-    const { query } = req.query;
-
-    if (!query) {
-      return res.status(400).json({
-        success: false,
-        message: "City name is required",
-      });
-    }
-
-    const url =
-      `https://api.geoapify.com/v1/geocode/autocomplete` +
-      `?text=${encodeURIComponent(query)}` +
-      `&limit=5` +
-      `&format=json` +
-      `&apiKey=${process.env.GEOAPIFY_API_KEY}`;
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("Geoapify request failed");
-    }
-
-   const data = await response.json();
-
-   const cityData = data
-    
-
-    return res.status(200).json({
-      success: true,
-      data,
-    });
-
-  } catch (error) {
-    console.error("Location search error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to search location",
-    });
+  if (!query || query.length < 2) {
+    return sendError(res, 400, "City name must be at least 2 characters");
   }
-}
 
-export default citySeach
+  if (!process.env.GEOAPIFY_API_KEY) {
+    return sendError(res, 503, "Location search service is not configured");
+  }
+
+  const url =
+    `https://api.geoapify.com/v1/geocode/autocomplete` +
+    `?text=${encodeURIComponent(query)}` +
+    `&limit=5` +
+    `&format=json` +
+    `&apiKey=${process.env.GEOAPIFY_API_KEY}`;
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    return sendError(res, 502, "Failed to reach location search provider");
+  }
+
+  const data = await response.json();
+  return sendSuccess(res, 200, "Locations fetched successfully", { data });
+});
+
+export default citySeach;

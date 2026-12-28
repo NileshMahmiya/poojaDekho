@@ -87,3 +87,12 @@
 - Remapped 866 legacy dark-maroon/neon-gold inline styles across all 24 remaining pages in `apps/admin/src/pages/`; verified zero legacy dark-maroon/neon-gold colors remain.
 - Made `isAdmin` role check case-insensitive (`userType`/`role`) in both `apps/admin` and `apps/website` `AuthContext`, highlighted prominent **Admin Panel** button in `apps/admin` `Navbar.jsx` profile menu (`/admin`), and fixed `apps/website` `SiteHeader.jsx` link to point directly to `http://localhost:5173/admin` (desktop + mobile).
 - Verified `apps/admin` `vite build` (302ms) and `apps/website` `next build` (1.83s).
+
+## 2026-12-29 — Backend Cleanup & Industry Standardization
+- Removed 16 backend files for `book`, `bookCategory`, `samagri-item`, `quantity-type`, `samagriList`, and `upload.middleware.js` (unmounted in `app.js` and removed `totalBook` from `adminHome.controller.js`). Local `uploads/` files left untouched.
+- Added `src/utils/apiResponse.js` (`sendSuccess`, `sendError`, `isValidObjectId`, `escapeRegex`, `cleanString`, `parsePagination`, `buildPaginationMeta`) and `src/utils/asyncHandler.js`.
+- Upgraded all 7 remaining Mongoose models with strict validation, indexes, `toJSON` transforms, and `select: false` on sensitive fields.
+- Upgraded `User.model.js` + `auth.controller.js` + `user.controller.js` so self-registration always creates `userType: "user"` with `createdBy: "self"`, while admin dashboard creation (`POST /user/create-user`) lets admins choose `"user"` or `"admin"` and records `createdBy: "admin"` + `createdByAdmin: req.user._id`.
+- Standardized all remaining controllers (`adminHome`, `auth`, `user`, `poojaCategory`, `poojaDetails`, `bookedPooja`, `myBookings`, `traceBooking`, `userAddress`, `contact-us`, `daily.mantra`, `citySearch`).
+- Verified syntax across all JS files and **38/38 passing tests** (579ms), including explicit `404` checks on all 5 removed route groups.
+- Updated `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `PROJECT_CONTEXT.md`, and `CHANGELOG.md`.

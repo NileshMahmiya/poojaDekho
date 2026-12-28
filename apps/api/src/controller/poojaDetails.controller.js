@@ -1,415 +1,223 @@
-
+import fs from "fs/promises";
 import PoojaDetails from "../models/pooja.model.js";
 import PoojaCategory from "../models/poojaCategory.model.js";
-import fs from "fs/promises";
+import asyncHandler from "../utils/asyncHandler.js";
+import {
+  buildPaginationMeta,
+  cleanString,
+  escapeRegex,
+  isValidObjectId,
+  parsePagination,
+  sendError,
+  sendSuccess,
+} from "../utils/apiResponse.js";
 
-
-export const createPoojaDetails = async (req, res) => {
+const safeUnlink = async (filePath) => {
+  if (!filePath) return;
   try {
-    const {
-      title,
-      poojaDescription,
-      price,
-      poojaCategory,
-    } = req.body;
-
-    if (
-      !title ||
-      !poojaDescription ||
-      !price ||
-      !poojaCategory
-    ) {
-      return res.status(400).json({
-        message:
-          "Title, description, price and pooja category are required",
-      });
-    }
-
-    const category = await PoojaCategory.findById(
-      poojaCategory
-    );
-
-    if (!category) {
-      return res.status(404).json({
-        message: "Pooja Category Not Found",
-      });
-    }
-
-    if (!req.files?.poojaThumbnail) {
-      return res.status(400).json({
-        message: "Pooja thumbnail is required",
-      });
-    }
-
-    if (
-      !req.files?.poojaPhotos ||
-      req.files.poojaPhotos.length === 0
-    ) {
-      return res.status(400).json({
-        message: "At least one pooja photo is required",
-      });
-    }
-
-    const existingPooja = await PoojaDetails.findOne({
-      title: title.trim(),
-    });
-
-    if (existingPooja) {
-      return res.status(400).json({
-        message: "Pooja with this title already exists",
-      });
-    }
-
-    const thumbnailFile =
-      req.files.poojaThumbnail[0];
-
-    const photoFiles = req.files.poojaPhotos;
-
-    const photoPaths = photoFiles.map(
-      (file) => file.path
-    );
-
-    const pooja = await PoojaDetails.create({
-      title: title.trim(),
-      poojaDescription: poojaDescription.trim(),
-      price: price.trim(),
-      poojaThumbnail: thumbnailFile.path,
-      poojaPhotos: photoPaths,
-      poojaCategory,
-    });
-
-    return res.status(201).json({
-      message: "Pooja Created Successfully",
-      pooja,
-    });
-
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message:
-        "Something went wrong while creating pooja",
-    });
+    await fs.unlink(filePath);
+  } catch {
+    // Missing file on disk should not abort DB updates
   }
 };
 
+export const createPoojaDetails = asyncHandler(async (req, res) => {
+  const title = cleanString(req.body?.title);
+  const poojaDescription = cleanString(req.body?.poojaDescription);
+  const price = cleanString(req.body?.price);
+  const poojaCategory = cleanString(req.body?.poojaCategory);
 
-
-export const fetchAllPoojaDetails = async (req, res) => {
-  try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const search = req.query.search?.trim() || "";
-    const category = req.query.category?.trim() || "";
-    
-
-    if (page < 1) {
-      return res.status(400).json({
-        message: "Page must be greater than 0",
-      });
-    }
-
-    if (limit < 1) {
-      return res.status(400).json({
-        message: "Limit must be greater than 0",
-      });
-    }
-
-    const skip = (page - 1) * limit;
-
-    const query = {};
-
-    if (search) {
-      query.$or = [
-        {
-          title: {
-            $regex: search,
-            $options: "i",
-          },
-        },
-        {
-          poojaDescription: {
-            $regex: search,
-            $options: "i",
-          },
-        },
-        {
-          price: {
-            $regex: search,
-            $options: "i",
-          },
-        },
-      ];
-    }
-
-    if (category) {
-  query.poojaCategory = category;
-}
-
-    const totalPoojas =
-      await PoojaDetails.countDocuments(query);
-
-    const totalPages = Math.ceil(
-      totalPoojas / limit
+  if (!title || !poojaDescription || !price || !poojaCategory) {
+    return sendError(
+      res,
+      400,
+      "Title, description, price, and pooja category are required"
     );
+  }
 
-    const poojas = await PoojaDetails.find(query)
-      .populate(
-        "poojaCategory",
-        "categoryName description"
-      )
+  if (!isValidObjectId(poojaCategory)) {
+    return sendError(res, 400, "Invalid pooja category ID");
+  }
+
+  const category = await PoojaCategory.findById(poojaCategory);
+  if (!category) {
+    return sendError(res, 404, "Pooja category not found");
+  }
+
+  const thumbnailFile = req.files?.poojaThumbnail?.[0];
+  const photoFiles = req.files?.poojaPhotos || [];
+
+  if (!thumbnailFile) {
+    return sendError(res, 400, "Pooja thumbnail is required");
+  }
+  if (photoFiles.length === 0) {
+    return sendError(res, 400, "At least one pooja photo is required");
+  }
+
+  const existingPooja = await PoojaDetails.findOne({ title });
+  if (existingPooja) {
+    return sendError(res, 409, "Pooja with this title already exists");
+  }
+
+  const pooja = await PoojaDetails.create({
+    title,
+    poojaDescription,
+    price,
+    poojaThumbnail: thumbnailFile.path,
+    poojaPhotos: photoFiles.map((file) => file.path),
+    poojaCategory,
+  });
+
+  return sendSuccess(res, 201, "Pooja created successfully", { pooja });
+});
+
+export const fetchAllPoojaDetails = asyncHandler(async (req, res) => {
+  const paging = parsePagination(req.query, 10, 100);
+  if (paging.error) return sendError(res, 400, paging.error);
+
+  const search = cleanString(req.query.search);
+  const category = cleanString(req.query.category);
+
+  const query = {};
+  if (search) {
+    const safe = escapeRegex(search);
+    query.$or = [
+      { title: { $regex: safe, $options: "i" } },
+      { poojaDescription: { $regex: safe, $options: "i" } },
+      { price: { $regex: safe, $options: "i" } },
+    ];
+  }
+
+  if (category) {
+    if (!isValidObjectId(category)) {
+      return sendError(res, 400, "Invalid category ID filter");
+    }
+    query.poojaCategory = category;
+  }
+
+  const [totalPoojas, poojas] = await Promise.all([
+    PoojaDetails.countDocuments(query),
+    PoojaDetails.find(query)
+      .populate("poojaCategory", "categoryName description")
       .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit);
+      .skip(paging.skip)
+      .limit(paging.limit),
+  ]);
 
-    return res.status(200).json({
-      success: true,
-      message:
-        poojas.length === 0
-          ? search
-            ? "No Poojas Found For This Search"
-            : "No Poojas Found"
-          : "All Poojas Fetched Successfully",
+  return sendSuccess(
+    res,
+    200,
+    poojas.length === 0
+      ? search
+        ? "No poojas found for this search"
+        : "No poojas found"
+      : "All poojas fetched successfully",
+    {
       poojas,
-      pagination: {
-        currentPage: page,
-        limit,
-        totalPoojas,
-        totalPages,
-      },
+      pagination: buildPaginationMeta({
+        page: paging.page,
+        limit: paging.limit,
+        totalItems: totalPoojas,
+        totalKey: "totalPoojas",
+      }),
       search,
-    });
+    }
+  );
+});
 
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message:
-        "Something went wrong while fetching poojas",
-    });
+export const fetchSinglePoojaDetails = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid pooja ID");
   }
-};
 
-
-
-export const fetchSinglePoojaDetails = async (
-  req,
-  res
-) => {
-  try {
-    const { id } = req.params;
-
-    const pooja = await PoojaDetails.findById(id)
-      .populate(
-        "poojaCategory",
-        "categoryName description"
-      );
-
-    if (!pooja) {
-      return res.status(404).json({
-        message: "Pooja Not Found",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Pooja Fetched Successfully",
-      pooja,
-    });
-
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message:
-        "Something went wrong while fetching pooja",
-    });
+  const pooja = await PoojaDetails.findById(id).populate(
+    "poojaCategory",
+    "categoryName description"
+  );
+  if (!pooja) {
+    return sendError(res, 404, "Pooja not found");
   }
-};
 
+  return sendSuccess(res, 200, "Pooja fetched successfully", { pooja });
+});
 
-
-export const updatePoojaDetails = async (
-  req,
-  res
-) => {
-  try {
-    const { id } = req.params;
-
-    const {
-      title,
-      poojaDescription,
-      price,
-      poojaCategory,
-    } = req.body;
-
-    const pooja =
-      await PoojaDetails.findById(id);
-
-    if (!pooja) {
-      return res.status(404).json({
-        message: "Pooja Not Found",
-      });
-    }
-
-    if (title !== undefined) {
-      const existingPooja =
-        await PoojaDetails.findOne({
-          title: title.trim(),
-          _id: { $ne: id },
-        });
-
-      if (existingPooja) {
-        return res.status(400).json({
-          message:
-            "Another pooja with this title already exists",
-        });
-      }
-
-      pooja.title = title.trim();
-    }
-
-    if (poojaDescription !== undefined) {
-      pooja.poojaDescription =
-        poojaDescription.trim();
-    }
-
-    if (price !== undefined) {
-      if (!price.trim()) {
-        return res.status(400).json({
-          message: "Price cannot be empty",
-        });
-      }
-
-      pooja.price = price.trim();
-    }
-
-    if (poojaCategory !== undefined) {
-      const category =
-        await PoojaCategory.findById(
-          poojaCategory
-        );
-
-      if (!category) {
-        return res.status(404).json({
-          message: "Pooja Category Not Found",
-        });
-      }
-
-      pooja.poojaCategory =
-        poojaCategory;
-    }
-
-    if (req.files?.poojaThumbnail) {
-      const newThumbnail =
-        req.files.poojaThumbnail[0];
-
-      try {
-        await fs.unlink(
-          pooja.poojaThumbnail
-        );
-      } catch (err) {
-        console.log(
-          "Old thumbnail not found"
-        );
-      }
-
-      pooja.poojaThumbnail =
-        newThumbnail.path;
-    }
-
-    if (
-      req.files?.poojaPhotos &&
-      req.files.poojaPhotos.length > 0
-    ) {
-      const newPhotos =
-        req.files.poojaPhotos;
-
-      for (const photo of pooja.poojaPhotos) {
-        try {
-          await fs.unlink(photo);
-        } catch (err) {
-          console.log(
-            "Old pooja photo not found:",
-            photo
-          );
-        }
-      }
-
-      pooja.poojaPhotos =
-        newPhotos.map(
-          (file) => file.path
-        );
-    }
-
-    await pooja.save();
-
-    return res.status(200).json({
-      message: "Pooja Updated Successfully",
-      pooja,
-    });
-
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message:
-        "Something went wrong while updating pooja",
-    });
+export const updatePoojaDetails = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid pooja ID");
   }
-};
 
-
-
-export const deletePoojaDetails = async (
-  req,
-  res
-) => {
-  try {
-    const { id } = req.params;
-
-    const pooja =
-      await PoojaDetails.findById(id);
-
-    if (!pooja) {
-      return res.status(404).json({
-        message: "Pooja Not Found",
-      });
-    }
-
-    try {
-      await fs.unlink(
-        pooja.poojaThumbnail
-      );
-    } catch (err) {
-      console.log(
-        "Thumbnail not found"
-      );
-    }
-
-    for (const photo of pooja.poojaPhotos) {
-      try {
-        await fs.unlink(photo);
-      } catch (err) {
-        console.log(
-          "Pooja photo not found:",
-          photo
-        );
-      }
-    }
-
-    await PoojaDetails.findByIdAndDelete(id);
-
-    return res.status(200).json({
-      message: "Pooja Deleted Successfully",
-    });
-
-  } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message:
-        "Something went wrong while deleting pooja",
-    });
+  const pooja = await PoojaDetails.findById(id);
+  if (!pooja) {
+    return sendError(res, 404, "Pooja not found");
   }
-};
 
+  if (req.body?.title !== undefined) {
+    const title = cleanString(req.body.title);
+    if (!title) return sendError(res, 400, "Title cannot be empty");
+    const existing = await PoojaDetails.findOne({ title, _id: { $ne: id } });
+    if (existing) {
+      return sendError(res, 409, "Another pooja with this title already exists");
+    }
+    pooja.title = title;
+  }
+
+  if (req.body?.poojaDescription !== undefined) {
+    const desc = cleanString(req.body.poojaDescription);
+    if (!desc) return sendError(res, 400, "Description cannot be empty");
+    pooja.poojaDescription = desc;
+  }
+
+  if (req.body?.price !== undefined) {
+    const price = cleanString(req.body.price);
+    if (!price) return sendError(res, 400, "Price cannot be empty");
+    pooja.price = price;
+  }
+
+  if (req.body?.poojaCategory !== undefined) {
+    const catId = cleanString(req.body.poojaCategory);
+    if (!isValidObjectId(catId)) {
+      return sendError(res, 400, "Invalid pooja category ID");
+    }
+    const category = await PoojaCategory.findById(catId);
+    if (!category) return sendError(res, 404, "Pooja category not found");
+    pooja.poojaCategory = catId;
+  }
+
+  if (req.files?.poojaThumbnail?.[0]) {
+    const oldThumb = pooja.poojaThumbnail;
+    pooja.poojaThumbnail = req.files.poojaThumbnail[0].path;
+    await safeUnlink(oldThumb);
+  }
+
+  if (req.files?.poojaPhotos?.length > 0) {
+    const oldPhotos = pooja.poojaPhotos || [];
+    pooja.poojaPhotos = req.files.poojaPhotos.map((file) => file.path);
+    await Promise.all(oldPhotos.map(safeUnlink));
+  }
+
+  await pooja.save();
+
+  return sendSuccess(res, 200, "Pooja updated successfully", { pooja });
+});
+
+export const deletePoojaDetails = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid pooja ID");
+  }
+
+  const pooja = await PoojaDetails.findById(id);
+  if (!pooja) {
+    return sendError(res, 404, "Pooja not found");
+  }
+
+  await PoojaDetails.findByIdAndDelete(id);
+  await Promise.all([
+    safeUnlink(pooja.poojaThumbnail),
+    ...(pooja.poojaPhotos || []).map(safeUnlink),
+  ]);
+
+  return sendSuccess(res, 200, "Pooja deleted successfully");
+});

@@ -1,270 +1,184 @@
 import UserAddress from "../models/user.address.model.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import {
+  cleanString,
+  isValidObjectId,
+  sendError,
+  sendSuccess,
+} from "../utils/apiResponse.js";
 
+const ALLOWED_TYPES = ["home", "work", "other"];
 
-export const addAddress = async (req, res) => {
-  try {
-    const userId = req.user._id;
+export const addAddress = asyncHandler(async (req, res) => {
+  const userId = req.user._id;
+  const fullName = cleanString(req.body?.fullName);
+  const phoneNumber = cleanString(req.body?.phoneNumber);
+  const addressLine1 = cleanString(req.body?.addressLine1);
+  const addressLine2 = cleanString(req.body?.addressLine2);
+  const city = cleanString(req.body?.city);
+  const state = cleanString(req.body?.state);
+  const pincode = cleanString(req.body?.pincode);
+  const country = cleanString(req.body?.country) || "India";
+  const addressType = (cleanString(req.body?.addressType) || "home").toLowerCase();
+  const isDefault = Boolean(req.body?.isDefault);
 
-    const {
-      fullName,
-      phoneNumber,
-      addressLine1,
-      addressLine2,
-      city,
-      state,
-      pincode,
-      country,
-      addressType,
-      isDefault,
-    } = req.body;
-
-    const addressCount = await UserAddress.countDocuments({ user: userId });
-
-    
-    const makeDefault = addressCount === 0 || isDefault === true;
-
-
-    if (makeDefault) {
-      await UserAddress.updateMany(
-        { user: userId },
-        { $set: { isDefault: false } }
-      );
-    }
-
-    const newAddress = await UserAddress.create({
-      user: userId,
-      fullName,
-      phoneNumber,
-      addressLine1,
-      addressLine2,
-      city,
-      state,
-      pincode,
-      country,
-      addressType: (addressType || "home").toLowerCase(),
-      isDefault: makeDefault,
-    });
-
-    return res.status(201).json({
-      success: true,
-      message: "Address added successfully",
-      address: newAddress,
-    });
-  } catch (error) {
-    console.error("Add Address Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to add address",
-      error: error.message,
-    });
+  if (!fullName || !phoneNumber || !addressLine1 || !city || !state || !pincode) {
+    return sendError(
+      res,
+      400,
+      "Full name, phone number, address line 1, city, state, and pincode are required"
+    );
   }
-};
 
+  if (!ALLOWED_TYPES.includes(addressType)) {
+    return sendError(res, 400, "Address type must be home, work, or other");
+  }
 
-export const getAllAddresses = async (req, res) => {
-  try {
-    const userId = req.user._id;
+  const addressCount = await UserAddress.countDocuments({ user: userId });
+  const makeDefault = addressCount === 0 || isDefault;
 
-    const addresses = await UserAddress.find({ user: userId }).sort({
-      isDefault: -1,
+  if (makeDefault) {
+    await UserAddress.updateMany({ user: userId }, { $set: { isDefault: false } });
+  }
+
+  const newAddress = await UserAddress.create({
+    user: userId,
+    fullName,
+    phoneNumber,
+    addressLine1,
+    addressLine2: addressLine2 || undefined,
+    city,
+    state,
+    pincode,
+    country,
+    addressType,
+    isDefault: makeDefault,
+  });
+
+  return sendSuccess(res, 201, "Address added successfully", {
+    address: newAddress,
+  });
+});
+
+export const getAllAddresses = asyncHandler(async (req, res) => {
+  const addresses = await UserAddress.find({ user: req.user._id }).sort({
+    isDefault: -1,
+    createdAt: -1,
+  });
+
+  return sendSuccess(res, 200, "Addresses fetched successfully", {
+    addresses,
+  });
+});
+
+export const getSingleAddress = asyncHandler(async (req, res) => {
+  const addressId = req.params.addressId || req.params.id;
+  if (!isValidObjectId(addressId)) {
+    return sendError(res, 400, "Invalid address ID");
+  }
+
+  const address = await UserAddress.findOne({
+    _id: addressId,
+    user: req.user._id,
+  });
+  if (!address) {
+    return sendError(res, 404, "Address not found");
+  }
+
+  return sendSuccess(res, 200, "Address fetched successfully", { address });
+});
+
+export const updateAddress = asyncHandler(async (req, res) => {
+  const userId = req.user._id;
+  const addressId = req.params.addressId || req.params.id;
+  if (!isValidObjectId(addressId)) {
+    return sendError(res, 400, "Invalid address ID");
+  }
+
+  const address = await UserAddress.findOne({ _id: addressId, user: userId });
+  if (!address) {
+    return sendError(res, 404, "Address not found");
+  }
+
+  const fields = [
+    "fullName",
+    "phoneNumber",
+    "addressLine1",
+    "addressLine2",
+    "city",
+    "state",
+    "pincode",
+    "country",
+  ];
+  for (const field of fields) {
+    if (req.body?.[field] !== undefined) {
+      address[field] = cleanString(req.body[field]);
+    }
+  }
+
+  if (req.body?.addressType !== undefined) {
+    const type = cleanString(req.body.addressType).toLowerCase();
+    if (!ALLOWED_TYPES.includes(type)) {
+      return sendError(res, 400, "Address type must be home, work, or other");
+    }
+    address.addressType = type;
+  }
+
+  if (req.body?.isDefault === true) {
+    await UserAddress.updateMany({ user: userId }, { $set: { isDefault: false } });
+    address.isDefault = true;
+  }
+
+  await address.save();
+
+  return sendSuccess(res, 200, "Address updated successfully", { address });
+});
+
+export const deleteAddress = asyncHandler(async (req, res) => {
+  const userId = req.user._id;
+  const addressId = req.params.addressId || req.params.id;
+  if (!isValidObjectId(addressId)) {
+    return sendError(res, 400, "Invalid address ID");
+  }
+
+  const address = await UserAddress.findOne({ _id: addressId, user: userId });
+  if (!address) {
+    return sendError(res, 404, "Address not found");
+  }
+
+  const wasDefault = address.isDefault;
+  await UserAddress.deleteOne({ _id: addressId, user: userId });
+
+  if (wasDefault) {
+    const remaining = await UserAddress.findOne({ user: userId }).sort({
       createdAt: -1,
     });
-
-    return res.status(200).json({
-      success: true,
-      addresses: addresses || [],
-    });
-  } catch (error) {
-    console.error("Get Addresses Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to fetch addresses",
-      error: error.message,
-    });
+    if (remaining) {
+      remaining.isDefault = true;
+      await remaining.save();
+    }
   }
-};
 
+  return sendSuccess(res, 200, "Address deleted successfully");
+});
 
-export const getSingleAddress = async (req, res) => {
-  try {
-    const userId = req.user._id;
-    const addressId = req.params.addressId || req.params.id;
-
-    const address = await UserAddress.findOne({
-      _id: addressId,
-      user: userId,
-    });
-
-    if (!address) {
-      return res.status(404).json({
-        success: false,
-        message: "Address not found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      address,
-    });
-  } catch (error) {
-    console.error("Get Single Address Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to fetch address",
-      error: error.message,
-    });
+export const setDefaultAddress = asyncHandler(async (req, res) => {
+  const userId = req.user._id;
+  const addressId = req.params.addressId || req.params.id;
+  if (!isValidObjectId(addressId)) {
+    return sendError(res, 400, "Invalid address ID");
   }
-};
 
-
-export const updateAddress = async (req, res) => {
-  try {
-    const userId = req.user._id;
-    const addressId = req.params.addressId || req.params.id;
-
-    const address = await UserAddress.findOne({
-      _id: addressId,
-      user: userId,
-    });
-
-    if (!address) {
-      return res.status(404).json({
-        success: false,
-        message: "Address not found",
-      });
-    }
-
-    const {
-      fullName,
-      phoneNumber,
-      addressLine1,
-      addressLine2,
-      city,
-      state,
-      pincode,
-      country,
-      addressType,
-      isDefault,
-    } = req.body;
-
-    if (fullName !== undefined) address.fullName = fullName;
-    if (phoneNumber !== undefined) address.phoneNumber = phoneNumber;
-    if (addressLine1 !== undefined) address.addressLine1 = addressLine1;
-    if (addressLine2 !== undefined) address.addressLine2 = addressLine2;
-    if (city !== undefined) address.city = city;
-    if (state !== undefined) address.state = state;
-    if (pincode !== undefined) address.pincode = pincode;
-    if (country !== undefined) address.country = country;
-    if (addressType !== undefined)
-      address.addressType = addressType.toLowerCase();
-
-    if (isDefault === true) {
-      await UserAddress.updateMany(
-        { user: userId },
-        { $set: { isDefault: false } }
-      );
-      address.isDefault = true;
-    }
-
-    await address.save();
-
-    return res.status(200).json({
-      success: true,
-      message: "Address updated successfully",
-      address,
-    });
-  } catch (error) {
-    console.error("Update Address Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to update address",
-      error: error.message,
-    });
+  const address = await UserAddress.findOne({ _id: addressId, user: userId });
+  if (!address) {
+    return sendError(res, 404, "Address not found");
   }
-};
 
+  await UserAddress.updateMany({ user: userId }, { $set: { isDefault: false } });
+  address.isDefault = true;
+  await address.save();
 
-export const deleteAddress = async (req, res) => {
-  try {
-    const userId = req.user._id;
-    const addressId = req.params.addressId || req.params.id;
-
-    const address = await UserAddress.findOne({
-      _id: addressId,
-      user: userId,
-    });
-
-    if (!address) {
-      return res.status(404).json({
-        success: false,
-        message: "Address not found",
-      });
-    }
-
-    const wasDefault = address.isDefault;
-    await UserAddress.deleteOne({ _id: addressId, user: userId });
-
-    if (wasDefault) {
-      const remainingAddress = await UserAddress.findOne({ user: userId });
-      if (remainingAddress) {
-        remainingAddress.isDefault = true;
-        await remainingAddress.save();
-      }
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: "Address deleted successfully",
-    });
-  } catch (error) {
-    console.error("Delete Address Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to delete address",
-      error: error.message,
-    });
-  }
-};
-
-
-export const setDefaultAddress = async (req, res) => {
-  try {
-    const userId = req.user._id;
-    const addressId = req.params.addressId || req.params.id;
-
-    const address = await UserAddress.findOne({
-      _id: addressId,
-      user: userId,
-    });
-
-    if (!address) {
-      return res.status(404).json({
-        success: false,
-        message: "Address not found",
-      });
-    }
-
-
-    await UserAddress.updateMany(
-      { user: userId },
-      { $set: { isDefault: false } }
-    );
-
-   
-    address.isDefault = true;
-    await address.save();
-
-    return res.status(200).json({
-      success: true,
-      message: "Default address updated successfully",
-      address,
-    });
-  } catch (error) {
-    console.error("Set Default Address Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to set default address",
-      error: error.message,
-    });
-  }
-};
+  return sendSuccess(res, 200, "Default address updated successfully", {
+    address,
+  });
+});

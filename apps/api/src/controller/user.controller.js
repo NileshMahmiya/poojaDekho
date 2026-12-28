@@ -1,347 +1,283 @@
-import mongoose from "mongoose";
 import User from "../models/User.model.js";
 import hashPassword from "../services/hash.password.js";
 import sendMail from "../utils/send.main.js";
 import accountCreatedEmail from "../services/createAccount.email.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import {
+  EMAIL_REGEX,
+  buildPaginationMeta,
+  cleanString,
+  escapeRegex,
+  isValidObjectId,
+  parsePagination,
+  sendError,
+  sendSuccess,
+} from "../utils/apiResponse.js";
 
-export const createUser = async (req, res) => {
-  try {
-    const { fullName, email, password, userType } = req.body;
+const serializeUser = (user) => ({
+  id: user._id,
+  fullName: user.fullName,
+  email: user.email,
+  userType: user.userType,
+  createdBy: user.createdBy,
+  createdByAdmin: user.createdByAdmin,
+  isActive: user.isActive,
+  isVerified: user.isVerified,
+  createdAt: user.createdAt,
+});
 
-    if (!fullName || !email || !password || !userType) {
-      return res.status(400).json({
-        success: false,
-        message: "Full name, email, password and user type are required",
-      });
-    }
+/**
+ * Admin-only user creation.
+ * Admin explicitly chooses whether the new account is a normal "user" or "admin".
+ * Records createdBy: "admin" and createdByAdmin: req.user._id for auditability.
+ */
+export const createUser = asyncHandler(async (req, res) => {
+  const fullName = cleanString(req.body?.fullName);
+  const normalizedEmail = cleanString(req.body?.email).toLowerCase();
+  const password = req.body?.password;
+  const userType = cleanString(req.body?.userType || "user").toLowerCase();
 
-    if (!["user", "admin"].includes(userType)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid user type. Allowed values: user, admin",
-      });
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-    const existingEmail = await User.findOne({ email: normalizedEmail });
-
-    if (existingEmail) {
-      return res.status(409).json({
-        success: false,
-        message: "User with the same email already exists",
-      });
-    }
-
-    const hashedPassword = await hashPassword(password);
-
-    const user = await User.create({
-      fullName: fullName.trim(),
-      email: normalizedEmail,
-      password: hashedPassword,
-      userType,
-    });
-
-    try {
-      await sendMail({
-        to: user.email,
-        subject: `Your PoojaDekho Account Has Been Created (${user.userType})`,
-        html: accountCreatedEmail(user.fullName, user.email, user.userType),
-      });
-    } catch (mailError) {
-      console.error("Account creation email failed:", mailError.message);
-    }
-
-    return res.status(201).json({
-      success: true,
-      message: "User Created Successfully",
-      user: {
-        id: user._id,
-        fullName: user.fullName,
-        email: user.email,
-        userType: user.userType,
-      },
-    });
-  } catch (err) {
-    console.error("CreateUser Error:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Something went wrong in create User API",
-    });
+  if (!fullName || !normalizedEmail || !password) {
+    return sendError(
+      res,
+      400,
+      "Full name, email, and password are required"
+    );
   }
-};
 
-export const fetchAllUsers = async (req, res) => {
+  if (!EMAIL_REGEX.test(normalizedEmail)) {
+    return sendError(res, 400, "Please enter a valid email address");
+  }
+
+  if (String(password).length < 6) {
+    return sendError(res, 400, "Password must be at least 6 characters long");
+  }
+
+  if (!["user", "admin"].includes(userType)) {
+    return sendError(
+      res,
+      400,
+      "Invalid user type. Allowed values: user, admin"
+    );
+  }
+
+  const existingEmail = await User.findOne({ email: normalizedEmail });
+  if (existingEmail) {
+    return sendError(res, 409, "User with the same email already exists");
+  }
+
+  const hashedPassword = await hashPassword(password);
+
+  const user = await User.create({
+    fullName,
+    email: normalizedEmail,
+    password: hashedPassword,
+    userType,
+    createdBy: "admin",
+    createdByAdmin: req.user._id,
+    isActive: true,
+  });
+
   try {
-    const page = parseInt(req.query.page, 10) || 1;
-    const limit = parseInt(req.query.limit, 10) || 10;
-    const search = req.query.search?.trim() || "";
-    const userType = req.query.userType?.trim() || "";
+    await sendMail({
+      to: user.email,
+      subject: `Your PoojaDekho Account Has Been Created (${user.userType})`,
+      html: accountCreatedEmail(user.fullName, user.email, user.userType),
+    });
+  } catch (mailError) {
+    console.error("Account creation email failed:", mailError.message);
+  }
 
-    if (page < 1) {
-      return res.status(400).json({
-        success: false,
-        message: "Page must be greater than 0",
-      });
-    }
+  return sendSuccess(res, 201, "User created successfully", {
+    user: serializeUser(user),
+  });
+});
 
-    if (limit < 1 || limit > 100) {
-      return res.status(400).json({
-        success: false,
-        message: "Limit must be between 1 and 100",
-      });
-    }
+export const fetchAllUsers = asyncHandler(async (req, res) => {
+  const paging = parsePagination(req.query, 10, 100);
+  if (paging.error) return sendError(res, 400, paging.error);
 
-    if (userType && !["user", "admin"].includes(userType)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid user type",
-      });
-    }
+  const search = cleanString(req.query.search);
+  const userType = cleanString(req.query.userType).toLowerCase();
+  const createdBy = cleanString(req.query.createdBy).toLowerCase();
 
-    const skip = (page - 1) * limit;
-    const query = {};
+  if (userType && !["user", "admin"].includes(userType)) {
+    return sendError(res, 400, "Invalid user type filter");
+  }
 
-    if (search) {
-      query.$or = [
-        { fullName: { $regex: search, $options: "i" } },
-        { email: { $regex: search, $options: "i" } },
-      ];
-    }
+  if (createdBy && !["self", "admin"].includes(createdBy)) {
+    return sendError(res, 400, "Invalid createdBy filter");
+  }
 
-    if (userType) {
-      query.userType = userType;
-    }
+  const query = {};
+  if (search) {
+    const safe = escapeRegex(search);
+    query.$or = [
+      { fullName: { $regex: safe, $options: "i" } },
+      { email: { $regex: safe, $options: "i" } },
+    ];
+  }
+  if (userType) query.userType = userType;
+  if (createdBy) query.createdBy = createdBy;
 
-    const totalUsers = await User.countDocuments(query);
-    const totalPages = Math.ceil(totalUsers / limit);
-
-    const users = await User.find(query)
-      .select("-password -otp -refreshTokens")
+  const [totalUsers, users] = await Promise.all([
+    User.countDocuments(query),
+    User.find(query)
       .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit);
+      .skip(paging.skip)
+      .limit(paging.limit),
+  ]);
 
-    return res.status(200).json({
-      success: true,
-      message:
-        users.length === 0
-          ? search
-            ? "No Users Found For This Search"
-            : "No Users Found"
-          : "All Users Fetched Successfully",
+  return sendSuccess(
+    res,
+    200,
+    users.length === 0
+      ? search
+        ? "No users found for this search"
+        : "No users found"
+      : "All users fetched successfully",
+    {
       users,
-      pagination: {
-        currentPage: page,
-        limit,
-        totalUsers,
-        totalPages,
-      },
+      pagination: buildPaginationMeta({
+        page: paging.page,
+        limit: paging.limit,
+        totalItems: totalUsers,
+        totalKey: "totalUsers",
+      }),
       search,
       userType,
-    });
-  } catch (err) {
-    console.error("FetchAllUsers Error:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Something went wrong while fetching users",
-    });
+      createdBy,
+    }
+  );
+});
+
+export const fetchSingleUser = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid user ID");
   }
-};
 
-export const fetchSingleUser = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid user ID",
-      });
-    }
-
-    // Only owner or admin may view full user record
-    if (req.user.userType !== "admin" && req.user._id !== id) {
-      return res.status(403).json({
-        success: false,
-        message: "Forbidden: insufficient permissions",
-      });
-    }
-
-    const user = await User.findById(id).select("-password -otp -refreshTokens");
-
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "User Not Found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: "User Fetched Successfully",
-      user,
-    });
-  } catch (err) {
-    console.error("FetchSingleUser Error:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Something went wrong while fetching user",
-    });
+  if (req.user.userType !== "admin" && req.user._id !== id) {
+    return sendError(res, 403, "Forbidden: insufficient permissions");
   }
-};
 
-export const updateUser = async (req, res) => {
-  try {
-    const targetId = req.params.id || req.user._id;
-
-    if (!mongoose.Types.ObjectId.isValid(targetId)) {
-      return res.status(400).json({
-        success: false,
-        status: false,
-        message: "Invalid user ID",
-      });
-    }
-
-    const isAdmin = req.user.userType === "admin";
-    const isSelf = req.user._id === targetId;
-
-    if (!isAdmin && !isSelf) {
-      return res.status(403).json({
-        success: false,
-        status: false,
-        message: "Forbidden: you can only update your own profile",
-      });
-    }
-
-    const { fullName, email, userType } = req.body;
-    const user = await User.findById(targetId);
-
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        status: false,
-        message: "User Not Found",
-      });
-    }
-
-    if (fullName !== undefined) {
-      if (!fullName.trim()) {
-        return res.status(400).json({
-          success: false,
-          status: false,
-          message: "Full name cannot be empty",
-        });
-      }
-      user.fullName = fullName.trim();
-    }
-
-    if (email !== undefined) {
-      const normalizedEmail = email.trim().toLowerCase();
-      if (!normalizedEmail) {
-        return res.status(400).json({
-          success: false,
-          status: false,
-          message: "Email cannot be empty",
-        });
-      }
-
-      const existingEmail = await User.findOne({
-        email: normalizedEmail,
-        _id: { $ne: targetId },
-      });
-
-      if (existingEmail) {
-        return res.status(409).json({
-          success: false,
-          status: false,
-          message: "Another user with this email already exists",
-        });
-      }
-
-      user.email = normalizedEmail;
-    }
-
-    // Prevent privilege escalation: ONLY admins may modify userType
-    if (userType !== undefined) {
-      if (!isAdmin) {
-        return res.status(403).json({
-          success: false,
-          status: false,
-          message: "Forbidden: only administrators can change user roles",
-        });
-      }
-      if (!["user", "admin"].includes(userType)) {
-        return res.status(400).json({
-          success: false,
-          status: false,
-          message: "Invalid user type. Allowed values: user, admin",
-        });
-      }
-      user.userType = userType;
-    }
-
-    await user.save();
-
-    return res.status(200).json({
-      success: true,
-      status: true,
-      message: "Profile Updated Successfully",
-      user: {
-        id: user._id,
-        fullName: user.fullName,
-        email: user.email,
-        userType: user.userType,
-      },
-    });
-  } catch (err) {
-    console.error("UpdateUser Error:", err);
-    return res.status(500).json({
-      success: false,
-      status: false,
-      message: "Something went wrong while updating profile",
-    });
+  const user = await User.findById(id);
+  if (!user) {
+    return sendError(res, 404, "User not found");
   }
-};
 
-export const updateMe = async (req, res) => {
-  // Strip userType and target strictly the authenticated user
+  return sendSuccess(res, 200, "User fetched successfully", { user });
+});
+
+export const updateUser = asyncHandler(async (req, res) => {
+  const targetId = req.params.id || req.user._id;
+
+  if (!isValidObjectId(targetId)) {
+    return sendError(res, 400, "Invalid user ID");
+  }
+
+  const isAdmin = req.user.userType === "admin";
+  const isSelf = req.user._id === targetId;
+
+  if (!isAdmin && !isSelf) {
+    return sendError(res, 403, "Forbidden: you can only update your own profile");
+  }
+
+  const user = await User.findById(targetId);
+  if (!user) {
+    return sendError(res, 404, "User not found");
+  }
+
+  const { fullName, email, userType, isActive } = req.body || {};
+
+  if (fullName !== undefined) {
+    const cleaned = cleanString(fullName);
+    if (cleaned.length < 2 || cleaned.length > 100) {
+      return sendError(res, 400, "Full name must be between 2 and 100 characters");
+    }
+    user.fullName = cleaned;
+  }
+
+  if (email !== undefined) {
+    const normalizedEmail = cleanString(email).toLowerCase();
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
+      return sendError(res, 400, "Please enter a valid email address");
+    }
+
+    const existingEmail = await User.findOne({
+      email: normalizedEmail,
+      _id: { $ne: targetId },
+    });
+    if (existingEmail) {
+      return sendError(res, 409, "Another user with this email already exists");
+    }
+    user.email = normalizedEmail;
+  }
+
+  if (userType !== undefined) {
+    if (!isAdmin) {
+      return sendError(
+        res,
+        403,
+        "Forbidden: only administrators can change user roles"
+      );
+    }
+    const normalizedRole = cleanString(userType).toLowerCase();
+    if (!["user", "admin"].includes(normalizedRole)) {
+      return sendError(
+        res,
+        400,
+        "Invalid user type. Allowed values: user, admin"
+      );
+    }
+    user.userType = normalizedRole;
+  }
+
+  if (isActive !== undefined) {
+    if (!isAdmin) {
+      return sendError(
+        res,
+        403,
+        "Forbidden: only administrators can change account status"
+      );
+    }
+    user.isActive = Boolean(isActive);
+  }
+
+  await user.save();
+
+  return sendSuccess(res, 200, "Profile updated successfully", {
+    user: serializeUser(user),
+  });
+});
+
+export const updateMe = asyncHandler(async (req, res) => {
   req.params.id = req.user._id;
-  if (req.body && "userType" in req.body) {
+  if (req.body) {
     delete req.body.userType;
+    delete req.body.createdBy;
+    delete req.body.createdByAdmin;
+    delete req.body.isActive;
   }
   return updateUser(req, res);
-};
+});
 
-export const deleteUser = async (req, res) => {
-  try {
-    const { id } = req.params;
+export const deleteUser = asyncHandler(async (req, res) => {
+  const { id } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid user ID",
-      });
-    }
-
-    const user = await User.findById(id);
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "User Not Found",
-      });
-    }
-
-    await User.findByIdAndDelete(id);
-
-    return res.status(200).json({
-      success: true,
-      message: "User Deleted Successfully",
-    });
-  } catch (err) {
-    console.error("DeleteUser Error:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Something went wrong while deleting user",
-    });
+  if (!isValidObjectId(id)) {
+    return sendError(res, 400, "Invalid user ID");
   }
-};
+
+  if (req.user._id === id) {
+    return sendError(res, 400, "Administrators cannot delete their own account");
+  }
+
+  const deleted = await User.findByIdAndDelete(id);
+  if (!deleted) {
+    return sendError(res, 404, "User not found");
+  }
+
+  return sendSuccess(res, 200, "User deleted successfully");
+});

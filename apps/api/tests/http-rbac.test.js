@@ -190,14 +190,22 @@ describe("RBAC matrix — admin-only endpoints", () => {
     ["DELETE", "/api/v1/poojaCategory/delete-pooja-category/65f000000000000000000099"],
     ["POST", "/api/v1/pooja-details/create-pooja"],
     ["DELETE", "/api/v1/pooja-details/delete-pooja/65f000000000000000000099"],
-    ["POST", "/api/v1/book/create-book"],
-    ["DELETE", "/api/v1/book/delete-book/65f000000000000000000099"],
-    ["POST", "/api/v1/book-category/create-book-category"],
-    ["POST", "/api/v1/samagri-item/create-samagri-items"],
-    ["POST", "/api/v1/qt-type/create-quantity-type"],
-    ["POST", "/api/v1/samagriList/add-list"],
     ["POST", "/api/v1/daily-mantra/create-mantra"],
   ];
+
+  it("confirms removed book and samagri routes return 404", async () => {
+    const removed = [
+      "/api/v1/book/get-all-books",
+      "/api/v1/book-category/get-all-book-category",
+      "/api/v1/samagri-item/get-all-items",
+      "/api/v1/qt-type/get-all-quantity-types",
+      "/api/v1/samagriList/get-all",
+    ];
+    for (const path of removed) {
+      const { res } = await request(path);
+      assert.equal(res.status, 404, `Expected removed ${path} to return 404`);
+    }
+  });
 
   it("blocks unauthenticated requests with 401 on all admin routes", async () => {
     for (const [method, path] of adminRoutes) {

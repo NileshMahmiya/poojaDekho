@@ -4,50 +4,51 @@ const bookingAddressSchema = new mongoose.Schema(
   {
     fullName: {
       type: String,
-      required: true,
+      required: [true, "Recipient full name is required"],
       trim: true,
+      maxlength: 100,
     },
-
     phoneNumber: {
       type: String,
-      required: true,
+      required: [true, "Recipient phone number is required"],
       trim: true,
+      maxlength: 20,
     },
-
     addressLine1: {
       type: String,
-      required: true,
+      required: [true, "Address line 1 is required"],
       trim: true,
+      maxlength: 250,
     },
-
     addressLine2: {
       type: String,
       trim: true,
+      maxlength: 250,
     },
-
     city: {
       type: String,
-      required: true,
+      required: [true, "City is required"],
       trim: true,
+      maxlength: 100,
     },
-
     state: {
       type: String,
-      required: true,
+      required: [true, "State is required"],
       trim: true,
+      maxlength: 100,
     },
-
     pincode: {
       type: String,
-      required: true,
+      required: [true, "Pincode is required"],
       trim: true,
+      maxlength: 12,
     },
-
     country: {
       type: String,
       default: "India",
+      trim: true,
+      maxlength: 80,
     },
-
     addressType: {
       type: String,
       enum: ["home", "work", "other"],
@@ -63,63 +64,81 @@ const bookedPoojaSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: null,
+      index: true,
     },
 
     fullName: {
       type: String,
-      required: true,
+      required: [true, "Full name is required"],
       trim: true,
+      maxlength: 100,
     },
 
     mobile: {
       type: String,
-      required: true,
+      required: [true, "Mobile number is required"],
       trim: true,
+      maxlength: 20,
     },
 
     email: {
       type: String,
       trim: true,
       lowercase: true,
+      maxlength: 254,
+      index: true,
     },
 
     pooja: {
       type: mongoose.Schema.Types.ObjectId,
-      required: true,
+      required: [true, "Pooja selection is required"],
       ref: "PoojaDetails",
+      index: true,
     },
 
     status: {
       type: String,
-      enum: ["pending", "processing", "completed", "cancelled"],
+      enum: {
+        values: ["pending", "processing", "completed", "cancelled"],
+        message: "Invalid booking status",
+      },
       default: "pending",
+      index: true,
     },
 
     poojaDate: {
       type: Date,
-      required: true,
+      required: [true, "Pooja date is required"],
+      index: true,
     },
 
     address: {
       type: bookingAddressSchema,
-      required: true,
+      required: [true, "Booking address is required"],
     },
+
     bookingID: {
       type: String,
       required: true,
       unique: true,
       trim: true,
     },
-
   },
   {
     timestamps: true,
+    toJSON: {
+      transform: (_doc, ret) => {
+        delete ret.__v;
+        return ret;
+      },
+    },
   }
 );
 
-const BookedPooja = mongoose.model(
-  "BookedPooja",
-  bookedPoojaSchema
-);
+bookedPoojaSchema.index({ createdAt: -1 });
+bookedPoojaSchema.index({ status: 1, createdAt: -1 });
+bookedPoojaSchema.index({ user: 1, createdAt: -1 });
+
+const BookedPooja = mongoose.model("BookedPooja", bookedPoojaSchema);
 
 export default BookedPooja;

@@ -1,61 +1,59 @@
-import Book from "../models/book.model.js";
 import BookedPooja from "../models/booked.pooja.model.js";
 import User from "../models/User.model.js";
 import PoojaDetails from "../models/pooja.model.js";
+import PoojaCategory from "../models/poojaCategory.model.js";
 import ContactUs from "../models/ContactUs.model.js";
+import DailyMantra from "../models/daily.mantra.model.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import { sendSuccess } from "../utils/apiResponse.js";
 
-export const adminHomeData = async (req, res) => {
-  try {
-    const [
-      totalBook,
-      totalBookings,
-      totalUser,
-      totalPooja,
-      totalContacts,
-      pendingBooking,
-      processingBooking,
-      completedBooking,
-      cancelledBooking,
-      pendingContact,
-      contactedContact,
-      completedContact,
-    ] = await Promise.all([
-      Book.countDocuments(),
-      BookedPooja.countDocuments(),
-      User.countDocuments(),
-      PoojaDetails.countDocuments(),
-      ContactUs.countDocuments(),
-      BookedPooja.countDocuments({ status: "pending" }),
-      BookedPooja.countDocuments({ status: "processing" }),
-      BookedPooja.countDocuments({ status: "completed" }),
-      BookedPooja.countDocuments({ status: "cancelled" }),
-      ContactUs.countDocuments({ status: "pending" }),
-      ContactUs.countDocuments({ status: "contacted" }),
-      ContactUs.countDocuments({ status: "completed" }),
-    ]);
+export const adminHomeData = asyncHandler(async (_req, res) => {
+  const [
+    totalBookings,
+    totalUser,
+    totalAdmins,
+    totalPooja,
+    totalCategories,
+    totalMantras,
+    totalContacts,
+    pendingBooking,
+    processingBooking,
+    completedBooking,
+    cancelledBooking,
+    pendingContact,
+    contactedContact,
+    completedContact,
+  ] = await Promise.all([
+    BookedPooja.countDocuments(),
+    User.countDocuments({ userType: "user" }),
+    User.countDocuments({ userType: "admin" }),
+    PoojaDetails.countDocuments(),
+    PoojaCategory.countDocuments(),
+    DailyMantra.countDocuments(),
+    ContactUs.countDocuments(),
+    BookedPooja.countDocuments({ status: "pending" }),
+    BookedPooja.countDocuments({ status: "processing" }),
+    BookedPooja.countDocuments({ status: "completed" }),
+    BookedPooja.countDocuments({ status: "cancelled" }),
+    ContactUs.countDocuments({ status: "pending" }),
+    ContactUs.countDocuments({ status: "contacted" }),
+    ContactUs.countDocuments({ status: "completed" }),
+  ]);
 
-    return res.status(200).json({
-      status: true,
-      message: "Admin dashboard data fetched successfully",
-      totalBook,
-      totalBookings,
-      totalUser,
-      totalPooja,
-      totalContacts,
-      pendingBooking,
-      processingBooking,
-      completedBooking,
-      cancelledBooking,
-      pendingContact,
-      contactedContact,
-      completedContact,
-    });
-  } catch (err) {
-    console.error("Admin Dashboard Error:", err);
-
-    return res.status(500).json({
-      status: false,
-      message: "Something went wrong in admin dashboard data API",
-    });
-  }
-};
+  return sendSuccess(res, 200, "Admin dashboard data fetched successfully", {
+    totalBookings,
+    totalUser,
+    totalAdmins,
+    totalPooja,
+    totalCategories,
+    totalMantras,
+    totalContacts,
+    pendingBooking,
+    processingBooking,
+    completedBooking,
+    cancelledBooking,
+    pendingContact,
+    contactedContact,
+    completedContact,
+  });
+});
