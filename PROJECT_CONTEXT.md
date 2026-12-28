@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-28
-- **Current Phase:** Phase 4 Completed (Next.js `apps/website` foundation & heritage devotional design system)
-- **Next Task:** **Phase 5 — Homepage Development (`apps/website` live-API `/` page)**
+- **Current Phase:** Phase 5 Completed (Full editorial Hindu-themed `/` Homepage wired to live APIs)
+- **Next Task:** **Phase 6 — Login (`/login`) & Registration (`/register`) Pages**
 
 ---
 
@@ -88,12 +88,12 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
 - **Phase 3:** Git initialized, monorepo restructured (`apps/api`, `apps/admin`, `apps/website`, `packages/shared`), unused files removed, `.gitignore`/`.env.example`/`LICENSE` added, full documentation baseline created.
 - **Phase 3B:** Backend security & auth overhaul completed — `MONGO_URI` env connection, CORS allowlist with `credentials: true`, HttpOnly cookie auth (`accessToken` + rotated `refreshToken`), `GET /auth/me`, `POST /auth/logout`, `POST /auth/refresh-token`, signed short-lived `resetToken` + `crypto.randomInt` 6-digit OTP + 5-attempt lockout, RBAC lockdown (`403 Forbidden`) across all admin reads & catalog mutations, `userType` privilege-escalation fix, `PUT /user/update-me`, Linux `User.model.js` import fixes, `userAddress` stray `r`/param fix + `PATCH /set-default/:addressId`, `createBook` `bookCoverImage` fix, `bookedPooja` `.title` + unique `PD-*` bookingID fix, `myBookings` query fix, `traceBooking` PII redaction, HTML escaping, passwordless `createAccount` email, global error handler, `200 []` empty lists, and 13 passing `node:test` unit tests.
 - **Phase 4:** Scaffolded `apps/website` (Next.js 15 App Router, JavaScript) with cohesive Hindu editorial design system (`#FFF8E9`, `#C46A24`, `#B58A3B`, `#472D22`), `Cormorant Garamond` + `DM Sans`, bespoke devotional photograph (`public/images/sacred-diya.jpg`), geometric diya/lotus/mandala SVG marks, jaali & double-hairline temple frames, reusable UI primitives (`Button`, `FormInput`, `PasswordInput`, `AlertBanner`, `Spinner`, `Container`), `ToastContext`, `AuthContext`, Axios client with `withCredentials: true` + single-flight refresh interceptor, `auth.service.js`, `pooja.service.js`, Yup `auth.schema.js`, `SiteHeader`, `SiteFooter`, `AuthShell`, themed foundation `/` and `404` page. `next build` verified cleanly (3.1s).
+- **Phase 5:** Built modular 7-section Homepage (`/`): `HeroSection`, `DailyMantraBanner` (live `/daily-mantra/random-mantra`), `SacredOfferings` (live `/poojaCategory` filter tabs + `/pooja-details` cards with loading/empty/retry states), `HowItWorks` (jaali 3-step progression), `TraditionFeature` (letterpress Bhagavad Gita plate + promises), `PanchangTeaser` (printed Almanac folio + live city-selectable `/panchang/get-panchang`), `FinalCta`, and `panchang.service.js`. `next build` verified cleanly (1.7s, 145 kB First Load JS).
 
 ## 8. Ongoing Features
 - None currently in progress (ready to start Phase 3B).
 
 ## 9. Pending Features (Upcoming Phases)
-- **Phase 5:** Premium devotional Homepage (`/`).
 - **Phase 6:** Login (`/login` with Remember Me) & Registration (`/register`, no Remember Me).
 - **Phase 7:** Forgot Password (`/forgot-password`) & Reset Password (`/reset-password`).
 - **Phase 8:** Backend integration & auth testing across both frontends.

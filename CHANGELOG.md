@@ -13,6 +13,7 @@ All notable changes to PoojaDekho are documented in this file.
 - Added `apps/api/tests/security-auth.test.js` using Node built-in test runner.
 
 ### Added
+- Built complete 7-section editorial Homepage (`/`) in `apps/website` with live pooja category filtering, pooja offerings grid, random daily mantra banner, city-selectable live Panchang Almanac folio, jaali 3-step progression, letterpress Bhagavad Gita tradition plate, and graceful loading/empty/error states (Phase 5).
 - Scaffolded `apps/website` (Next.js 15 App Router, JavaScript, Tailwind CSS v4, Formik, Yup, Axios, `lucide-react`) with cohesive Hindu editorial design system (`#FFF8E9`, `#C46A24`, `#B58A3B`, `#472D22`), bespoke diya artwork, custom geometric SVG marks, `SiteHeader`, `SiteFooter`, `AuthShell`, `AuthContext`, `ToastContext`, reusable form/UI primitives, and Axios single-flight refresh interceptor (Phase 4).
 - Initialized Git repository on `main` branch.
 - Created monorepo structure (`apps/api`, `apps/admin`, `apps/website`, `packages/shared`, `docs/`).

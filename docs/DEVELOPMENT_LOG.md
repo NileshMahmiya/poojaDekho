@@ -36,3 +36,10 @@
 - Added `src/services/apiClient.js` (`withCredentials: true` + single-flight `/auth/refresh-token` retry), `auth.service.js`, `pooja.service.js`, `auth.schema.js` (Yup), `AuthContext`, `ToastContext`, reusable UI primitives (`Button`, `FormInput`, `PasswordInput`, `AlertBanner`, `Spinner`, `Container`), shared layouts (`SiteHeader`, `SiteFooter`, `AuthShell`), foundation `/` and themed `not-found.js`.
 - Verified `npm run build` compiled cleanly in 3.1s (139 kB First Load JS on `/`).
 - **Next:** Phase 5 — Homepage Development (`/` wired to live pooja & mantra APIs).
+
+## 2026-12-28 — Phase 5: Homepage Development (`apps/website`, `/`)
+- Added `src/services/panchang.service.js` with 5 Indian cities (Ujjain, Varanasi, New Delhi, Jaipur, Mumbai) wired to `GET /api/v1/panchang/get-panchang`.
+- Built 7 modular heritage homepage components under `src/components/home/`: `HeroSection`, `DailyMantraBanner`, `SacredOfferings`, `HowItWorks`, `TraditionFeature`, `PanchangTeaser`, and `FinalCta`.
+- Note: Image generation for 2 extra secondary photos returned temporary HTTP 503 capacity errors; crafted letterpress sandalwood/gold editorial plates instead (zero broken image paths; photos can be swapped in anytime later).
+- Verified `cd apps/website && npm run build` succeeded in 1.7s with zero errors (145 kB First Load JS on `/`).
+- **Next:** Phase 6 — Login (`/login`) & Registration (`/register`) pages using Formik + Yup inside `AuthShell`.
