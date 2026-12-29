@@ -3,14 +3,11 @@
 import React from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
-/**
- * Thin saffron scroll progress line at the top edge of the viewport.
- */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
-    damping: 30,
+    damping: 32,
     restDelta: 0.001,
   });
 

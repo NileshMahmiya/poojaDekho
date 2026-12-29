@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Sunrise, Sunset } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { MotionReveal } from "@/components/ui/MotionReveal";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { LocationSearchInput } from "@/components/panchang/LocationSearchInput";
 import {
   DEFAULT_LOCATION,
@@ -34,8 +34,7 @@ const LABELS = {
   },
   hi: {
     heading: "आज का पंचांग",
-    subtitle:
-      "तिथि, शहर और भाषा चुनकर आज का सटीक वैदिक समय देखें।",
+    subtitle: "तिथि, शहर और भाषा चुनकर आज का सटीक वैदिक समय देखें।",
     vara: "वार",
     tithi: "तिथि",
     nakshatra: "नक्षत्र",
@@ -102,13 +101,13 @@ export function PanchangSneakPeek() {
   )}&lang=${lang}`;
 
   return (
-    <section className="bg-forest py-20 text-chalk sm:py-26">
+    <section className="jaali-subtle bg-forest py-20 text-chalk sm:py-26">
       <Container>
-        <MotionReveal className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2
-                className={`text-3xl font-medium tracking-[-0.02em] text-chalk sm:text-5xl ${
+                className={`text-4xl font-semibold tracking-[-0.01em] text-white sm:text-5xl ${
                   lang === "hi" ? "font-devanagari" : "font-display"
                 }`}
               >
@@ -118,7 +117,7 @@ export function PanchangSneakPeek() {
               <div
                 role="group"
                 aria-label="Panchang language"
-                className="inline-flex rounded-full border border-chalk/25 bg-forest-deep p-1 text-xs font-semibold"
+                className="inline-flex rounded-full border border-gold-light/40 bg-forest-deep p-1 text-xs font-semibold"
               >
                 {[
                   { code: "en", label: "EN" },
@@ -130,12 +129,12 @@ export function PanchangSneakPeek() {
                     onClick={() => setLang(opt.code)}
                     className={`relative min-h-[32px] cursor-pointer rounded-full px-3.5 transition-colors ${
                       opt.code === "hi" ? "font-devanagari" : ""
-                    } ${lang === opt.code ? "text-white" : "text-mist hover:text-chalk"}`}
+                    } ${lang === opt.code ? "text-white" : "text-mist hover:text-white"}`}
                   >
                     {lang === opt.code && (
                       <motion.span
                         layoutId="home-panchang-lang"
-                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
                         className="absolute inset-0 rounded-full bg-saffron"
                       />
                     )}
@@ -145,11 +144,11 @@ export function PanchangSneakPeek() {
               </div>
             </div>
 
-            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-chalk/80">
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-chalk/85">
               {t.subtitle}
             </p>
 
-            <div className="mt-8 space-y-3.5 text-brown">
+            <div className="mt-8 space-y-3.5 text-charcoal">
               <div className="relative">
                 <Calendar
                   className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-saffron"
@@ -160,7 +159,7 @@ export function PanchangSneakPeek() {
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   aria-label="Select Panchang date"
-                  className="tabular-nums min-h-[46px] w-full rounded-[4px] border border-transparent bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/30 focus:outline-none"
+                  className="tabular-nums min-h-[46px] w-full rounded-[4px] border border-gold-light/40 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-charcoal focus:border-saffron focus:ring-2 focus:ring-saffron/30 focus:outline-none"
                 />
               </div>
 
@@ -171,32 +170,33 @@ export function PanchangSneakPeek() {
               />
             </div>
 
-            <p className="mt-5 text-xs text-chalk/75">
+            <p className="mt-5 text-xs text-gold-light">
               {location.city}
               {location.state ? `, ${location.state}` : ""}, IST
             </p>
-          </div>
+          </Reveal>
 
           <div className="flex flex-col justify-between lg:col-span-7">
             {loading ? (
               <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="space-y-2 border-t border-chalk/20 pt-4">
+                  <div key={i} className="space-y-2 border-t border-gold-light/25 pt-4">
                     <div className="h-3 w-14 animate-pulse rounded bg-forest-deep" />
                     <div className="h-7 w-24 animate-pulse rounded bg-forest-deep" />
                   </div>
                 ))}
               </div>
             ) : offline || !panchang ? (
-              <div className="border-t border-chalk/20 pt-6 text-sm leading-relaxed text-chalk/80">
+              <div className="border-t border-gold-light/25 pt-6 text-sm leading-relaxed text-chalk/85">
                 {t.offline}
               </div>
             ) : (
               <>
-                <dl
+                <StaggerGroup
                   className={`grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 ${
                     lang === "hi" ? "font-devanagari" : ""
                   }`}
+                  stagger={0.06}
                 >
                   {[
                     { label: t.vara, value: panchang.vara },
@@ -206,29 +206,35 @@ export function PanchangSneakPeek() {
                     { label: t.masa, value: panchang.masa },
                     { label: t.yoga, value: panchang.yoga?.[0]?.name },
                   ].map((cell) => (
-                    <div key={cell.label} className="border-t border-chalk/20 pt-4">
-                      <dt className="text-xs font-medium text-chalk/75">
+                    <StaggerItem
+                      key={cell.label}
+                      className="border-t border-gold-light/35 pt-4"
+                    >
+                      <dt className="text-xs font-medium text-gold-light">
                         {cell.label}
                       </dt>
-                      <dd className="mt-1.5 font-display text-2xl font-medium text-white sm:text-[1.75rem]">
+                      <dd className="mt-1.5 font-display text-2xl font-semibold text-white sm:text-[1.85rem]">
                         {safeText(cell.value)}
                       </dd>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </dl>
+                </StaggerGroup>
 
-                <div className="mt-10 grid gap-4 border-t border-chalk/20 pt-6 text-sm sm:grid-cols-2">
+                <Reveal
+                  delay={0.2}
+                  className="mt-10 grid gap-4 border-t border-gold-light/30 pt-6 text-sm sm:grid-cols-2"
+                >
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                     <span className="tabular-nums inline-flex items-center gap-2 text-white">
                       <Sunrise className="h-4 w-4 text-gold-light" strokeWidth={1.8} />
-                      <span className="text-chalk/75">{t.sunrise}</span>
+                      <span className="text-chalk/80">{t.sunrise}</span>
                       <span className="font-semibold">
                         {panchang.sunrise || "Not available"}
                       </span>
                     </span>
                     <span className="tabular-nums inline-flex items-center gap-2 text-white">
                       <Sunset className="h-4 w-4 text-gold-light" strokeWidth={1.8} />
-                      <span className="text-chalk/75">{t.sunset}</span>
+                      <span className="text-chalk/80">{t.sunset}</span>
                       <span className="font-semibold">
                         {panchang.sunset || "Not available"}
                       </span>
@@ -249,21 +255,26 @@ export function PanchangSneakPeek() {
                       </span>
                     )}
                   </div>
-                </div>
+                </Reveal>
               </>
             )}
 
-            <div className="mt-10 flex sm:justify-end">
-              <Link
-                href={fullPanchangHref}
-                className="sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
-              >
-                <span>{t.cta}</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={2} />
-              </Link>
-            </div>
+            <Reveal delay={0.25} className="mt-10 flex sm:justify-end">
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  href={fullPanchangHref}
+                  className="sacred-focus group inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
+                >
+                  <span>{t.cta}</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    strokeWidth={2}
+                  />
+                </Link>
+              </motion.div>
+            </Reveal>
           </div>
-        </MotionReveal>
+        </div>
       </Container>
     </section>
   );

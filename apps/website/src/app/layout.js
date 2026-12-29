@@ -1,24 +1,24 @@
 import React from "react";
 import {
-  Newsreader,
-  Plus_Jakarta_Sans,
+  Cormorant_Garamond,
+  Manrope,
   Noto_Serif_Devanagari,
 } from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/components/layout/Providers";
 
-const newsreader = Newsreader({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -42,9 +42,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${jakarta.variable} ${notoDevanagari.variable}`}
+      className={`${cormorant.variable} ${manrope.variable} ${notoDevanagari.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-cream font-sans text-brown antialiased">
+      <body className="flex min-h-screen flex-col bg-cream font-sans text-charcoal antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

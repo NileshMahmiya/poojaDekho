@@ -23,7 +23,7 @@ export default function ContactUsPage() {
 
         <section className="py-18 sm:py-24">
           <Container className="max-w-3xl">
-            <div className="divide-y divide-rule border-y border-rule">
+            <div className="divide-y divide-gold/30 border-y border-gold/35">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
                 className="sacred-focus group flex flex-col justify-between gap-4 py-9 transition-colors hover:bg-white sm:flex-row sm:items-center sm:px-6"

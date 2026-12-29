@@ -1,69 +1,95 @@
 @import "tailwindcss";
 
-@theme {
-  /* PoojaDekho — Warm Ivory, Deep Saffron, Antique Gold, Forest Green & Charcoal */
-  --color-cream: #fbf8f3;
-  --color-ivory: #ffffff;
-  --color-parchment: #f3ede3;
-  --color-parchment-deep: #e3d9ca;
-  --color-forest: #1c4532;
-  --color-forest-deep: #143324;
-  --color-charcoal: #1c1917;
-  --color-charcoal-soft: #2b2623;
-
-  /* Typography inks (WCAG AA+ contrast) */
-  --color-brown: #1c1917;
-  --color-ink: #302b27;
-  --color-ink-muted: #5c544d;
-  --color-chalk: #faf7f2;
-  --color-mist: #d6cfc4;
-
-  /* Intentional Indian heritage accents */
-  --color-saffron: #c4511d;
-  --color-saffron-deep: #9c3d13;
-  --color-saffron-soft: #f9ebe4;
-  --color-gold: #9e7428;
-  --color-gold-light: #e2c483;
-  --color-sindoor: #8b2020;
-  --color-rule: #e4dbcd;
-
-  /* Semantic */
-  --color-sacred-green: #1c5c3b;
-  --color-sacred-green-bg: #eaf4ee;
-  --color-kumkum: #a12020;
-  --color-kumkum-bg: #fbeeee;
-
-  /* Typography */
-  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", Georgia, serif;
-
-  /* Restrained editorial shadows */
-  --shadow-card: 0 10px 28px -18px rgba(28, 25, 23, 0.16);
-  --shadow-popover: 0 18px 40px -14px rgba(28, 25, 23, 0.18);
-}
-
 :root {
   color-scheme: light;
-  caret-color: #c4511d;
-  scrollbar-color: #d4cabd #fbf8f3;
+
+  /* Mandatory PoojaDekho Brand Colour Tokens */
+  --bg-primary: #f8f5ef;
+  --bg-secondary: #efe7db;
+  --color-white-pure: #ffffff;
+  --brand-primary: #e85d24;
+  --brand-primary-hover: #c94b18;
+  --brand-primary-soft: #fcece5;
+  --brand-secondary: #183b32;
+  --brand-secondary-hover: #112b24;
+  --accent-gold: #c69a52;
+  --accent-gold-light: #e3c894;
+  --text-primary: #24221f;
+  --text-muted: #5a544c;
+  --border-subtle: rgba(198, 154, 82, 0.32);
+  --border-strong: rgba(198, 154, 82, 0.58);
+  --border-neutral: #dfd4c4;
+
+  /* Semantic tokens */
+  --status-success: #183b32;
+  --status-success-bg: #e7f1ee;
+  --status-error: #a52422;
+  --status-error-bg: #faeaea;
+
+  /* Elevation & timing */
+  --shadow-card: 0 10px 30px -18px rgba(36, 34, 31, 0.16);
+  --shadow-card-hover: 0 20px 42px -18px rgba(36, 34, 31, 0.22);
+  --shadow-popover: 0 18px 40px -14px rgba(36, 34, 31, 0.2);
+
+  caret-color: var(--brand-primary);
+  scrollbar-color: #d6c9b6 var(--bg-primary);
   scrollbar-width: thin;
+}
+
+@theme {
+  /* Tailwind v4 theme aliases mapped directly to mandatory tokens */
+  --color-cream: #f8f5ef;
+  --color-ivory: #f8f5ef;
+  --color-sandstone: #efe7db;
+  --color-parchment: #efe7db;
+  --color-parchment-deep: #dfd4c4;
+  --color-forest: #183b32;
+  --color-forest-deep: #112b24;
+  --color-charcoal: #24221f;
+  --color-charcoal-soft: #35312c;
+  --color-brown: #24221f;
+  --color-ink: #35312c;
+  --color-ink-muted: #5a544c;
+  --color-chalk: #f8f5ef;
+  --color-mist: #dcd3c5;
+  --color-saffron: #e85d24;
+  --color-saffron-deep: #c94b18;
+  --color-saffron-soft: #fcece5;
+  --color-gold: #c69a52;
+  --color-gold-light: #e3c894;
+  --color-sindoor: #9c2b23;
+  --color-rule: #dfd4c4;
+  --color-sacred-green: #183b32;
+  --color-sacred-green-bg: #e7f1ee;
+  --color-kumkum: #a52422;
+  --color-kumkum-bg: #faeaea;
+
+  /* Typography */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", Georgia, serif;
+
+  /* Shadows */
+  --shadow-card: 0 10px 30px -18px rgba(36, 34, 31, 0.16);
+  --shadow-card-hover: 0 20px 42px -18px rgba(36, 34, 31, 0.22);
+  --shadow-popover: 0 18px 40px -14px rgba(36, 34, 31, 0.2);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #fbf8f3;
+  background-color: var(--bg-primary);
+  overflow-x: clip;
 }
 
 body {
-  background-color: #fbf8f3;
-  color: #1c1917;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -80,7 +106,7 @@ p {
 }
 
 ::selection {
-  background-color: #c4511d;
+  background-color: var(--brand-primary);
   color: #ffffff;
 }
 
@@ -90,22 +116,21 @@ p {
 }
 
 ::-webkit-scrollbar-track {
-  background: #fbf8f3;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4cabd;
+  background: #d6c9b6;
   border-radius: 9999px;
-  border: 2px solid #fbf8f3;
+  border: 2px solid var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9e7428;
+  background: var(--accent-gold);
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
 }
 
 .font-devanagari {
@@ -117,14 +142,25 @@ p {
 }
 
 .sacred-focus:focus-visible {
-  outline: 2px solid #c4511d;
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
-/* Clean flat bordered container */
+/* Subtle Indian geometric lattice texture for accent bands only */
+.jaali-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(198, 154, 82, 0.055) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(198, 154, 82, 0.055) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(198, 154, 82, 0.055) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(198, 154, 82, 0.055) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+}
+
+/* Clean flat bordered panel using antique gold tint */
 .editorial-panel {
   background-color: #ffffff;
-  border: 1px solid #e4dbcd;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
 }
 
@@ -141,13 +177,46 @@ p {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: pdMarquee 44s linear infinite;
+  animation: pdMarquee 46s linear infinite;
   will-change: transform;
 }
 
 .marquee-wrapper:hover .marquee-track,
 .marquee-wrapper:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+/* Subtle horizontal shimmer for pooja card accent border on hover */
+.pooja-card {
+  border: 1px solid var(--border-neutral);
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition:
+    border-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pooja-card:hover {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.pooja-card-featured {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background-color: var(--bg-secondary);
+  transition:
+    border-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pooja-card-featured:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -179,7 +248,7 @@ p {
   }
   .editorial-panel {
     box-shadow: none !important;
-    border: 1px solid #d4cabd !important;
+    border: 1px solid #c69a52 !important;
     border-radius: 4px !important;
     break-inside: avoid;
   }

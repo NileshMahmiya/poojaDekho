@@ -115,7 +115,7 @@ export function LoginForm() {
           checked={formik.values.rememberMe}
           onChange={formik.handleChange}
           disabled={formik.isSubmitting}
-          className="h-4 w-4 cursor-pointer rounded-sm border-rule accent-[#c4511d]"
+          className="h-4 w-4 cursor-pointer rounded-sm border-rule accent-[#e85d24]"
         />
         <span className="text-sm text-ink">
           Remember me on this device

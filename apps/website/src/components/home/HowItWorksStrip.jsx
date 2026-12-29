@@ -1,6 +1,14 @@
+"use client";
+
 import React from "react";
 import { Container } from "@/components/ui/Container";
-import { MotionReveal } from "@/components/ui/MotionReveal";
+import {
+  GoldHairline,
+  LotusOrnament,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/motion";
 
 const STEPS = [
   {
@@ -27,29 +35,35 @@ const STEPS = [
 
 export function HowItWorksStrip() {
   return (
-    <section className="border-y border-rule bg-parchment py-18 sm:py-22">
+    <section className="bg-sandstone py-18 sm:py-22">
       <Container>
-        <MotionReveal>
-          <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.02em] text-brown sm:text-4xl">
+        <Reveal className="text-center">
+          <h2 className="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.015em] text-charcoal sm:text-5xl">
             How booking works
           </h2>
-        </MotionReveal>
+          <LotusOrnament className="mt-4" />
+        </Reveal>
 
-        <div className="mt-10 grid gap-8 border-t border-parchment-deep pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step, idx) => (
-            <MotionReveal key={step.num} delay={idx * 0.06}>
-              <p className="tabular-nums font-display text-3xl font-normal text-gold">
+        <GoldHairline className="mt-10" />
+
+        <StaggerGroup
+          className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          stagger={0.09}
+        >
+          {STEPS.map((step) => (
+            <StaggerItem key={step.num}>
+              <p className="tabular-nums font-display text-4xl font-semibold text-gold">
                 {step.num}
               </p>
-              <h3 className="mt-3 font-display text-2xl font-medium text-brown">
+              <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 {step.desc}
               </p>
-            </MotionReveal>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </Container>
     </section>
   );

@@ -3,25 +3,27 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandMark";
+import { ImageReveal, Reveal } from "@/components/ui/motion";
 
 export function AuthShell({ title, subtitle, children, footer = null }) {
   return (
     <div className="grid min-h-screen bg-cream lg:grid-cols-12">
-      <aside className="relative hidden overflow-hidden bg-charcoal lg:col-span-5 lg:flex lg:flex-col lg:justify-between xl:col-span-6">
-        <Image
-          src="/images/temple-sunrise.jpg"
-          alt="Carved sandstone Indian temple courtyard at sunrise"
-          fill
-          priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-center"
-        />
+      <aside className="relative hidden overflow-hidden bg-forest lg:col-span-5 lg:flex lg:flex-col lg:justify-between xl:col-span-6">
+        <ImageReveal immediate duration={1.15} direction="center" className="absolute inset-0">
+          <Image
+            src="/images/temple-sunrise.jpg"
+            alt="Carved sandstone Indian temple courtyard at sunrise"
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-center"
+          />
+        </ImageReveal>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/88 via-charcoal/25 to-charcoal/50"
+          className="absolute inset-0 bg-gradient-to-t from-charcoal/88 via-forest/28 to-forest-deep/52"
         />
 
         <div className="relative z-10 p-10 xl:p-12">
@@ -29,7 +31,7 @@ export function AuthShell({ title, subtitle, children, footer = null }) {
         </div>
 
         <div className="relative z-10 max-w-md p-10 xl:p-12">
-          <p className="font-display text-2xl leading-snug font-normal text-chalk xl:text-3xl">
+          <p className="font-display text-3xl leading-snug font-medium text-white">
             Manage your pooja bookings, profile details, and saved dates in one
             place.
           </p>
@@ -43,21 +45,16 @@ export function AuthShell({ title, subtitle, children, footer = null }) {
           </div>
           <Link
             href="/"
-            className="sacred-focus ml-auto inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-ink-muted transition-colors hover:text-brown"
+            className="sacred-focus ml-auto inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-ink-muted transition-colors hover:text-saffron"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
             Back to home
           </Link>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto my-10 w-full max-w-[420px]"
-        >
+        <Reveal immediate duration={0.6} y={16} className="mx-auto my-10 w-full max-w-[420px]">
           <div className="mb-8">
-            <h1 className="font-display text-3xl font-medium tracking-[-0.02em] text-brown sm:text-4xl">
+            <h1 className="font-display text-4xl font-semibold tracking-[-0.015em] text-charcoal">
               {title}
             </h1>
             {subtitle && (
@@ -74,7 +71,7 @@ export function AuthShell({ title, subtitle, children, footer = null }) {
               {footer}
             </div>
           )}
-        </motion.div>
+        </Reveal>
 
         <p className="text-center text-xs text-ink-muted">
           &copy; {new Date().getFullYear()} PoojaDekho

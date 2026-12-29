@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 
 /**
- * Architectural monoline diya emblem for PoojaDekho.
+ * Refined monoline diya mark in antique gold and saffron.
  */
 export function SacredEmblem({ className = "h-6 w-6" }) {
   return (
@@ -13,20 +13,28 @@ export function SacredEmblem({ className = "h-6 w-6" }) {
       className={className}
       aria-hidden="true"
     >
-      <path
-        d="M16 4.5C18.8 8.8 21.5 11.9 21.5 15.2C21.5 18.2 19 20.5 16 20.5C13 20.5 10.5 18.2 10.5 15.2C10.5 11.9 13.2 8.8 16 4.5Z"
+      <circle
+        cx="16"
+        cy="16"
+        r="13.5"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1"
+        strokeOpacity="0.45"
+      />
+      <path
+        d="M16 6.5C18.5 10 20.6 12.6 20.6 15.2C20.6 17.8 18.6 19.8 16 19.8C13.4 19.8 11.4 17.8 11.4 15.2C11.4 12.6 13.5 10 16 6.5Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
         strokeLinejoin="round"
       />
       <path
-        d="M16 11C17.2 12.6 18 13.9 18 15.2C18 16.4 17.1 17.3 16 17.3C14.9 17.3 14 16.4 14 15.2C14 13.9 14.8 12.6 16 11Z"
+        d="M16 11.5C17 12.9 17.6 14 17.6 15.2C17.6 16.2 16.9 17 16 17C15.1 17 14.4 16.2 14.4 15.2C14.4 14 15 12.9 16 11.5Z"
         fill="currentColor"
       />
       <path
-        d="M6.5 21.8C9 25.3 12.3 26.8 16 26.8C19.7 26.8 23 25.3 25.5 21.8H6.5Z"
+        d="M8.5 21.2C10.7 24 13.2 25.3 16 25.3C18.8 25.3 21.3 24 23.5 21.2H8.5Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.35"
         strokeLinejoin="round"
       />
     </svg>
@@ -42,17 +50,17 @@ export function BrandLogo({ tone = "dark", href = "/", showTagline = false }) {
       className="sacred-focus group inline-flex items-center gap-2.5 rounded-sm"
     >
       <SacredEmblem
-        className={`h-7 w-7 transition-transform duration-300 group-hover:scale-105 ${
-          isLight ? "text-gold-light" : "text-saffron"
+        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-105 ${
+          isLight ? "text-gold-light" : "text-gold"
         }`}
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[1.42rem] font-medium tracking-[-0.02em] ${
-            isLight ? "text-chalk" : "text-brown"
+          className={`font-display text-[1.6rem] font-semibold tracking-[-0.01em] ${
+            isLight ? "text-white" : "text-charcoal"
           }`}
         >
-          PoojaDekho
+          Pooja<span className={isLight ? "text-gold-light" : "text-saffron"}>Dekho</span>
         </span>
         {showTagline && (
           <span

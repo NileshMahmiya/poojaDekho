@@ -1,23 +1,26 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import { Spinner } from "./Spinner";
 
 const VARIANTS = {
   primary:
     "bg-saffron text-white border border-saffron hover:bg-saffron-deep hover:border-saffron-deep",
   secondary:
-    "bg-transparent text-brown border border-brown/25 hover:border-brown hover:bg-parchment",
-  forest:
-    "bg-forest text-chalk border border-forest hover:bg-forest-deep hover:border-forest-deep",
+    "bg-forest text-white border border-forest hover:bg-forest-deep hover:border-forest-deep",
+  outline:
+    "bg-transparent text-charcoal border border-gold/70 hover:border-saffron hover:text-saffron hover:bg-saffron-soft/45",
   lightOutline:
-    "bg-transparent text-chalk border border-chalk/35 hover:bg-chalk/10",
+    "bg-transparent text-white border border-gold-light/65 hover:bg-white/12 hover:border-gold-light",
   ghost:
-    "bg-transparent text-brown border border-transparent hover:bg-parchment",
+    "bg-transparent text-charcoal border border-transparent hover:bg-sandstone",
 };
 
 const SIZES = {
-  sm: "px-4 py-2 text-xs font-semibold",
-  md: "px-5 py-2.5 text-sm font-semibold",
-  lg: "px-7 py-3.5 text-sm font-semibold",
+  sm: "px-4 py-2 text-xs font-semibold tracking-[0.02em]",
+  md: "px-5 py-2.5 text-sm font-semibold tracking-[0.01em]",
+  lg: "px-7 py-3.5 text-sm font-semibold tracking-[0.02em]",
 };
 
 export function Button({
@@ -34,16 +37,19 @@ export function Button({
   const isDisabled = disabled || loading;
 
   return (
-    <button
+    <motion.button
       type={type}
       disabled={isDisabled}
-      className={`sacred-focus inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[4px] transition-colors duration-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 ${
+      whileHover={isDisabled ? undefined : { y: -1.5 }}
+      whileTap={isDisabled ? undefined : { scale: 0.97 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className={`sacred-focus group inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[4px] transition-colors duration-250 disabled:cursor-not-allowed disabled:opacity-60 ${
         VARIANTS[variant] || VARIANTS.primary
       } ${SIZES[size] || SIZES.md} ${fullWidth ? "w-full" : ""} ${className}`}
       {...rest}
     >
       {loading && <Spinner className="h-4 w-4" />}
-      <span>{children}</span>
-    </button>
+      <span className="inline-flex items-center gap-2">{children}</span>
+    </motion.button>
   );
 }
