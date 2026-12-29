@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import { after, before, describe, it } from "node:test";
 
 // Set required env secrets before loading the Express app
@@ -11,6 +12,11 @@ process.env.COOKIE_SECURE = "false";
 
 const { app } = await import("../src/app.js");
 const { signAccessToken } = await import("../src/utils/tokens.js");
+const {
+  parsePoojaAmountRupees,
+  verifyRazorpaySignature,
+  verifyWebhookSignature,
+} = await import("../src/utils/razorpay.js");
 
 let server;
 let baseUrl;
@@ -304,5 +310,91 @@ describe("Public Panchang endpoint (used by website Homepage)", () => {
     });
     // Should reach validation (400), NOT 401
     assert.equal(res.status, 400);
+  });
+});
+
+describe("Razorpay payment utilities & endpoints", () => {
+  it("parses stored pooja prices safely into positive rupee amounts", () => {
+    assert.equal(parsePoojaAmountRupees("2100"), 2100);
+    assert.equal(parsePoojaAmountRupees("₹2,100.50"), 2100.5);
+    assert.equal(parsePoojaAmountRupees(501), 501);
+    assert.equal(parsePoojaAmountRupees("On consultation"), 0);
+    assert.equal(parsePoojaAmountRupees(""), 0);
+  });
+
+  it("verifies valid Razorpay Checkout HMAC-SHA256 signatures and rejects tampered data", () => {
+    const prev = process.env.RAZORPAY_KEY_SECRET;
+    process.env.RAZORPAY_KEY_SECRET = "test_secret_12345";
+    const orderId = "order_test_001";
+    const paymentId = "pay_test_001";
+    const validSig = crypto
+      .createHmac("sha256", "test_secret_12345")
+      .update(`${orderId}|${paymentId}`)
+      .digest("hex");
+
+    assert.equal(
+      verifyRazorpaySignature({ orderId, paymentId, signature: validSig }),
+      true
+    );
+    assert.equal(
+      verifyRazorpaySignature({
+        orderId,
+        paymentId: "pay_tampered",
+        signature: validSig,
+      }),
+      false
+    );
+    assert.equal(
+      verifyRazorpaySignature({ orderId, paymentId, signature: "bad" }),
+      false
+    );
+    process.env.RAZORPAY_KEY_SECRET = prev || "";
+  });
+
+  it("verifies raw-body webhook HMAC signatures", () => {
+    const prev = process.env.RAZORPAY_WEBHOOK_SECRET;
+    process.env.RAZORPAY_WEBHOOK_SECRET = "wh_secret_abc";
+    const rawBody = JSON.stringify({ event: "payment.captured" });
+    const validSig = crypto
+      .createHmac("sha256", "wh_secret_abc")
+      .update(rawBody)
+      .digest("hex");
+
+    assert.equal(verifyWebhookSignature({ rawBody, signature: validSig }), true);
+    assert.equal(
+      verifyWebhookSignature({ rawBody: rawBody + " ", signature: validSig }),
+      false
+    );
+    process.env.RAZORPAY_WEBHOOK_SECRET = prev || "";
+  });
+
+  it("validates required fields on payment endpoints and rejects invalid webhook signatures", async () => {
+    const summary = await request("/api/v1/payment/checkout-summary");
+    assert.equal(summary.res.status, 400);
+
+    const create = await request("/api/v1/payment/create-order", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    assert.equal(create.res.status, 400);
+
+    const verify = await request("/api/v1/payment/verify", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    assert.equal(verify.res.status, 400);
+
+    const failed = await request("/api/v1/payment/mark-failed", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    assert.equal(failed.res.status, 400);
+
+    const hook = await request("/api/v1/payment/webhook", {
+      method: "POST",
+      headers: { "x-razorpay-signature": "invalid" },
+      body: JSON.stringify({ event: "payment.captured" }),
+    });
+    assert.equal(hook.res.status, 400);
   });
 });

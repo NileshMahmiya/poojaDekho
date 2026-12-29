@@ -4,6 +4,7 @@ import PoojaDetails from "../models/pooja.model.js";
 import bookingSuccessEmail from "../services/bookingSuccessEmail.js";
 import sendMail from "../utils/send.main.js";
 import asyncHandler from "../utils/asyncHandler.js";
+import { parsePoojaAmountRupees } from "../utils/razorpay.js";
 import {
   EMAIL_REGEX,
   buildPaginationMeta,
@@ -53,6 +54,8 @@ export const bookPooja = asyncHandler(async (req, res) => {
     return sendError(res, 404, "Pooja not found");
   }
 
+  const amountRupees = parsePoojaAmountRupees(selectedPooja.price);
+  const paymentRequired = amountRupees > 0;
   const bookingId = generateBookingId();
   const booking = await BookedPooja.create({
     user: req.user?._id || null,
@@ -64,9 +67,14 @@ export const bookPooja = asyncHandler(async (req, res) => {
     address,
     status: "pending",
     bookingID: bookingId,
+    amount: amountRupees,
+    currency: "INR",
+    paymentStatus: paymentRequired ? "pending" : "not_required",
   });
 
-  if (normalizedEmail) {
+  // For consultation-priced poojas (no online payment), confirm immediately via email.
+  // For priced poojas, confirmation email is sent once Razorpay payment is verified.
+  if (normalizedEmail && !paymentRequired) {
     try {
       await sendMail({
         to: normalizedEmail,
@@ -79,6 +87,8 @@ export const bookPooja = asyncHandler(async (req, res) => {
           mobile,
           email: normalizedEmail,
           address,
+          amount: 0,
+          paymentStatus: "not_required",
         }),
       });
     } catch (mailError) {
@@ -86,7 +96,14 @@ export const bookPooja = asyncHandler(async (req, res) => {
     }
   }
 
-  return sendSuccess(res, 201, "Pooja booked successfully", { booking });
+  return sendSuccess(
+    res,
+    201,
+    paymentRequired
+      ? "Booking created. Proceed to payment."
+      : "Pooja booked successfully",
+    { booking, paymentRequired }
+  );
 });
 
 export const fetchAllBookedPooja = asyncHandler(async (req, res) => {

@@ -128,10 +128,18 @@ export function MyBookingsClient() {
                   </span>
                   <Link
                     href={`/track-booking?bookingId=${encodeURIComponent(b.bookingID || "")}`}
-                    className="text-xs font-semibold text-saffron hover:underline"
+                    className="text-xs font-semibold text-forest hover:underline"
                   >
                     View status
                   </Link>
+                  {b.amount > 0 && b.paymentStatus !== "paid" && (
+                    <Link
+                      href={`/checkout?bookingId=${encodeURIComponent(b.bookingID || "")}`}
+                      className="rounded-[4px] bg-saffron px-3 py-1 text-xs font-semibold text-white hover:bg-saffron-deep"
+                    >
+                      Pay ₹{b.amount}
+                    </Link>
+                  )}
                 </div>
               </div>
             </article>

@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { AlertBanner } from "@/components/ui/AlertBanner";
@@ -160,6 +161,32 @@ export function TrackBookingClient() {
                 <dt className="text-xs text-ink-muted">Location</dt>
                 <dd className="mt-1 text-brown">
                   {[trace.city, trace.state].filter(Boolean).join(", ") || "Not available"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-ink-muted">Payment status</dt>
+                <dd className="mt-1 flex flex-wrap items-center gap-3">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                      trace.paymentStatus === "paid"
+                        ? "bg-sacred-green-bg text-forest"
+                        : trace.paymentStatus === "failed"
+                        ? "bg-kumkum-bg text-kumkum"
+                        : "bg-saffron-soft text-saffron"
+                    }`}
+                  >
+                    {trace.paymentStatus === "not_required"
+                      ? "On consultation"
+                      : trace.paymentStatus || "pending"}
+                  </span>
+                  {trace.amount > 0 && trace.paymentStatus !== "paid" && (
+                    <Link
+                      href={`/checkout?bookingId=${encodeURIComponent(trace.bookingID)}`}
+                      className="text-xs font-semibold text-saffron hover:underline"
+                    >
+                      Pay ₹{trace.amount} now
+                    </Link>
+                  )}
                 </dd>
               </div>
             </dl>

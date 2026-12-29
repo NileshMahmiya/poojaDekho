@@ -1,6 +1,6 @@
 # API Documentation — PoojaDekho (`/api/v1`)
 
-*Reflects the **active verified** backend routes in `apps/api/src/router/` (40/40 passing tests).*
+*Reflects the **active verified** backend routes in `apps/api/src/router/` (44/44 passing tests).*
 *Removed modules: `book`, `book-category`, `samagri-item`, `qt-type`, `samagriList`, `daily-mantra` (all return `404`).*
 
 ## Conventions
@@ -42,11 +42,16 @@
 - Public `GET`: `getAll-pooja-category`, `get-pooja-category/:id`, `get-all-poojas`, `most-selling`, `get-pooja/:id`.
 - Admin-only `POST/PUT/DELETE`: category delete blocked with `409` if linked poojas exist; `isMostSelling` boolean supported on create/update; pooja image cleanup runs on update/delete.
 
-## 5. Bookings (`/api/v1/booking`, `/api/v1/myBookings`, `/api/v1/trace`)
-- `POST /booking/book-pooja` (`optionalAuthMiddleware`) — supports **both guest and authenticated bookings**; generates CSPRNG unique `PD-XXXXXXXX` and sends confirmation email with prominent `bookingID`.
+## 5. Bookings & Razorpay Payments (`/api/v1/booking`, `/api/v1/payment`, `/api/v1/myBookings`, `/api/v1/trace`)
+- `POST /booking/book-pooja` (`optionalAuthMiddleware`) — supports **both guest and authenticated bookings**; computes `amount` server-side from `PoojaDetails.price`, generates CSPRNG unique `PD-XXXXXXXX`, returns `{ booking, paymentRequired }`. Priced bookings send confirmation email after verified payment.
+- `GET /payment/checkout-summary?bookingId=...` (Public, non-PII) — safe summary for `/checkout` refresh.
+- `POST /payment/create-order` (Public with `bookingId`) — creates Razorpay order using server-side price only (returns `503` if keys are not configured yet).
+- `POST /payment/verify` (Public with `bookingId`) — constant-time HMAC-SHA256 verification; marks booking `paid` / `processing` idempotently and sends confirmation email.
+- `POST /payment/mark-failed` (Public with `bookingId`) — records failed checkout without affecting already-paid bookings.
+- `POST /payment/webhook` (Raw-body HMAC via `RAZORPAY_WEBHOOK_SECRET`) — handles `payment.captured` and `payment.failed`.
 - `GET /booking/get-all-booking` & `PUT /booking/update-booking/:id` (Admin `403`).
 - `GET /myBookings/my-bookings` (`authMiddleware`) — scoped by `req.user._id` (email fallback for legacy records).
-- `GET /trace/trace?bookingId=...` (Public) — masks name and omits phone/email/street address.
+- `GET /trace/trace?bookingId=...` (Public) — masks name, exposes `paymentStatus`/`amount`, and omits phone/email/street address.
 
 ## 6. Addresses (`/api/v1/address`) — All `authMiddleware`
 - `POST /add-address`, `GET /get-all-address`, `GET /get-single-address/:id`, `PUT /update-address/:addressId`, `PATCH /set-default/:addressId`, `DELETE /delete-address/:addressId`.

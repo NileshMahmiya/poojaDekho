@@ -15,6 +15,7 @@ All notable changes to PoojaDekho are documented in this file.
 - Added `apps/api/tests/security-auth.test.js` using Node built-in test runner.
 
 ### Added
+- Added end-to-end Razorpay payment integration (`apps/api/src/utils/razorpay.js`, `payment.controller.js`, `payment.route.js`, `BookedPooja` payment fields, raw-body webhook HMAC verification, `apps/website/src/services/payment.service.js`, and `/checkout` page), redirecting priced bookings directly to Razorpay checkout and showing payment status + retry links in booking tracking and account history. Added env placeholders in `.env` / `.env.example`. Test suite expanded to 44/44 passing.
 - Added `isMostSelling` field on `PoojaDetails`, `GET /api/v1/pooja-details/most-selling`, toggle + badge in `apps/admin` `AddPooja.jsx`, and auto-moving marquee carousel on `/` homepage.
 - Added bilingual English/Hindi Panchang (`?lang=en|hi`) via `apps/api/src/utils/panchangI18n.js`, `Noto Serif Devanagari` webfont, and print-friendly `/panchang` stylesheet.
 - Enabled guest + logged-in booking via `optionalAuthMiddleware` on `POST /api/v1/booking/book-pooja`; rewrote `bookingSuccessEmail.js` with prominent `PD-XXXXXXXX` `bookingID`, escaped HTML, and fixed address rendering.

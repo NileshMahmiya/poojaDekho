@@ -35,14 +35,25 @@ const bookingSuccessEmail = ({
   mobile,
   email,
   address,
+  amount = 0,
+  paymentStatus = "not_required",
+  razorpayPaymentId = null,
 }) => {
   const safeName = escapeHtml(fullName);
   const safePooja = escapeHtml(pooja);
   const safeMobile = escapeHtml(mobile);
   const safeEmail = escapeHtml(email);
   const safeBookingId = escapeHtml(bookingID || "Pending");
+  const safePaymentId = razorpayPaymentId ? escapeHtml(razorpayPaymentId) : null;
   const formattedAddress = formatAddress(address);
   const formattedDate = formatDate(poojaDate);
+  const paymentRow =
+    paymentStatus === "paid" && amount > 0
+      ? `<tr>
+                  <td style="padding:12px 0; color:#5A544C; border-bottom:1px solid #EFE0BF;">Payment</td>
+                  <td align="right" style="padding:12px 0; color:#183B32; font-weight:bold; border-bottom:1px solid #EFE0BF;">Paid &#8377;${escapeHtml(String(amount))}${safePaymentId ? ` (${safePaymentId})` : ""}</td>
+                </tr>`
+      : "";
 
   return `
 <!DOCTYPE html>
@@ -106,6 +117,7 @@ const bookingSuccessEmail = ({
                   <td style="padding:12px 0; color:#7C5E4E; border-bottom:1px solid #EFE0BF;">Email</td>
                   <td align="right" style="padding:12px 0; color:#472D22; border-bottom:1px solid #EFE0BF;">${safeEmail}</td>
                 </tr>
+                ${paymentRow}
                 <tr>
                   <td valign="top" style="padding:12px 0; color:#7C5E4E;">Address</td>
                   <td align="right" style="padding:12px 0; color:#472D22; line-height:1.5;">${formattedAddress}</td>

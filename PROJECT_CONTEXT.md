@@ -5,9 +5,9 @@
 
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
-- **Last Updated:** 2026-12-29
-- **Current Phase:** Website UI Overhaul, Most-Selling Carousel, Bilingual Panchang, Guest Booking & Mantra API Removal Completed
-- **Next Task:** **Phase 11 — Security, Performance & Production Readiness**
+- **Last Updated:** 2026-12-30
+- **Current Phase:** Razorpay Payment Gateway & Checkout Page Completed
+- **Next Task:** **Paste Razorpay credentials into `.env`, test live sandbox payment, then Phase 11 (Production Readiness)**
 
 ---
 
@@ -57,7 +57,7 @@ pooja_dekho/
 
 ### Backend (`apps/api`)
 - **6 Active Models:** `User` (`createdBy: "self" | "admin"`, `createdByAdmin`, `isActive`, `select: false` secrets), `PoojaDetails` (includes `isMostSelling` Boolean), `PoojaCategory`, `BookedPooja` (supports guest & logged-in bookings with unique `PD-XXXXXXXX` `bookingID`), `ContactUs`, `UserAddress`.
-- **12 Routers mounted under `/api/v1`:** `poojaCategory`, `admin`, `pooja-details` (includes `GET /most-selling`), `panchang` (supports `?lang=en|hi` via `src/utils/panchangI18n.js`), `user`, `auth`, `booking` (`optionalAuthMiddleware` on `POST /book-pooja`), `address`, `contact`, `search`, `myBookings`, `trace`.
+- **13 Routers mounted under `/api/v1`:** `poojaCategory`, `admin`, `pooja-details` (includes `GET /most-selling`), `panchang` (supports `?lang=en|hi` via `src/utils/panchangI18n.js`), `user`, `auth`, `booking` (`optionalAuthMiddleware` on `POST /book-pooja`), `payment` (Razorpay checkout summary, create-order, HMAC verify, mark-failed, raw-body webhook), `address`, `contact`, `search`, `myBookings`, `trace`.
 - **Removed Modules:** `book`, `bookCategory`, `samagri-item`, `qt-type`, `samagriList`, `daily-mantra`, and `upload.middleware.js` (book Multer). All removed routes return `404`.
 - **Media:** Local Multer uploads under `apps/api/uploads/` (gitignored; files preserved locally).
 
@@ -104,7 +104,12 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
   - Enabled guest + logged-in booking via `optionalAuthMiddleware` on `POST /api/v1/booking/book-pooja`; rewrote `bookingSuccessEmail.js`.
   - Removed the enquiry form from `/contact-us` so it displays **only email and mobile number** (`src/data/contact.js`, shared with `SiteFooter`); kept `EnquiryForm` exclusively on `/consult-panditji`.
   - Applied mandatory brand colour tokens across `apps/website`: warm ivory `#F8F5EF`, sandstone `#EFE7DB`, white `#FFFFFF`, deep saffron `#E85D24`, forest green `#183B32`, antique gold `#C69A52`, charcoal `#24221F` (`globals.css` CSS vars + `@theme`, zero stray hex codes), paired with `Cormorant Garamond` + `Manrope` + `Noto Serif Devanagari`.
-  - Built centralized Framer Motion system (`src/components/ui/motion.jsx`: `Reveal`, `StaggerGroup`, `StaggerItem`, `ImageReveal`, `GoldHairline`, `LotusOrnament`) wired into hero (exact staggered timings + `1.2s` clip-path reveal + parallax), distinct `.pooja-card` / `.pooja-card-featured` hovers, navigation, `Button`, all 8 homepage sections, and `SiteFooter`.
+- **Razorpay Payment & Checkout Flow:**
+  - Installed `razorpay` SDK in `apps/api`, added empty placeholders for `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` in `apps/api/.env` + `.env.example`, and `NEXT_PUBLIC_RAZORPAY_KEY_ID` in `apps/website/.env.local` + `.env.example`.
+  - Extended `BookedPooja` with `amount`, `currency`, `paymentStatus` (`pending|paid|failed|not_required`), `razorpayOrderId`, `razorpayPaymentId`, `razorpaySignature` (`select: false`), `paidAt`.
+  - Created `src/utils/razorpay.js`, `src/controller/payment.controller.js`, and `src/router/payment.route.js` mounted at `/api/v1/payment` (server-side price calculation, constant-time HMAC-SHA256 verification, raw-body webhook support, idempotent confirmation email after verified payment).
+  - Built `/checkout` (`CheckoutClient.jsx` + `payment.service.js`), updated `BookingForm.jsx` to redirect priced bookings to `/checkout?bookingId=...`, and added payment status badges + `Pay ₹X` retry links in `TrackBookingClient.jsx` and `MyBookingsClient.jsx`.
+  - Verified: `apps/api` **44/44 tests passing**, `apps/website` `next build` clean (19/19 static pages).
   - Verified: `apps/api` **40/40 tests passing**, `apps/admin` `vite build` clean (450ms), `apps/website` `next build` clean (3.5s, 18/18 static pages, 0 emojis, 0 eyebrow props).
 
 ## 8. Ongoing Features

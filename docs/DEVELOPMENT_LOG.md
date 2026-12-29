@@ -147,3 +147,11 @@
 - Switched fonts to **`Cormorant Garamond` + `Manrope` + `Noto Serif Devanagari`**.
 - Created centralized Framer Motion library (`src/components/ui/motion.jsx`: `EASE_EDITORIAL`, `VIEWPORT_ONCE`, `Reveal`, `StaggerGroup`, `StaggerItem`, `ImageReveal`, `GoldHairline`, `LotusOrnament`) and delegated `MotionReveal.jsx` to it.
 - Wired hero exact timings (eyebrow `0.4s`, heading `0.7s`, description `0.5s`, buttons `0.4s`, image `clipPath` + scale `1.2s` + parallax), distinct `.pooja-card-featured` vs `.pooja-card` hover states (`scale(1.04)`, elevation, gold border, sliding arrow, `350–400ms`), `motion.button` press/hover in `Button.jsx`, smooth sticky `SiteHeader`, `FindPoojaDiscovery`, forest-green `PanchangSneakPeek`, `WhyGiftPooja`, `HowItWorksStrip`, `WhyChooseUs`, `ClosingInvite`, and animated `SiteFooter`.
+
+## 2026-12-30 — Razorpay Payment Integration & Checkout Page
+- Installed `razorpay` SDK in `apps/api` and added empty variable placeholders to `apps/api/.env`, `apps/api/.env.example`, `apps/website/.env.local`, and `apps/website/.env.example`.
+- Added payment fields (`amount`, `currency`, `paymentStatus`, `razorpayOrderId`, `razorpayPaymentId`, `razorpaySignature` with `select: false`, `paidAt`) to `booked.pooja.model.js`.
+- Added `src/utils/razorpay.js` (price parsing, lazy client, constant-time HMAC-SHA256 verification), `src/controller/payment.controller.js`, and `src/router/payment.route.js` mounted at `/api/v1/payment` with raw-body webhook capture in `app.js`.
+- Updated `bookedPooja.controller.js`, `traceBooking.controller.js`, and `bookingSuccessEmail.js` for server-side price tracking and post-payment confirmation email.
+- Added `apps/website/src/services/payment.service.js`, `/checkout` (`CheckoutClient.jsx`), redirect from `BookingForm.jsx` to `/checkout?bookingId=...`, and payment badges + `Pay ₹X` retry links in `TrackBookingClient.jsx` and `MyBookingsClient.jsx`.
+- Added 4 Razorpay tests in `apps/api/tests/http-rbac.test.js`; verified **44/44 API tests passing** and `apps/website` `next build` clean (19/19 static pages).

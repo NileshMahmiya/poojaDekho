@@ -31,6 +31,9 @@ export const traceBooking = asyncHandler(async (req, res) => {
   const safeTrace = {
     bookingID: booking.bookingID,
     status: booking.status,
+    paymentStatus: booking.paymentStatus || "pending",
+    amount: booking.amount || 0,
+    currency: booking.currency || "INR",
     poojaDate: booking.poojaDate,
     createdAt: booking.createdAt,
     updatedAt: booking.updatedAt,

@@ -123,12 +123,56 @@ const bookedPoojaSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+
+    // Razorpay payment tracking
+    amount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    currency: {
+      type: String,
+      default: "INR",
+      trim: true,
+      uppercase: true,
+    },
+    paymentStatus: {
+      type: String,
+      enum: {
+        values: ["pending", "paid", "failed", "not_required"],
+        message: "Invalid payment status",
+      },
+      default: "pending",
+      index: true,
+    },
+    razorpayOrderId: {
+      type: String,
+      trim: true,
+      default: null,
+      index: true,
+    },
+    razorpayPaymentId: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    razorpaySignature: {
+      type: String,
+      trim: true,
+      default: null,
+      select: false,
+    },
+    paidAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
     toJSON: {
       transform: (_doc, ret) => {
         delete ret.__v;
+        delete ret.razorpaySignature;
         return ret;
       },
     },

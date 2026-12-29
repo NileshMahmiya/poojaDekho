@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import { CheckCircle2 } from "lucide-react";
 import { FormInput } from "@/components/ui/FormInput";
@@ -15,6 +16,7 @@ import { useToast } from "@/hooks/useToast";
 import { extractErrorMessage } from "@/lib/media";
 
 export function BookingForm({ poojaId, poojaTitle }) {
+  const router = useRouter();
   const { user } = useAuth();
   const toast = useToast();
   const [serverError, setServerError] = useState("");
@@ -56,7 +58,15 @@ export function BookingForm({ poojaId, poojaTitle }) {
             addressType: values.addressType,
           },
         });
-        setConfirmed(res?.booking || { bookingID: "Confirmed" });
+        const createdBooking = res?.booking || { bookingID: "Confirmed" };
+        if (res?.paymentRequired && createdBooking?.bookingID) {
+          toast.success("Booking created. Redirecting to checkout...");
+          router.push(
+            `/checkout?bookingId=${encodeURIComponent(createdBooking.bookingID)}`
+          );
+          return;
+        }
+        setConfirmed(createdBooking);
         toast.success("Booking confirmed. Check your email for the booking ID.");
       } catch (err) {
         const msg = extractErrorMessage(
@@ -251,7 +261,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
       </div>
 
       <Button type="submit" size="lg" fullWidth loading={formik.isSubmitting}>
-        {formik.isSubmitting ? "Confirming booking..." : "Confirm booking"}
+        {formik.isSubmitting ? "Preparing checkout..." : "Proceed to checkout"}
       </Button>
     </form>
   );

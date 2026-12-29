@@ -31,8 +31,17 @@ app.use(
   })
 );
 
-// 2. Body parsers
-app.use(express.json({ limit: "1mb" }));
+// 2. Body parsers (retain rawBody for Razorpay webhook HMAC verification)
+app.use(
+  express.json({
+    limit: "1mb",
+    verify: (req, _res, buf) => {
+      if (req.originalUrl?.startsWith("/api/v1/payment/webhook")) {
+        req.rawBody = buf.toString("utf8");
+      }
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 // 3. Static uploaded media (pooja images)
@@ -52,6 +61,7 @@ import contactUsRouter from "./router/contactUs.route.js";
 import searchRouter from "./router/citySearch.route.js";
 import authMiddleware from "./middleware/auth.middleware.js";
 import traceRouter from "./router/traceBooking.route.js";
+import paymentRouter from "./router/payment.route.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js";
 
 app.use("/api/v1/poojaCategory", PoojaCategoryRouter);
@@ -61,6 +71,7 @@ app.use("/api/v1/panchang", panchnagRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/booking", bookingRouter);
+app.use("/api/v1/payment", paymentRouter);
 app.use("/api/v1/address", Addressrouter);
 app.use("/api/v1/contact", contactUsRouter);
 app.use("/api/v1/search", searchRouter);
