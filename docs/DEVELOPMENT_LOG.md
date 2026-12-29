@@ -1,5 +1,11 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — Redesigned `/about-us`, `/contact-us` & Simplified `/gift-pooja` (`apps/website`)
+- Built `src/components/about/AboutExperience.jsx`: forest-green split hero with rotating static geometry, scroll-linked layered story imagery (`havan-ritual.jpg` + `sacred-diya.jpg`), shloka banner, 4 numbered interactive principle cards, and closing invite.
+- Built `src/components/contact/ContactExperience.jsx`: forest-green curved signal stage with floating Email & Mobile Number cards (pointer-reactive shimmer, one-click `Copy`, direct `mailto:`/`tel:` pills, **zero form**), plus quick links to `/consult-panditji` and `/track-booking`.
+- Simplified `src/components/gift/GiftPoojaExperience.jsx` by removing the create-card / blessing-note studio section and pairing a kinetic parallax hero with the diagonal `.slant-panel` showcase, 4 ceremony-by-occasion cards, scroll-linked 3-step timeline, and closing CTA.
+- Verified all 3 pages via `next build` (20/20 static pages) and headless Chrome CDP full-page screenshots (`scrollWidth === clientWidth === 1440`, `hasForm: false` on `/contact-us`, `hasCopyCardStudio: false` on `/gift-pooja`, `imgsLoaded: true`, `errors: []`).
+
 ## 2026-12-30 — Animated Futuristic Redesign of `/gift-pooja` (`apps/website`)
 - Built `src/components/gift/GiftPoojaExperience.jsx`:
   - Asymmetric hero with rotating static-coordinate lotus-diamond backdrop and interactive 3D tilting Sacred Gift Note card (`useMotionValue`, `useSpring`, `useTransform`, pointer-reactive gold shimmer).
