@@ -1,5 +1,12 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — Redesigned `/panchang` Observatory & 1-Page A4 Print Patra (`apps/website`)
+- Completely rebuilt `src/components/panchang/FullPanchangClient.jsx`, `src/app/panchang/page.js`, and `@media print` in `src/styles/globals.css`:
+  - Deep forest-green observatory hero with rotating static-coordinate orbital rings and floating control dock (date, Geoapify city search, `EN / हिन्दी` pill toggle, `Print PDF Almanac` CTA).
+  - Split Active Tithi / Active Nakshatra cards, 8-tile Core Almanac, static SVG solar horizon arc, and **gold/sandstone/charcoal Muhurta schedule** (removed green/red traffic-light pills).
+  - 2×2 transition cards, interactive Day/Night Choghadiya switcher on screen, and side-by-side Day + Night Choghadiya in print.
+  - Verified with `next build` (20/20 static pages), headless Chrome desktop/full/mobile captures (`sw === cw === 390`, `errors: []`), and real `Page.printToPDF` inspection confirming a balanced **single-page A4 folio (`page_count="1"`)**.
+
 ## 2026-12-30 — Redesigned `/about-us`, `/contact-us` & Simplified `/gift-pooja` (`apps/website`)
 - Built `src/components/about/AboutExperience.jsx`: forest-green split hero with rotating static geometry, scroll-linked layered story imagery (`havan-ritual.jpg` + `sacred-diya.jpg`), shloka banner, 4 numbered interactive principle cards, and closing invite.
 - Built `src/components/contact/ContactExperience.jsx`: forest-green curved signal stage with floating Email & Mobile Number cards (pointer-reactive shimmer, one-click `Copy`, direct `mailto:`/`tel:` pills, **zero form**), plus quick links to `/consult-panditji` and `/track-booking`.

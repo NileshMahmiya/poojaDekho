@@ -1,28 +1,37 @@
 import React, { Suspense } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { FullPanchangClient } from "@/components/panchang/FullPanchangClient";
 
 export const metadata = {
-  title: "Daily Panchang (English & Hindi)",
+  title: "Panchang",
   description:
-    "View complete bilingual Vedic Panchang timings including Tithi, Nakshatra, Yoga, Karana, Rahu Kalam, and Choghadiya for any city and date.",
+    "View complete daily Hindu Panchang in English or Hindi for any date and city.",
 };
 
 export default function PanchangPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
-        <PageHeader
-          title="Daily Panchang"
-          subtitle="Read tithi, nakshatra, yoga, karana, muhurta, and choghadiya in English or Hindi for any date and city."
-        />
-        <Suspense fallback={<div className="py-16 text-center text-sm text-ink-muted">Loading Panchang…</div>}>
-          <FullPanchangClient />
-        </Suspense>
-      </main>
+      <Suspense
+        fallback={
+          <main className="flex-1 bg-cream px-5 py-14 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5">
+              <div className="h-64 animate-pulse rounded-[28px] bg-sandstone" />
+              <div className="grid gap-4 sm:grid-cols-4">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-28 animate-pulse rounded-[22px] bg-sandstone"
+                  />
+                ))}
+              </div>
+            </div>
+          </main>
+        }
+      >
+        <FullPanchangClient />
+      </Suspense>
       <SiteFooter />
     </>
   );
