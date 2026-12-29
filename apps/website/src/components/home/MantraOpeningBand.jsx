@@ -1,27 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EASE_EDITORIAL } from "@/components/ui/motion";
 import { SACRED_MANTRAS } from "@/data/mantras";
 
 /**
- * Full-bleed hero with exact staggered choreography:
- * eyebrow (0.4s) -> heading (0.7s) -> description (0.5s) -> buttons (0.4s)
- * plus 1.2s smooth scale + clip-path hero image reveal and scroll parallax.
+ * Reference-matched bright sunlit temple hero:
+ * warm cream left side fading seamlessly into Lord Ganesha & brass lamps on right,
+ * rotating Sanskrit mantra pill, two pill CTAs, and gentle bottom wave.
  */
 export function MantraOpeningBand() {
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -39,105 +32,83 @@ export function MantraOpeningBand() {
 
   return (
     <section
-      ref={sectionRef}
-      aria-label="PoojaDekho introduction"
-      className="relative flex min-h-[580px] max-h-[820px] flex-col justify-between overflow-hidden bg-charcoal text-white sm:min-h-[660px]"
+      aria-label="PoojaDekho hero"
+      className="relative overflow-hidden bg-cream"
     >
-      {/* 1.2s full-bleed scale + subtle clip reveal with scroll parallax */}
+      {/* Desktop right-anchored sacred photography fading seamlessly into warm cream on left */}
       <motion.div
-        initial={{ scale: 1.08, clipPath: "inset(0% 0% 4% 0%)" }}
-        animate={{ scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-        transition={{ duration: 1.2, ease: EASE_EDITORIAL }}
-        className="pointer-events-none absolute inset-0 will-change-transform"
+        initial={{ scale: 1.05, opacity: 0.92 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.15, ease: EASE_EDITORIAL }}
+        className="pointer-events-none absolute inset-0 hidden lg:block"
       >
-        <motion.div
-          style={{ y: imageY }}
-          className="relative h-full w-full will-change-transform"
-        >
-          <Image
-            src="/images/ganga-aarti.jpg"
-            alt="Priests perform evening Ganga aarti with lit brass oil lamps on carved stone steps"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </motion.div>
+        <Image
+          src="/images/ganesha-hero.jpg"
+          alt="Golden Lord Ganesha murti seated in a carved sandstone temple courtyard with lit brass lamps"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right"
+        />
       </motion.div>
 
+      {/* Smooth warm cream gradient mask for desktop text legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/52 to-charcoal/25"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-forest-deep/45"
-      />
-
-      {/* Subtle animated antique-gold corner detail */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 0.85, delay: 0.35, ease: EASE_EDITORIAL }}
-        style={{ transformOrigin: "0% 50%" }}
-        className="pointer-events-none absolute top-7 left-7 hidden h-px w-16 bg-gold-light/70 sm:block"
-      />
-      <motion.span
-        aria-hidden="true"
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 0.85, delay: 0.45, ease: EASE_EDITORIAL }}
-        style={{ transformOrigin: "50% 0%" }}
-        className="pointer-events-none absolute top-7 left-7 hidden h-16 w-px bg-gold-light/70 sm:block"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
+        style={{
+          background:
+            "linear-gradient(90deg, #FBF4E6 0%, #FBF4E6 34%, rgba(251,244,230,0.88) 49%, rgba(251,244,230,0.22) 68%, rgba(251,244,230,0) 100%)",
+        }}
       />
 
-      <Container className="relative z-10 flex flex-1 flex-col justify-center py-18 sm:py-24">
-        <div className="max-w-3xl">
-          {/* Eyebrow: 0.4s */}
+      <Container className="relative z-10 flex items-center pt-10 pb-8 sm:pt-14 sm:pb-10 lg:min-h-[600px] lg:py-20">
+        <div className="max-w-xl">
+          {/* Sacred invocation pill */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.05, ease: EASE_EDITORIAL }}
-            className="text-xs font-semibold tracking-[0.2em] text-gold-light uppercase"
+            className="inline-flex items-center rounded-full border border-gold/40 bg-ivory/90 px-4 py-1.5 text-xs font-medium text-ink-muted shadow-sm"
           >
-            PoojaDekho
+            || Shree Ganeshay Namah ||
           </motion.p>
 
-          {/* Main Heading: 0.7s */}
+          {/* Main serif headline */}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.14, ease: EASE_EDITORIAL }}
-            className="mt-3 font-display text-4xl leading-[1.05] font-semibold tracking-[-0.015em] text-white sm:text-6xl lg:text-[4.8rem]"
+            className="mt-5 font-display text-5xl leading-[1.03] font-semibold tracking-[-0.02em] text-charcoal sm:text-6xl lg:text-[4.35rem]"
           >
-            Bring divine traditions closer to home.
+            Bring Divine Traditions{" "}
+            <span className="block text-saffron">Closer to Home.</span>
           </motion.h1>
 
-          {/* Description: 0.5s */}
+          {/* Description */}
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: EASE_EDITORIAL }}
-            className="mt-5 max-w-[54ch] text-base leading-relaxed text-white/92 sm:text-lg"
+            transition={{ duration: 0.5, delay: 0.28, ease: EASE_EDITORIAL }}
+            className="mt-5 max-w-[44ch] text-[15.5px] leading-relaxed text-ink sm:text-lg"
           >
-            Book authentic Hindu poojas online, read daily Panchang in English
-            and Hindi, and track each booking with a unique booking ID.
+            Discover authentic poojas, consult experienced pandits, and check
+            live daily Panchang for your family.
           </motion.p>
 
-          {/* CTA Buttons: 0.4s */}
+          {/* Pill CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.42, ease: EASE_EDITORIAL }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/book-pooja"
-                className="sacred-focus group inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-saffron px-7 text-sm font-semibold text-white transition-colors duration-250 hover:bg-saffron-deep"
+                className="sacred-focus group inline-flex h-12 items-center gap-2 rounded-full bg-saffron px-7 text-sm font-semibold text-white shadow-[var(--shadow-pill)] transition-colors hover:bg-saffron-deep"
               >
-                <span>Explore poojas</span>
+                <span>Explore Poojas</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   strokeWidth={2}
@@ -147,31 +118,59 @@ export function MantraOpeningBand() {
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/consult-panditji"
-                className="sacred-focus inline-flex min-h-[48px] items-center rounded-[4px] border border-gold-light/75 bg-forest/90 px-7 text-sm font-semibold text-white transition-colors duration-250 hover:bg-forest"
+                className="sacred-focus inline-flex h-12 items-center rounded-full bg-forest px-7 text-sm font-semibold text-white transition-colors hover:bg-forest-deep"
               >
-                Consult a panditji
+                Consult a Panditji
               </Link>
             </motion.div>
+          </motion.div>
+
+          {/* Rotating Sanskrit mantra line (changes on every refresh) */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.55 }}
+            className="mt-9 max-w-md border-t border-gold/35 pt-4"
+          >
+            <p className="font-devanagari text-sm leading-relaxed font-medium text-charcoal sm:text-[15px]">
+              {mantra.sanskrit}
+            </p>
+            <p className="mt-1 text-xs text-ink-muted">
+              {mantra.meaning} ({mantra.source})
+            </p>
           </motion.div>
         </div>
       </Container>
 
-      {/* Bottom rotating Sanskrit mantra strip (no exit flash on hydration swap) */}
-      <div className="relative z-10 border-t border-gold-light/35 bg-charcoal/92">
-        <Container className="py-5">
-          <div className="flex flex-col justify-between gap-2 md:flex-row md:items-baseline md:gap-8">
-            <p className="font-devanagari break-words text-base leading-relaxed font-medium text-white sm:text-lg">
-              {mantra.sanskrit}
-            </p>
-            <div className="min-w-0 shrink-0 md:max-w-md md:text-right">
-              <p className="font-display text-base italic text-gold-light sm:text-lg">
-                {mantra.meaning}
-              </p>
-              <p className="mt-0.5 text-xs text-mist">{mantra.source}</p>
-            </div>
-          </div>
-        </Container>
+      {/* Mobile & tablet unobstructed sacred photograph directly below the headline */}
+      <div className="relative mx-auto mt-2 aspect-[16/10] w-full max-w-2xl overflow-hidden lg:hidden">
+        <Image
+          src="/images/ganesha-hero.jpg"
+          alt="Golden Lord Ganesha murti seated in a carved sandstone temple courtyard with lit brass lamps"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[80%_22%]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-cream to-transparent"
+        />
       </div>
+
+      {/* Subtle warm cream bottom wave overlapping the lower edge of the hero photograph */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 48"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-20 block h-8 w-full sm:h-11"
+      >
+        <path
+          d="M0 48C260 12 460 0 720 18C980 36 1210 22 1440 0V48H0Z"
+          fill="#FBF4E6"
+        />
+      </svg>
     </section>
   );
 }

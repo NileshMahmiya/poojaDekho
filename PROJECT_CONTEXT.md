@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-30
-- **Current Phase:** Razorpay Payment Gateway & Checkout Page Completed
-- **Next Task:** **Paste Razorpay credentials into `.env`, test live sandbox payment, then Phase 11 (Production Readiness)**
+- **Current Phase:** Reference UI Redesign Completed & Verified (`apps/website`)
+- **Next Task:** **Paste Razorpay credentials into `.env` (plus optional real mobile number in `apps/website/src/data/contact.js`), test live sandbox payment, then Phase 11 (Production Readiness)**
 
 ---
 

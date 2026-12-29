@@ -1,5 +1,12 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — Reference UI Redesign & Ganesha Hero (`apps/website`)
+- Implemented the user-provided PoojaDekho reference layout across `apps/website`: updated `src/styles/globals.css` (`#FBF4E6` warm cream, `#FFFDF8` ivory, `#F5E9D4` sandstone, `#E65D20` saffron, `#123229` deep forest green, `#C69A52` / `#E5BE73` gold, `#241D18` charcoal, `.slant-panel`, `.pooja-card`), `BrandMark.jsx`, `SiteHeader.jsx` (top trust micro-bar + `Book Now` pill), `SiteFooter.jsx`, `src/app/page.js`, and all 7 homepage sections (`MantraOpeningBand`, `MostSellingCarousel`, `FindPoojaDiscovery`, `PanchangSneakPeek`, `WhyChooseUs`, `WhyGiftPooja`, `ClosingInvite`).
+- Generated bespoke 16:9 sunlit sandstone temple Lord Ganesha hero photograph (`apps/website/public/images/ganesha-hero.jpg`), inspected iconography at high resolution, and added `apps/website/src/app/icon.svg` to eliminate browser `/favicon.ico` 404s.
+- Removed unused `apps/website/src/components/home/HowItWorksStrip.jsx`.
+- Preserved all product rules: zero emojis, zero fake testimonials/pandits/books, `/contact-us` email + mobile only (no form), Razorpay `/checkout` flow intact.
+- Verified with clean `npm --prefix apps/website run build` (20/20 static pages) and headless Chrome CDP screenshots (`1440×900` desktop, full-page scroll, `390×844` mobile, `/contact-us`, `/checkout`). Caught and fixed mobile hero text overlap (switched `< lg` to stacked unobstructed hero image), desktop bottom wave overlap, `FindPoojaDiscovery` mobile/desktop contrast, and `/favicon.ico` 404. Confirmed zero horizontal overflow and `complete: true` on all 9 rendered `<img>` elements.
+
 ## 2026-12-28 — Phase 1 & Phase 2: Audit & Architecture Plan
 - Performed full read-only audit of `backend/` (12 models, 18 routers, 18 controllers, middleware, config, utils) and `frontend/vite-project/` (30 page files, 17,593 LOC, layouts, components, styles).
 - Identified critical security gaps (`userType` privilege escalation, unprotected admin/mutation routes, hardcoded DB URI, wildcard CORS, OTP weaknesses, public tracking PII) and runtime/build bugs (Linux import casing, stray `r` in `userAddress`, missing `bookCoverImage` save, `selectedPooja.name`, missing auth header in `ChangePassword.jsx`, missing `:id` in `MyProfile.jsx`, broken Dashboard links).

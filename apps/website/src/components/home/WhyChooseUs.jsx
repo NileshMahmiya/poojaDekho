@@ -1,81 +1,73 @@
 "use client";
 
 import React from "react";
-import { Compass, Flame, ShieldCheck, Users } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import Image from "next/image";
 import {
-  GoldHairline,
-  Reveal,
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/ui/motion";
+  BadgeCheck,
+  Headphones,
+  ReceiptIndianRupee,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 
-const REASONS = [
-  {
-    icon: Flame,
-    title: "Authentic Vedic procedure",
-    description:
-      "Each ceremony follows established Vedic vidhi and respects your family traditions.",
-  },
-  {
-    icon: Users,
-    title: "Experienced pandits",
-    description:
-      "Pandits explain each sankalp and ritual step clearly during the ceremony.",
-  },
-  {
-    icon: Compass,
-    title: "City-accurate Panchang",
-    description:
-      "Check tithi, nakshatra, yoga, karana, and muhurta windows in English or Hindi for any city.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Booking ID status tracking",
-    description:
-      "Guest and registered users receive a unique booking ID by email to track status online.",
-  },
+const PILLARS = [
+  { icon: Sparkles, label: "Authentic Services" },
+  { icon: BadgeCheck, label: "Experienced Pandits" },
+  { icon: ReceiptIndianRupee, label: "Transparent Pricing" },
+  { icon: ShieldCheck, label: "Secure Payments" },
+  { icon: Headphones, label: "Dedicated Support" },
 ];
 
+/**
+ * Reference-matched "Why PoojaDekho" horizontal ribbon with 5 rounded icon tiles
+ * and a softly blended temple silhouette on the right.
+ */
 export function WhyChooseUs() {
   return (
-    <section className="bg-cream py-20 sm:py-26">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <h2 className="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.015em] text-charcoal sm:text-5xl">
-                Why families choose PoojaDekho
-              </h2>
-              <GoldHairline origin="left" className="my-5 max-w-[110px]" />
-              <p className="max-w-[44ch] text-base leading-relaxed text-ink-muted">
-                Clear details, accurate Vedic timing, and straightforward online
-                booking for every ceremony.
-              </p>
-            </div>
+    <section className="relative overflow-hidden border-y border-rule/70 bg-ivory py-10 sm:py-12">
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[36%] lg:block">
+        <Image
+          src="/images/temple-sunrise.jpg"
+          alt=""
+          fill
+          loading="lazy"
+          sizes="36vw"
+          className="object-cover object-center opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-ivory via-ivory/65 to-transparent"
+        />
+      </div>
+
+      <Container className="relative z-10">
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <Reveal className="lg:col-span-3">
+            <h2 className="font-display text-3xl font-semibold text-charcoal sm:text-4xl">
+              Why PoojaDekho
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              A trusted platform for your family rituals and Vedic guidance.
+            </p>
           </Reveal>
 
           <StaggerGroup
-            className="divide-y divide-gold/30 border-y border-gold/35 lg:col-span-7"
-            stagger={0.08}
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:col-span-7"
+            stagger={0.06}
           >
-            {REASONS.map((item) => {
+            {PILLARS.map((item) => {
               const Icon = item.icon;
               return (
-                <StaggerItem
-                  key={item.title}
-                  className="flex items-start gap-5 py-7 sm:py-8"
-                >
-                  <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-gold/40 bg-white text-saffron">
-                    <Icon className="h-5 w-5" strokeWidth={1.7} />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-charcoal sm:text-[1.75rem]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
+                <StaggerItem key={item.label}>
+                  <div className="flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-gold/25 bg-cream/95 px-3 py-4 text-center shadow-[0_8px_20px_-14px_rgba(36,29,24,0.16)]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-saffron-soft text-saffron">
+                      <Icon className="h-5 w-5" strokeWidth={1.65} />
+                    </span>
+                    <span className="text-[11.5px] leading-snug font-semibold text-charcoal">
+                      {item.label}
+                    </span>
                   </div>
                 </StaggerItem>
               );
