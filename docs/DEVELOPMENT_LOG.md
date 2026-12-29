@@ -1,5 +1,12 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — Homepage Category Flag & Panchang Refinements (`api` + `admin` + `website`)
+- Added `showOnHomepage` (`Boolean`, default `false`, indexed) to `PoojaCategory` model & controller (`create`, `update`, and `?showOnHomepage=true` query filter), added `Display on Homepage` toggle checkboxes + badges + `credentials: "include"` in `apps/admin/src/pages/AddPoojaCategory.jsx`, and updated `FindPoojaDiscovery.jsx` + `pooja.service.js` to fetch only homepage-flagged categories.
+- Removed the Print button and `@media print` Patra styles from `/panchang` (`FullPanchangClient.jsx`, `globals.css`).
+- Replaced the Sun & Moon Cycle arc graphic with a paired checkerboard of **Solar Horizon** (`Sunrise → Sunset`) and **Lunar Horizon** (`Moonrise → Moonset`) ribbon cards; converted Muhurta & Daily Windows to a crisp 2-column layout.
+- Replaced green/red Muhurta pills on the homepage (`PanchangSneakPeek.jsx`) with refined antique-gold / neutral charcoal editorial pills.
+- Verified across all 3 apps: `apps/api` **44/44 tests passed**, `apps/admin` built cleanly (303ms), `apps/website` built cleanly (**20/20 static pages**), plus headless Chrome checks confirming zero Print button, zero Sun & Moon Cycle arc, both Horizon cards present, and `showOnHomepage=true` sent on homepage load (`errors: []`).
+
 ## 2026-12-30 — Redesigned `/panchang` Observatory & 1-Page A4 Print Patra (`apps/website`)
 - Completely rebuilt `src/components/panchang/FullPanchangClient.jsx`, `src/app/panchang/page.js`, and `@media print` in `src/styles/globals.css`:
   - Deep forest-green observatory hero with rotating static-coordinate orbital rings and floating control dock (date, Geoapify city search, `EN / हिन्दी` pill toggle, `Print PDF Almanac` CTA).

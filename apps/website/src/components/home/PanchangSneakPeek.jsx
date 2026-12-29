@@ -226,16 +226,18 @@ export function PanchangSneakPeek() {
                       {t.sunset}: <strong>{panchang.sunset || "—"}</strong>
                     </span>
                   </div>
-                  <div className="tabular-nums flex flex-wrap items-center gap-3">
+                  <div className="tabular-nums flex flex-wrap items-center gap-3 font-sans">
                     {panchang.abhijitMuhurta?.start && (
-                      <span className="rounded-full bg-sacred-green-bg px-3 py-1 font-semibold text-forest">
-                        {t.abhijit}: {panchang.abhijitMuhurta.start} to{" "}
+                      <span className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-gradient-to-r from-[#f8efdd] to-ivory px-3.5 py-1 font-semibold text-charcoal">
+                        <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                        {t.abhijit}: {panchang.abhijitMuhurta.start} &ndash;{" "}
                         {panchang.abhijitMuhurta.end}
                       </span>
                     )}
                     {panchang.rahuKalam?.start && (
-                      <span className="rounded-full bg-saffron-soft px-3 py-1 font-semibold text-saffron">
-                        {t.rahu}: {panchang.rahuKalam.start} to{" "}
+                      <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-ivory px-3.5 py-1 font-semibold text-ink-muted">
+                        <span className="h-1.5 w-1.5 rounded-full bg-charcoal/45" />
+                        {t.rahu}: {panchang.rahuKalam.start} &ndash;{" "}
                         {panchang.rahuKalam.end}
                       </span>
                     )}

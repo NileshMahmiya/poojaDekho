@@ -25,8 +25,17 @@ const AddPoojaCategory = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   // Form Field States
-  const [addFormData, setAddFormData] = useState({ categoryName: "", description: "" });
-  const [editFormData, setEditFormData] = useState({ id: "", categoryName: "", description: "" });
+  const [addFormData, setAddFormData] = useState({
+    categoryName: "",
+    description: "",
+    showOnHomepage: false,
+  });
+  const [editFormData, setEditFormData] = useState({
+    id: "",
+    categoryName: "",
+    description: "",
+    showOnHomepage: false,
+  });
   const [deleteItem, setDeleteItem] = useState({ id: "", name: "" });
 
   // 1. FETCH ALL CATEGORIES WITH BACKEND PAGINATION (GET)
@@ -83,13 +92,13 @@ const AddPoojaCategory = () => {
 
   // 2. CREATE NEW CATEGORY HANDLERS (POST)
   const openAddModal = () => {
-    setAddFormData({ categoryName: "", description: "" });
+    setAddFormData({ categoryName: "", description: "", showOnHomepage: false });
     setIsAddModalOpen(true);
   };
 
   const closeAddModal = () => {
     setIsAddModalOpen(false);
-    setAddFormData({ categoryName: "", description: "" });
+    setAddFormData({ categoryName: "", description: "", showOnHomepage: false });
   };
 
   const handleAddSubmit = async (e) => {
@@ -102,6 +111,7 @@ const AddPoojaCategory = () => {
     try {
       const res = await fetch(`${API_BASE_URL}/create-pooja-category`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(addFormData),
       });
@@ -126,13 +136,14 @@ const AddPoojaCategory = () => {
       id: category._id,
       categoryName: category.categoryName,
       description: category.description,
+      showOnHomepage: Boolean(category.showOnHomepage),
     });
     setIsEditModalOpen(true);
   };
 
   const closeEditModal = () => {
     setIsEditModalOpen(false);
-    setEditFormData({ id: "", categoryName: "", description: "" });
+    setEditFormData({ id: "", categoryName: "", description: "", showOnHomepage: false });
   };
 
   const handleUpdateSubmit = async (e) => {
@@ -145,10 +156,12 @@ const AddPoojaCategory = () => {
     try {
       const res = await fetch(`${API_BASE_URL}/update-pooja-category/${editFormData.id}`, {
         method: "PUT",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           categoryName: editFormData.categoryName,
           description: editFormData.description,
+          showOnHomepage: Boolean(editFormData.showOnHomepage),
         }),
       });
       const data = await res.json();
@@ -186,6 +199,7 @@ const AddPoojaCategory = () => {
     try {
       const res = await fetch(`${API_BASE_URL}/delete-pooja-category/${deleteItem.id}`, {
         method: "DELETE",
+        credentials: "include",
       });
       const data = await res.json();
 
@@ -358,6 +372,7 @@ const AddPoojaCategory = () => {
                   <th style={{ width: "80px", textAlign: "center" }}>S.No</th>
                   <th>Category Name</th>
                   <th>Description</th>
+                  <th style={{ width: "120px", textAlign: "center" }}>Homepage</th>
                   <th style={{ width: "140px" }}>Actions</th>
                 </tr>
               </thead>
@@ -373,6 +388,26 @@ const AddPoojaCategory = () => {
                         {cat.categoryName}
                       </td>
                       <td>{cat.description}</td>
+                      <td style={{ textAlign: "center" }}>
+                        {cat.showOnHomepage ? (
+                          <span
+                            style={{
+                              display: "inline-block",
+                              padding: "0.2rem 0.65rem",
+                              borderRadius: "999px",
+                              fontSize: "0.75rem",
+                              fontWeight: 600,
+                              background: "rgba(196, 106, 36, 0.14)",
+                              color: "var(--saffron-gold, #c46a24)",
+                              border: "1px solid rgba(196, 106, 36, 0.35)",
+                            }}
+                          >
+                            Shown
+                          </span>
+                        ) : (
+                          <span style={{ fontSize: "0.78rem", color: "#8a7968" }}>Hidden</span>
+                        )}
+                      </td>
                       <td>
                         <button className="btn-sm-edit" onClick={() => openEditModal(cat)}>
                           Edit
@@ -415,7 +450,24 @@ const AddPoojaCategory = () => {
                 onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
               >
                 <div>
-                  <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🪔</div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
+                    <div style={{ fontSize: "2rem" }}>🪔</div>
+                    {cat.showOnHomepage && (
+                      <span
+                        style={{
+                          padding: "0.18rem 0.6rem",
+                          borderRadius: "999px",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                          background: "rgba(196, 106, 36, 0.14)",
+                          color: "#c46a24",
+                          border: "1px solid rgba(196, 106, 36, 0.35)",
+                        }}
+                      >
+                        Homepage
+                      </span>
+                    )}
+                  </div>
                   <h3 style={{ fontFamily: "Cormorant Garamond, Georgia, serif", color: "var(--gold-bright)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
                     {cat.categoryName}
                   </h3>
@@ -545,7 +597,7 @@ const AddPoojaCategory = () => {
                 />
               </div>
 
-              <div className="form-group" style={{ marginBottom: "1.8rem" }}>
+              <div className="form-group" style={{ marginBottom: "1.2rem" }}>
                 <label htmlFor="addCategoryDesc">Description *</label>
                 <textarea
                   id="addCategoryDesc"
@@ -556,6 +608,35 @@ const AddPoojaCategory = () => {
                   required
                 />
               </div>
+
+              <label
+                htmlFor="addShowOnHomepage"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.65rem",
+                  marginBottom: "1.8rem",
+                  padding: "0.75rem 0.9rem",
+                  borderRadius: "10px",
+                  border: "1px solid var(--gold-border)",
+                  background: "rgba(248, 238, 216, 0.55)",
+                  cursor: "pointer",
+                  fontSize: "0.88rem",
+                  fontWeight: 600,
+                  color: "var(--gold-bright)",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  id="addShowOnHomepage"
+                  checked={Boolean(addFormData.showOnHomepage)}
+                  onChange={(e) =>
+                    setAddFormData({ ...addFormData, showOnHomepage: e.target.checked })
+                  }
+                  style={{ width: "16px", height: "16px", accentColor: "#c46a24", cursor: "pointer" }}
+                />
+                <span>Display on Homepage</span>
+              </label>
 
               <div style={{ display: "flex", gap: "0.8rem", justifyContent: "flex-end" }}>
                 <button
@@ -617,7 +698,7 @@ const AddPoojaCategory = () => {
                 />
               </div>
 
-              <div className="form-group" style={{ marginBottom: "1.8rem" }}>
+              <div className="form-group" style={{ marginBottom: "1.2rem" }}>
                 <label htmlFor="editCategoryDesc">Description *</label>
                 <textarea
                   id="editCategoryDesc"
@@ -627,6 +708,35 @@ const AddPoojaCategory = () => {
                   required
                 />
               </div>
+
+              <label
+                htmlFor="editShowOnHomepage"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.65rem",
+                  marginBottom: "1.8rem",
+                  padding: "0.75rem 0.9rem",
+                  borderRadius: "10px",
+                  border: "1px solid var(--gold-border)",
+                  background: "rgba(248, 238, 216, 0.55)",
+                  cursor: "pointer",
+                  fontSize: "0.88rem",
+                  fontWeight: 600,
+                  color: "var(--gold-bright)",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  id="editShowOnHomepage"
+                  checked={Boolean(editFormData.showOnHomepage)}
+                  onChange={(e) =>
+                    setEditFormData({ ...editFormData, showOnHomepage: e.target.checked })
+                  }
+                  style={{ width: "16px", height: "16px", accentColor: "#c46a24", cursor: "pointer" }}
+                />
+                <span>Display on Homepage</span>
+              </label>
 
               <div style={{ display: "flex", gap: "0.8rem", justifyContent: "flex-end" }}>
                 <button

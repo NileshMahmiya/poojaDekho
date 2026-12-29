@@ -35,7 +35,7 @@ export function FindPoojaDiscovery() {
   useEffect(() => {
     let active = true;
     poojaService
-      .getCategories({ page: 1, limit: 5 })
+      .getCategories({ page: 1, limit: 5, showOnHomepage: true })
       .then((res) => {
         if (active && Array.isArray(res?.categories)) {
           setCategories(res.categories);

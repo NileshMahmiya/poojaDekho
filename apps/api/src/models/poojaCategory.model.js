@@ -17,6 +17,12 @@ const poojaCategorySchema = new mongoose.Schema(
       trim: true,
       maxlength: [1000, "Description cannot exceed 1000 characters"],
     },
+
+    showOnHomepage: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
   },
   {
     timestamps: true,
@@ -30,6 +36,7 @@ const poojaCategorySchema = new mongoose.Schema(
 );
 
 poojaCategorySchema.index({ createdAt: -1 });
+poojaCategorySchema.index({ showOnHomepage: 1, createdAt: -1 });
 
 const PoojaCategory = mongoose.model("PoojaCategory", poojaCategorySchema);
 

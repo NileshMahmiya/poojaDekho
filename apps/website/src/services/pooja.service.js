@@ -23,10 +23,12 @@ export const poojaService = {
     return data;
   },
 
-  async getCategories({ page = 1, limit = 20 } = {}) {
+  async getCategories({ page = 1, limit = 20, showOnHomepage } = {}) {
+    const params = { page, limit };
+    if (showOnHomepage !== undefined) params.showOnHomepage = showOnHomepage;
     const { data } = await apiClient.get(
       "/poojaCategory/getAll-pooja-category",
-      { params: { page, limit } }
+      { params }
     );
     return data;
   },

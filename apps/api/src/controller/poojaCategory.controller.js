@@ -11,9 +11,20 @@ import {
   sendSuccess,
 } from "../utils/apiResponse.js";
 
+const parseBoolean = (val) => {
+  if (typeof val === "boolean") return val;
+  if (typeof val === "string") {
+    const normalized = val.trim().toLowerCase();
+    if (normalized === "true" || normalized === "1") return true;
+    if (normalized === "false" || normalized === "0") return false;
+  }
+  return undefined;
+};
+
 export const createPoojaCategory = asyncHandler(async (req, res) => {
   const categoryName = cleanString(req.body?.categoryName);
   const description = cleanString(req.body?.description);
+  const showOnHomepage = parseBoolean(req.body?.showOnHomepage) ?? false;
 
   if (!categoryName || !description) {
     return sendError(res, 400, "Category name and description are required");
@@ -24,7 +35,11 @@ export const createPoojaCategory = asyncHandler(async (req, res) => {
     return sendError(res, 409, "Category already exists");
   }
 
-  const category = await PoojaCategory.create({ categoryName, description });
+  const category = await PoojaCategory.create({
+    categoryName,
+    description,
+    showOnHomepage,
+  });
 
   return sendSuccess(res, 201, "Category created successfully", {
     data: category,
@@ -37,9 +52,14 @@ export const fetchAllPoojaCategory = asyncHandler(async (req, res) => {
   if (paging.error) return sendError(res, 400, paging.error);
 
   const search = cleanString(req.query.search);
-  const query = search
-    ? { categoryName: { $regex: escapeRegex(search), $options: "i" } }
-    : {};
+  const query = {};
+  if (search) {
+    query.categoryName = { $regex: escapeRegex(search), $options: "i" };
+  }
+  const homepageFlag = parseBoolean(req.query.showOnHomepage);
+  if (homepageFlag !== undefined) {
+    query.showOnHomepage = homepageFlag;
+  }
 
   const [totalPoojaCategory, categories] = await Promise.all([
     PoojaCategory.countDocuments(query),
@@ -119,6 +139,14 @@ export const updatePoojaCategory = asyncHandler(async (req, res) => {
       return sendError(res, 400, "Description cannot be empty");
     }
     category.description = description;
+  }
+
+  if (req.body?.showOnHomepage !== undefined) {
+    const flag = parseBoolean(req.body.showOnHomepage);
+    if (flag === undefined) {
+      return sendError(res, 400, "showOnHomepage must be a boolean");
+    }
+    category.showOnHomepage = flag;
   }
 
   await category.save();
