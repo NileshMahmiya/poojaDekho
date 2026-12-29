@@ -1,5 +1,12 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — Animated Redesign of `/consult-panditji` (`apps/website`)
+- Built `src/components/contact/ConsultationExperience.jsx` and upgraded `EnquiryForm.jsx` with rich, purposeful Framer Motion interactions while preserving `contactService.submitEnquiry` and Yup validation:
+  - Forest-green hero with slowly rotating static-coordinate gold astrolabe rings and scroll-linked parallax on `puja-thali.jpg` + floating `sacred-diya.jpg` companion card.
+  - Interactive 5-topic selector deck (`layoutId` spring ring) dynamically updating both a sandstone preparation checklist (`AnimatePresence`) and the form's `queryType`.
+  - Scroll-linked gold 3-step timeline (`useScroll` + `useTransform`), sticky forest-green consultation brief card, animated message readiness bar, celebratory expanding gold-ring confirmation state, and FAQ accordion.
+- Verified with `next build` (20/20 static pages) and headless Chrome CDP screenshots (`1440×900` desktop, full-page scroll, `390×844` mobile, topic click verified, zero runtime errors, zero overflow).
+
 ## 2026-12-30 — All Inner & Single Pages Redesigned (`apps/website`)
 - Unified every inner route and shared primitive onto the reference rounded cream/forest-green/saffron design system: `PageHeader`, `Button` (pill), `FormInput`, `AlertBanner`, `LocationSearchInput`, `ToastContext`, `AuthShell`, `PoojaCatalog` (4-column `aspect-[16/10]` inset-photo `20px` cards with circular arrow buttons), `PoojaDetailClient`, `BookingForm`, `CheckoutClient`, `TrackBookingClient` (horizontal step progress bar), `FullPanchangClient`, `EnquiryForm`, `MyBookingsClient`, `MyProfileClient`, `ChangePasswordClient`, `about-us`, `gift-pooja`, `contact-us` (email + mobile only, no form), `consult-panditji`, and `not-found.js`.
 - Verified all 9 primary inner pages via headless Chrome CDP screenshots with populated mock API responses (`scrollWidth === clientWidth === 1440` across every route). Fixed truncated email placeholder in `BookingForm` and switched price badges to crisp lining numerals (`font-sans font-bold tabular-nums`).
