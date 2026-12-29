@@ -53,7 +53,7 @@ export function ChangePasswordClient() {
   if (loading) {
     return (
       <Container className="py-16">
-        <div className="mx-auto h-64 max-w-md animate-pulse rounded-xl bg-parchment" />
+        <div className="glass-panel mx-auto h-64 max-w-md animate-pulse" />
       </Container>
     );
   }
@@ -61,16 +61,16 @@ export function ChangePasswordClient() {
   if (!isAuthenticated && !serverSuccess) {
     return (
       <Container className="py-20 text-center">
-        <div className="hairline-panel mx-auto max-w-md p-9">
-          <h2 className="font-display text-2xl font-semibold text-brown">
+        <div className="glass-panel mx-auto max-w-md p-9">
+          <h2 className="font-display text-2xl font-semibold text-chalk">
             Please sign in
           </h2>
-          <p className="mt-2 text-sm text-ink-muted">
+          <p className="mt-2 text-sm text-mist">
             Sign in to update your account password.
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex min-h-[44px] items-center rounded-lg bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
+            className="solar-btn mt-6 inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
           >
             Sign In
           </Link>
@@ -80,13 +80,9 @@ export function ChangePasswordClient() {
   }
 
   return (
-    <section className="bg-cream py-14 sm:py-18">
+    <section className="bg-void py-14 sm:py-18">
       <Container className="max-w-lg">
-        <form
-          onSubmit={formik.handleSubmit}
-          noValidate
-          className="hairline-panel space-y-5 p-7 sm:p-9"
-        >
+        <form onSubmit={formik.handleSubmit} noValidate className="glass-panel space-y-5 p-7 sm:p-9">
           <AlertBanner type="error" message={serverError} />
           <AlertBanner type="success" message={serverSuccess} />
 

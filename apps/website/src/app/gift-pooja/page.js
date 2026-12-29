@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata = {
   title: "Gift a Pooja",
@@ -18,16 +19,19 @@ const OCCASIONS = [
     icon: Heart,
     title: "Parents & Elders",
     desc: "Arrange a Satyanarayan Katha, Rudrabhishek, or Ayushya Havan to pray for their health and peace.",
+    tone: "text-sindoor bg-sindoor-soft border-sindoor/35",
   },
   {
     icon: Sparkles,
     title: "New Homes & Milestones",
     desc: "Bless a loved one's Griha Pravesh, anniversary, wedding, or new venture with sacred mantras.",
+    tone: "text-gold-light bg-gold/15 border-gold/35",
   },
   {
     icon: Gift,
     title: "Thoughtful Remote Giving",
-    desc: "Even from another city or country, book directly and share the unique Booking ID with your family.",
+    desc: "Book from anywhere in the world and share the live Booking ID directly with your family.",
+    tone: "text-cyan bg-cyan-soft border-cyan/35",
   },
 ];
 
@@ -35,7 +39,7 @@ export default function GiftPoojaPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-cream">
+      <main className="flex-1 bg-void">
         <PageHeader
           title="Gift a Pooja"
           subtitle="Offer something enduring — prayers, peace, and authentic Vedic blessings performed in your loved one's name."
@@ -45,10 +49,10 @@ export default function GiftPoojaPage() {
           <Container>
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-parchment">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/12">
                   <Image
                     src="/images/havan-ritual.jpg"
-                    alt="Copper havan kund with warm flames and sacred kalash in morning light"
+                    alt="Copper havan kund with warm flames and sacred kalash"
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover"
@@ -57,34 +61,34 @@ export default function GiftPoojaPage() {
               </div>
 
               <div className="space-y-6 lg:col-span-6">
-                <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] text-brown sm:text-4xl">
+                <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-chalk sm:text-4xl">
                   Why families choose to gift sacred rituals
                 </h2>
-                <p className="max-w-[58ch] text-base leading-relaxed text-ink-muted">
+                <p className="max-w-[58ch] text-base leading-relaxed text-mist">
                   Material gifts fade with time, whereas a sincere sankalp stays
-                  etched in family memory. PoojaDekho coordinates every detail —
-                  from confirming an auspicious date with the recipient to
-                  sending live status updates via email.
+                  etched in family memory. We coordinate every step and keep you
+                  informed via live email updates.
                 </p>
 
-                <div className="divide-y divide-rule border-y border-rule">
+                <div className="space-y-3.5 pt-2">
                   {OCCASIONS.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <div key={item.title} className="flex items-start gap-4 py-5">
-                        <Icon
-                          className="mt-1 h-5 w-5 shrink-0 text-saffron"
-                          strokeWidth={1.8}
-                        />
+                      <SpotlightCard key={item.title} className="flex items-start gap-4 p-5">
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${item.tone}`}
+                        >
+                          <Icon className="h-5 w-5" strokeWidth={1.8} />
+                        </div>
                         <div>
-                          <h3 className="font-display text-xl font-semibold text-brown">
+                          <h3 className="font-display text-lg font-semibold text-chalk">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                          <p className="mt-1 text-sm leading-relaxed text-mist">
                             {item.desc}
                           </p>
                         </div>
-                      </div>
+                      </SpotlightCard>
                     );
                   })}
                 </div>
@@ -92,14 +96,14 @@ export default function GiftPoojaPage() {
                 <div className="flex flex-wrap gap-3.5 pt-2">
                   <Link
                     href="/book-pooja"
-                    className="sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
+                    className="solar-btn sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-xl px-7 text-sm font-semibold"
                   >
                     Choose a pooja to gift
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/consult-panditji"
-                    className="sacred-focus inline-flex min-h-[48px] items-center rounded-lg border border-brown/25 bg-white px-7 text-sm font-semibold text-brown transition-colors hover:border-brown"
+                    className="sacred-focus inline-flex min-h-[48px] items-center rounded-xl border border-white/20 bg-white/5 px-7 text-sm font-semibold text-chalk transition-colors hover:border-saffron/55"
                   >
                     Ask a Panditji
                   </Link>

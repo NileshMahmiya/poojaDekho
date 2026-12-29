@@ -6,17 +6,18 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata = {
   title: "About Us",
   description:
-    "Discover the story and principles behind PoojaDekho — preserving authentic Vedic traditions with modern clarity.",
+    "Discover the vision behind PoojaDekho — bringing authentic Vedic tradition into a modern digital sanctuary.",
 };
 
 const VALUES = [
   {
     title: "Authenticity Over Spectacle",
-    desc: "We honor quiet, accurate Vedic vidhi rather than loud shortcuts. Every mantra and sankalp is observed with sincerity.",
+    desc: "Quiet, accurate Vedic vidhi rather than shortcuts. Every mantra and sankalp is observed with sincerity.",
   },
   {
     title: "Openness & Transparency",
@@ -24,7 +25,7 @@ const VALUES = [
   },
   {
     title: "Accessible Heritage",
-    desc: "Whether reading Panchang in Hindi or English or gifting a ritual from afar, tradition should feel welcoming and effortless.",
+    desc: "Whether reading Panchang in Hindi or English or gifting a ritual from afar, tradition stays effortless.",
   },
 ];
 
@@ -32,31 +33,30 @@ export default function AboutUsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-cream">
+      <main className="flex-1 bg-void">
         <PageHeader
           title="About PoojaDekho"
-          subtitle="Bridging timeless Hindu parampara with calm, trustworthy simplicity."
+          subtitle="Bridging timeless Hindu parampara with futuristic clarity and precision."
         />
 
         <section className="py-16 sm:py-24">
-          <Container className="space-y-20">
+          <Container className="space-y-18">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="space-y-5 lg:col-span-6">
-                <p className="font-display text-2xl leading-snug font-medium text-brown sm:text-3xl">
-                  PoojaDekho began with a simple conviction: arranging a sacred
-                  family ceremony should feel peaceful, dignified, and rooted in
+                <p className="font-display text-2xl leading-snug font-medium text-chalk sm:text-3xl">
+                  PoojaDekho began with a clear conviction: arranging a sacred
+                  family ceremony should feel calm, transparent, and rooted in
                   genuine Vedic knowledge.
                 </p>
-                <p className="max-w-[60ch] text-base leading-relaxed text-ink-muted">
-                  Many families today live across cities and time zones, making
-                  it harder to locate dependable pandits, verify muhurats, or
-                  follow a ceremony&rsquo;s progress calmly. PoojaDekho brings
-                  those essentials together — pairing direct online booking with
-                  a bilingual Panchang computed for your exact city and date.
+                <p className="max-w-[60ch] text-base leading-relaxed text-mist">
+                  Families today live across cities and time zones. We unify
+                  direct online booking, live bilingual Panchang calculations,
+                  and instant booking status tracking inside one focused
+                  observatory.
                 </p>
                 <Link
                   href="/book-pooja"
-                  className="sacred-focus mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
+                  className="solar-btn sacred-focus mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-xl px-7 text-sm font-semibold"
                 >
                   Explore our poojas
                   <ArrowRight className="h-4 w-4" />
@@ -64,10 +64,10 @@ export default function AboutUsPage() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-parchment">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/12">
                   <Image
                     src="/images/temple-sunrise.jpg"
-                    alt="Ancient carved sandstone Indian temple courtyard at sunrise"
+                    alt="Ancient carved sandstone Indian temple at sunrise"
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover"
@@ -76,26 +76,30 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-twilight px-8 py-14 text-center text-chalk sm:px-14">
-              <p className="font-devanagari text-2xl font-semibold text-white sm:text-4xl">
+            <div className="glass-panel relative overflow-hidden px-8 py-14 text-center sm:px-14">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[220px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/12 blur-3xl"
+              />
+              <p className="relative z-10 font-devanagari text-3xl font-semibold text-white sm:text-4xl">
                 श्रद्धावान् लभते ज्ञानम्
               </p>
-              <p className="mx-auto mt-4 max-w-md text-sm text-mist">
+              <p className="relative z-10 mx-auto mt-4 max-w-md text-sm text-mist">
                 Bhagavad Gita IV.39 — Sincerity and steady devotion remain the
-                foundation of everything we undertake.
+                foundation of everything we build.
               </p>
             </div>
 
-            <div className="grid gap-10 border-t border-rule pt-12 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3">
               {VALUES.map((val) => (
-                <div key={val.title}>
-                  <h2 className="font-display text-2xl font-semibold text-brown">
+                <SpotlightCard key={val.title} className="p-7">
+                  <h2 className="font-display text-xl font-semibold text-chalk">
                     {val.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-2.5 text-sm leading-relaxed text-mist">
                     {val.desc}
                   </p>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
           </Container>

@@ -1,67 +1,69 @@
 @import "tailwindcss";
 
 @theme {
-  /* PoojaDekho — Kashi Sandstone & Twilight Slate Design System */
-  /* Light canvas & surfaces */
-  --color-cream: #faf8f5;
-  --color-ivory: #ffffff;
-  --color-parchment: #f2ede6;
-  --color-parchment-deep: #e6dfd5;
+  /* PoojaDekho — Solar Obsidian & Molten Saffron (Futuristic Sacred Observatory) */
+  --color-cream: #07080d;
+  --color-void: #07080d;
+  --color-obsidian: #0c0f18;
+  --color-ivory: #111522;
+  --color-parchment: #171c2c;
+  --color-parchment-deep: #22293e;
+  --color-twilight: #0b0e17;
+  --color-twilight-soft: #151a2a;
 
-  /* Dark architectural surfaces (Ganga Twilight) */
-  --color-twilight: #131620;
-  --color-twilight-soft: #1c202e;
-  --color-brown: #1a1614;
-  --color-brown-deep: #10121a;
+  /* Crisp high-contrast inks on dark void */
+  --color-brown: #f8f7f4;
+  --color-brown-deep: #05060a;
+  --color-ink: #d5d8e2;
+  --color-ink-muted: #98a0b5;
+  --color-chalk: #f8f7f4;
+  --color-mist: #98a0b5;
 
-  /* Primary inks (WCAG AA+ >= 7:1 on light, >= 8:1 on dark) */
-  --color-ink: #2c2623;
-  --color-ink-muted: #5c534e;
-  --color-chalk: #f5f1ea;
-  --color-mist: #b8b0a6;
-
-  /* Intentional liturgical accents */
-  --color-saffron: #c2410c;
-  --color-saffron-deep: #9a3412;
-  --color-saffron-soft: #fff1eb;
-  --color-sindoor: #881b1b;
-  --color-sindoor-soft: #fdf0f0;
-  --color-gold: #9a6b26;
-  --color-gold-light: #e0b86b;
-  --color-rule: #e5ded4;
+  /* Futuristic Sacred Accents */
+  --color-saffron: #ff6b1a;
+  --color-saffron-deep: #e85408;
+  --color-saffron-soft: rgba(255, 107, 26, 0.14);
+  --color-gold: #f5b942;
+  --color-gold-light: #fcd37d;
+  --color-cyan: #22d3ee;
+  --color-cyan-soft: rgba(34, 211, 238, 0.12);
+  --color-sindoor: #ff4f64;
+  --color-sindoor-soft: rgba(255, 79, 100, 0.14);
+  --color-rule: rgba(255, 255, 255, 0.1);
 
   /* Semantic */
-  --color-sacred-green: #166534;
-  --color-sacred-green-bg: #ecfdf3;
-  --color-kumkum: #b91c1c;
-  --color-kumkum-bg: #fef2f2;
+  --color-sacred-green: #34d399;
+  --color-sacred-green-bg: rgba(52, 211, 153, 0.12);
+  --color-kumkum: #fb7185;
+  --color-kumkum-bg: rgba(251, 113, 133, 0.12);
 
   /* Typography */
-  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", -apple-system, sans-serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", Georgia, serif;
 
-  /* Single restrained elevation scale (offset + soft blur, never zero-offset halos) */
-  --shadow-card: 0 8px 28px -12px rgba(19, 22, 32, 0.12);
-  --shadow-card-hover: 0 18px 40px -16px rgba(19, 22, 32, 0.18);
-  --shadow-popover: 0 16px 40px -12px rgba(19, 22, 32, 0.22);
+  /* Futuristic Glass Shadows */
+  --shadow-card: 0 18px 46px -22px rgba(0, 0, 0, 0.85);
+  --shadow-card-hover: 0 28px 64px -20px rgba(255, 107, 26, 0.18);
+  --shadow-glow-saffron: 0 10px 30px -8px rgba(255, 107, 26, 0.55);
+  --shadow-popover: 0 24px 60px -16px rgba(0, 0, 0, 0.9);
 }
 
 :root {
-  color-scheme: light;
-  caret-color: #c2410c;
-  scrollbar-color: #d4cabd #faf8f5;
+  color-scheme: dark;
+  caret-color: #ff6b1a;
+  scrollbar-color: #272f47 #07080d;
   scrollbar-width: thin;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #faf8f5;
+  background-color: #07080d;
 }
 
 body {
-  background-color: #faf8f5;
-  color: #1a1614;
+  background-color: #07080d;
+  color: #f8f7f4;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
@@ -69,12 +71,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(255, 107, 26, 0.11), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 100% 35%, rgba(34, 211, 238, 0.05), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 0% 80%, rgba(245, 185, 66, 0.05), transparent 55%);
 }
 
 h1,
 h2,
 h3,
 h4 {
+  font-family: var(--font-display);
   text-wrap: balance;
 }
 
@@ -83,8 +90,8 @@ p {
 }
 
 ::selection {
-  background-color: #c2410c;
-  color: #ffffff;
+  background-color: #ff6b1a;
+  color: #07080d;
 }
 
 ::-webkit-scrollbar {
@@ -93,22 +100,27 @@ p {
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf8f5;
+  background: #07080d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4cabd;
+  background: #252c42;
   border-radius: 9999px;
-  border: 2px solid #faf8f5;
+  border: 2px solid #07080d;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9a6b26;
+  background: #ff6b1a;
+}
+
+/* Date picker dark icon tint */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.2) saturate(2) hue-rotate(340deg);
+  cursor: pointer;
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
 }
 
 .font-devanagari {
@@ -119,40 +131,146 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* Focus ring themed from brand accent */
+/* Crisp focus ring */
 .sacred-focus:focus-visible {
-  outline: 2px solid #c2410c;
+  outline: 2px solid #ff6b1a;
   outline-offset: 2px;
 }
 
-/* Single elevation choice — clean borderless lift on light surfaces */
-.surface-card {
-  background-color: #ffffff;
-  border-radius: 14px;
+/* Smoked glass bento panel */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
   box-shadow: var(--shadow-card);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.surface-card:hover {
+/* Subtle celestial dot starfield matrix */
+.star-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Mouse-tracking spotlight container */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    rgba(24, 29, 46, 0.85) 0%,
+    rgba(13, 16, 26, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  transition: border-color 0.3s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 107, 26, 0.16),
+    transparent 42%
+  );
+}
+
+.spotlight-card:hover {
+  border-color: rgba(255, 107, 26, 0.42);
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Flat crisp bordered surface (no wide shadow stacked underneath) */
-.hairline-panel {
-  background-color: #ffffff;
-  border: 1px solid #e5ded4;
-  border-radius: 14px;
+.spotlight-card:hover::before {
+  opacity: 1;
 }
 
-/* Back-compat alias kept minimal so legacy references render flat & modern */
+/* Legacy aliases harmonized to futuristic dark glass */
+.surface-card,
+.hairline-panel,
 .sacred-frame {
-  background-color: #ffffff;
-  border: 1px solid #e5ded4;
-  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 27, 42, 0.86) 0%,
+    rgba(13, 16, 25, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
 }
 
-/* Smooth horizontal marquee carousel */
+/* Luminous accent button fill */
+.solar-btn {
+  background: linear-gradient(135deg, #ff7a2b 0%, #e85408 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow-saffron);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.solar-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px -8px rgba(255, 107, 26, 0.72);
+}
+
+/* Slow orbital spin for Jantar Mantar hero rings */
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-cw {
+  animation: orbitSpinSlow 72s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-ccw {
+  animation: orbitSpinReverse 56s linear infinite;
+  transform-origin: center;
+}
+
+/* Smooth ambient aurora drift */
+@keyframes auraPulse {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.08);
+  }
+}
+
+.aura-pulse {
+  animation: auraPulse 8s ease-in-out infinite;
+}
+
+/* Smooth kinetic carousel marquee */
 @keyframes pdMarquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -165,7 +283,7 @@ p {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: pdMarquee 42s linear infinite;
+  animation: pdMarquee 40s linear infinite;
   will-change: transform;
 }
 
@@ -178,7 +296,10 @@ p {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track {
+  .marquee-track,
+  .orbit-cw,
+  .orbit-ccw,
+  .aura-pulse {
     animation: none !important;
   }
   *,
@@ -189,24 +310,34 @@ p {
   }
 }
 
-/* Clean print stylesheet for /panchang */
+/* Crisp white print stylesheet for /panchang */
 @media print {
   header,
   footer,
   .no-print {
     display: none !important;
   }
+  html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    background-image: none !important;
   }
+  .glass-panel,
+  .spotlight-card,
   .hairline-panel,
   .surface-card,
   .sacred-frame {
+    background: #ffffff !important;
+    color: #000000 !important;
     box-shadow: none !important;
-    border: 1px solid #d4cabd !important;
+    border: 1px solid #cbd5e1 !important;
     border-radius: 6px !important;
     break-inside: avoid;
+  }
+  .print-full,
+  .print-full * {
+    color: #000000 !important;
   }
   .print-full {
     max-width: 100% !important;

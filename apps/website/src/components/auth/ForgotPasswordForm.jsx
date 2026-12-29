@@ -27,7 +27,7 @@ function StepIndicator({ currentStep }) {
   return (
     <div
       aria-label="Password recovery steps"
-      className="mb-6 flex items-center justify-between gap-2 border-b border-rule pb-4 text-xs font-medium"
+      className="mb-6 flex items-center justify-between gap-2 border-b border-white/10 pb-4 text-xs font-medium"
     >
       {steps.map((step, idx) => {
         const active = step.id === currentStep;
@@ -49,7 +49,7 @@ function StepIndicator({ currentStep }) {
                     ? "border-saffron bg-saffron text-cream"
                     : done
                     ? "border-sacred-green/60 bg-sacred-green-bg text-sacred-green"
-                    : "border-rule bg-cream text-ink-muted"
+                    : "border-white/15 bg-white/5 text-mist"
                 }`}
               >
                 {step.id}
@@ -217,7 +217,7 @@ export function ForgotPasswordForm() {
         </form>
       ) : (
         <form onSubmit={otpFormik.handleSubmit} noValidate className="space-y-5">
-          <div className="rounded-lg bg-parchment px-3.5 py-2.5 text-xs leading-relaxed text-ink">
+          <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs leading-relaxed text-ink">
             Enter the 6-digit code sent to{" "}
             <strong className="font-medium text-brown">{email}</strong>. Codes
             expire after 5 minutes.
@@ -260,7 +260,7 @@ export function ForgotPasswordForm() {
                 setServerMessage("");
                 otpFormik.resetForm();
               }}
-              className="sacred-focus cursor-pointer rounded text-ink-muted underline-offset-4 transition-colors hover:text-brown hover:underline"
+              className="sacred-focus cursor-pointer rounded text-mist underline-offset-4 transition-colors hover:text-chalk hover:underline"
             >
               Use a different email
             </button>
@@ -269,7 +269,7 @@ export function ForgotPasswordForm() {
               type="button"
               onClick={handleResendOtp}
               disabled={cooldown > 0 || resending}
-              className="sacred-focus cursor-pointer rounded font-semibold text-saffron transition-colors hover:text-saffron-deep disabled:cursor-not-allowed disabled:text-ink-muted/65"
+              className="sacred-focus cursor-pointer rounded font-semibold text-saffron transition-colors hover:text-gold-light disabled:cursor-not-allowed disabled:text-mist/60"
             >
               {resending
                 ? "Sending…"

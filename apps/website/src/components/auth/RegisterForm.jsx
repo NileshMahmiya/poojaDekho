@@ -143,7 +143,7 @@ export function RegisterForm() {
                   className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
                     level <= strength.score
                       ? strength.barClass
-                      : "bg-parchment-deep"
+                      : "bg-white/10"
                   }`}
                 />
               ))}

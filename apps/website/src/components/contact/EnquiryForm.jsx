@@ -59,18 +59,13 @@ export function EnquiryForm({
   });
 
   return (
-    <form
-      onSubmit={formik.handleSubmit}
-      noValidate
-      className="hairline-panel space-y-5 p-6 sm:p-9"
-    >
-      <div className="border-b border-rule pb-4">
-        <h2 className="font-display text-2xl font-semibold text-brown sm:text-3xl">
+    <form onSubmit={formik.handleSubmit} noValidate className="glass-panel space-y-5 p-6 sm:p-9">
+      <div className="border-b border-white/10 pb-4">
+        <h2 className="font-display text-2xl font-semibold text-chalk sm:text-3xl">
           Request a consultation
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">
-          Share your occasion and preferred dates — our coordinator will reach
-          out promptly.
+        <p className="mt-1 text-sm text-mist">
+          Share your occasion and preferred dates — our coordinator will reach out promptly.
         </p>
       </div>
 
@@ -96,10 +91,7 @@ export function EnquiryForm({
           required
           value={formik.values.mobile}
           onChange={(e) =>
-            formik.setFieldValue(
-              "mobile",
-              e.target.value.replace(/\D/g, "").slice(0, 10)
-            )
+            formik.setFieldValue("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))
           }
           onBlur={formik.handleBlur}
           touched={formik.touched.mobile}
@@ -122,10 +114,7 @@ export function EnquiryForm({
         />
 
         <div>
-          <label
-            htmlFor="queryType"
-            className="mb-1.5 block text-xs font-semibold text-brown"
-          >
+          <label htmlFor="queryType" className="mb-1.5 block text-xs font-semibold text-ink">
             Subject <span className="text-saffron">*</span>
           </label>
           <select
@@ -134,10 +123,10 @@ export function EnquiryForm({
             value={formik.values.queryType}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            className="min-h-[44px] w-full rounded-lg border border-rule bg-white px-3.5 py-2.5 text-sm text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none"
+            className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#0C101A] px-3.5 py-2.5 text-sm text-chalk focus:border-saffron focus:ring-2 focus:ring-saffron/20 focus:outline-none"
           >
             {queryOptions.map((opt) => (
-              <option key={opt} value={opt}>
+              <option key={opt} value={opt} className="bg-[#0C101A] text-chalk">
                 {opt}
               </option>
             ))}
@@ -146,10 +135,7 @@ export function EnquiryForm({
       </div>
 
       <div>
-        <label
-          htmlFor="message"
-          className="mb-1.5 block text-xs font-semibold text-brown"
-        >
+        <label htmlFor="message" className="mb-1.5 block text-xs font-semibold text-ink">
           Message <span className="text-saffron">*</span>
         </label>
         <textarea
@@ -160,10 +146,10 @@ export function EnquiryForm({
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           placeholder="Share your ceremony occasion, preferred dates, city, or questions…"
-          className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/65 focus:outline-none ${
+          className={`w-full rounded-xl border bg-[#0C101A]/90 px-4 py-3 text-sm text-chalk placeholder:text-mist/55 focus:bg-[#101524] focus:outline-none ${
             formik.touched.message && formik.errors.message
-              ? "border-kumkum focus:ring-2 focus:ring-kumkum/15"
-              : "border-rule hover:border-brown/35 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
+              ? "border-kumkum/70 focus:ring-2 focus:ring-kumkum/20"
+              : "border-white/12 hover:border-white/25 focus:border-saffron focus:ring-2 focus:ring-saffron/20"
           }`}
         />
         {formik.touched.message && formik.errors.message && (

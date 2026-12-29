@@ -1,17 +1,16 @@
 import React from "react";
 import {
-  Fraunces,
+  Space_Grotesk,
   Plus_Jakarta_Sans,
   Noto_Serif_Devanagari,
 } from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/components/layout/Providers";
 
-const fraunces = Fraunces({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -31,20 +30,20 @@ const notoDevanagari = Noto_Serif_Devanagari({
 
 export const metadata = {
   title: {
-    default: "PoojaDekho — Authentic Vedic Poojas, Panchang & Sacred Services",
+    default: "PoojaDekho — Futuristic Vedic Rituals, Live Panchang & Sacred Services",
     template: "%s | PoojaDekho",
   },
   description:
-    "Book authentic Vedic poojas with experienced pandits, explore daily bilingual Panchang in English and Hindi, gift sacred blessings, and track your booking status.",
+    "Experience authentic Vedic poojas with modern precision — live bilingual Panchang in English and Hindi, guest booking with instant Booking ID tracking, and experienced acharyas.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} ${notoDevanagari.variable}`}
+      className={`${spaceGrotesk.variable} ${jakarta.variable} ${notoDevanagari.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-cream font-sans text-brown antialiased">
+      <body className="flex min-h-screen flex-col bg-void font-sans text-chalk antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

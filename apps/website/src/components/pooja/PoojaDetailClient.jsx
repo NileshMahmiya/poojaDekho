@@ -41,13 +41,13 @@ export function PoojaDetailClient({ id }) {
 
   if (loading) {
     return (
-      <Container className="py-16">
+      <Container className="pt-28 pb-16">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="aspect-[4/3] animate-pulse rounded-2xl bg-parchment lg:col-span-6" />
+          <div className="aspect-[4/3] animate-pulse rounded-2xl bg-white/6 lg:col-span-6" />
           <div className="space-y-4 lg:col-span-6">
-            <div className="h-4 w-28 animate-pulse rounded bg-parchment" />
-            <div className="h-10 w-3/4 animate-pulse rounded bg-parchment" />
-            <div className="h-32 w-full animate-pulse rounded bg-parchment" />
+            <div className="h-4 w-28 animate-pulse rounded bg-white/8" />
+            <div className="h-10 w-3/4 animate-pulse rounded bg-white/8" />
+            <div className="h-32 w-full animate-pulse rounded bg-white/8" />
           </div>
         </div>
       </Container>
@@ -56,7 +56,7 @@ export function PoojaDetailClient({ id }) {
 
   if (error || !pooja) {
     return (
-      <Container className="py-20">
+      <Container className="pt-32 pb-20">
         <div className="mx-auto max-w-lg space-y-5 text-center">
           <AlertBanner type="error" message={error || "Pooja not found."} />
           <Link
@@ -81,11 +81,11 @@ export function PoojaDetailClient({ id }) {
   const uniqueGallery = [...new Set(gallery)];
 
   return (
-    <section className="bg-cream py-12 sm:py-16">
+    <section className="bg-void pt-28 pb-18">
       <Container>
         <Link
           href="/book-pooja"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-brown"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-mist transition-colors hover:text-chalk"
         >
           <ArrowLeft className="h-4 w-4" />
           All poojas
@@ -93,7 +93,7 @@ export function PoojaDetailClient({ id }) {
 
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-6 lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-parchment">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/12 bg-parchment">
               {activeImg ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -102,12 +102,13 @@ export function PoojaDetailClient({ id }) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-ink-muted">
-                  <SacredEmblem className="h-12 w-12 opacity-45" />
+                <div className="flex h-full items-center justify-center text-gold-light">
+                  <SacredEmblem className="h-12 w-12 opacity-50" />
                 </div>
               )}
               {pooja.isMostSelling && (
-                <span className="absolute top-4 left-4 rounded-full bg-twilight px-3 py-1 text-xs font-semibold text-chalk">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-saffron/45 bg-[#0A0D16]/85 px-3 py-1 text-xs font-semibold text-gold-light backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-saffron" />
                   Most Selling
                 </span>
               )}
@@ -120,10 +121,10 @@ export function PoojaDetailClient({ id }) {
                     key={url}
                     type="button"
                     onClick={() => setActiveImg(url)}
-                    className={`aspect-square cursor-pointer overflow-hidden rounded-lg border-2 transition-colors ${
+                    className={`aspect-square cursor-pointer overflow-hidden rounded-xl border-2 transition-colors ${
                       activeImg === url
                         ? "border-saffron"
-                        : "border-transparent hover:border-rule"
+                        : "border-white/10 hover:border-white/30"
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -138,16 +139,16 @@ export function PoojaDetailClient({ id }) {
             )}
 
             <div className="pt-2">
-              <p className="text-sm font-medium text-ink-muted">
+              <p className="text-sm font-medium text-cyan">
                 {pooja.poojaCategory?.categoryName || "Vedic Ritual"}
               </p>
-              <h1 className="mt-1.5 font-display text-4xl font-semibold tracking-[-0.025em] text-brown sm:text-5xl">
+              <h1 className="mt-1.5 font-display text-4xl font-semibold tracking-[-0.03em] text-chalk sm:text-5xl">
                 {pooja.title}
               </h1>
-              <p className="tabular-nums mt-3 font-display text-3xl font-semibold text-saffron">
+              <p className="tabular-nums mt-3 font-display text-3xl font-semibold text-gold-light">
                 {pooja.price ? `₹${pooja.price}` : "On Consultation"}
               </p>
-              <div className="mt-6 max-w-[65ch] border-t border-rule pt-6 text-base leading-relaxed whitespace-pre-line text-ink">
+              <div className="mt-6 max-w-[65ch] border-t border-white/10 pt-6 text-base leading-relaxed whitespace-pre-line text-ink">
                 {pooja.poojaDescription}
               </div>
             </div>

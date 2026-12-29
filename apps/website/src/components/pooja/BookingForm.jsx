@@ -14,10 +14,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
 import { extractErrorMessage } from "@/lib/media";
 
-/**
- * Direct booking form supporting BOTH guest devotees and signed-in users.
- * Confirmation displays the generated unique Booking ID (also emailed).
- */
 export function BookingForm({ poojaId, poojaTitle }) {
   const { user } = useAuth();
   const toast = useToast();
@@ -77,21 +73,21 @@ export function BookingForm({ poojaId, poojaTitle }) {
 
   if (confirmed) {
     return (
-      <div className="hairline-panel p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sacred-green-bg text-sacred-green">
+      <div className="glass-panel p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-sacred-green/40 bg-sacred-green-bg text-sacred-green">
           <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
         </div>
-        <h3 className="mt-4 font-display text-3xl font-semibold text-brown">
+        <h3 className="mt-4 font-display text-3xl font-semibold text-chalk">
           Booking confirmed
         </h3>
-        <p className="mt-2 text-sm text-ink-muted">
-          Your request for <strong className="text-brown">{poojaTitle}</strong> has
-          been received. A confirmation email has been sent with this Booking ID.
+        <p className="mt-2 text-sm text-mist">
+          Your request for <strong className="text-chalk">{poojaTitle}</strong>{" "}
+          has been received. A confirmation email has been sent with this Booking ID.
         </p>
 
-        <div className="mx-auto mt-6 max-w-xs rounded-xl bg-parchment px-6 py-4">
-          <p className="text-xs font-medium text-ink-muted">Booking ID</p>
-          <p className="tabular-nums mt-1 font-mono text-2xl font-bold tracking-wider text-brown">
+        <div className="mx-auto mt-6 max-w-xs rounded-xl border border-gold/35 bg-gold/10 px-6 py-4">
+          <p className="text-xs font-medium text-gold-light">Booking ID</p>
+          <p className="tabular-nums mt-1 font-mono text-2xl font-bold tracking-wider text-chalk">
             {confirmed.bookingID}
           </p>
         </div>
@@ -101,7 +97,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
             href={`/track-booking?bookingId=${encodeURIComponent(
               confirmed.bookingID || ""
             )}`}
-            className="sacred-focus inline-flex min-h-[44px] items-center rounded-lg bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
+            className="solar-btn sacred-focus inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
           >
             Track status
           </Link>
@@ -111,7 +107,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
               setConfirmed(null);
               formik.resetForm();
             }}
-            className="sacred-focus min-h-[44px] cursor-pointer rounded-lg border border-rule bg-white px-6 text-sm font-semibold text-brown hover:bg-parchment"
+            className="sacred-focus min-h-[44px] cursor-pointer rounded-xl border border-white/18 bg-white/5 px-6 text-sm font-semibold text-chalk hover:bg-white/10"
           >
             Book another
           </button>
@@ -121,16 +117,12 @@ export function BookingForm({ poojaId, poojaTitle }) {
   }
 
   return (
-    <form
-      onSubmit={formik.handleSubmit}
-      noValidate
-      className="hairline-panel space-y-5 p-6 sm:p-8"
-    >
-      <div className="border-b border-rule pb-4">
-        <h2 className="font-display text-2xl font-semibold text-brown sm:text-3xl">
+    <form onSubmit={formik.handleSubmit} noValidate className="glass-panel space-y-5 p-6 sm:p-8">
+      <div className="border-b border-white/10 pb-4">
+        <h2 className="font-display text-2xl font-semibold text-chalk sm:text-3xl">
           Booking details
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-sm text-mist">
           No login required. Your unique Booking ID will be emailed immediately.
         </p>
       </div>
@@ -156,10 +148,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
           required
           value={formik.values.mobile}
           onChange={(e) =>
-            formik.setFieldValue(
-              "mobile",
-              e.target.value.replace(/\D/g, "").slice(0, 10)
-            )
+            formik.setFieldValue("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))
           }
           onBlur={formik.handleBlur}
           touched={formik.touched.mobile}
@@ -193,8 +182,8 @@ export function BookingForm({ poojaId, poojaTitle }) {
         />
       </div>
 
-      <div className="space-y-4 border-t border-rule pt-4">
-        <p className="text-xs font-semibold text-brown">Ceremony Address</p>
+      <div className="space-y-4 border-t border-white/10 pt-4">
+        <p className="text-xs font-semibold text-gold-light">Ceremony Address</p>
 
         <FormInput
           name="addressLine1"
@@ -247,10 +236,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
             required
             value={formik.values.pincode}
             onChange={(e) =>
-              formik.setFieldValue(
-                "pincode",
-                e.target.value.replace(/\D/g, "").slice(0, 6)
-              )
+              formik.setFieldValue("pincode", e.target.value.replace(/\D/g, "").slice(0, 6))
             }
             onBlur={formik.handleBlur}
             touched={formik.touched.pincode}

@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 
 /**
- * Minimal architectural flame / diya mark drawn with crisp uniform strokes.
+ * Futuristic celestial-flame mark drawn in crisp monoline geometry.
  */
 export function SacredEmblem({ className = "h-7 w-7" }) {
   return (
@@ -13,58 +13,47 @@ export function SacredEmblem({ className = "h-7 w-7" }) {
       className={className}
       aria-hidden="true"
     >
-      <path
-        d="M16 4.5C18.8 8.8 21.5 11.9 21.5 15.2C21.5 18.2 19 20.5 16 20.5C13 20.5 10.5 18.2 10.5 15.2C10.5 11.9 13.2 8.8 16 4.5Z"
+      <circle
+        cx="16"
+        cy="16"
+        r="13"
         stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
+        strokeWidth="1.25"
+        strokeOpacity="0.45"
       />
       <path
-        d="M16 11C17.2 12.6 18 13.9 18 15.2C18 16.4 17.1 17.3 16 17.3C14.9 17.3 14 16.4 14 15.2C14 13.9 14.8 12.6 16 11Z"
-        fill="currentColor"
-      />
-      <path
-        d="M6 21.5C8.6 25.4 12.1 27 16 27C19.9 27 23.4 25.4 26 21.5H6Z"
+        d="M16 6.5C18.6 10.4 21 13.1 21 16C21 18.7 18.8 20.8 16 20.8C13.2 20.8 11 18.7 11 16C11 13.1 13.4 10.4 16 6.5Z"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.6"
         strokeLinejoin="round"
+      />
+      <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+      <path
+        d="M8.5 22.2C10.8 24.4 13.3 25.3 16 25.3C18.7 25.3 21.2 24.4 23.5 22.2"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
       />
     </svg>
   );
 }
 
-export function BrandLogo({ tone = "dark", href = "/", showTagline = false }) {
-  const isLight = tone === "light";
-
+export function BrandLogo({ href = "/", showTagline = false }) {
   return (
     <Link
       href={href}
-      className="sacred-focus group inline-flex items-center gap-2.5 rounded-md"
+      className="sacred-focus group inline-flex items-center gap-2.5 rounded-xl"
     >
-      <span
-        className={`flex h-9 w-9 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105 ${
-          isLight
-            ? "bg-saffron text-white"
-            : "bg-twilight text-gold-light"
-        }`}
-      >
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-saffron/40 bg-gradient-to-br from-saffron/25 to-gold/10 text-gold-light transition-all duration-300 group-hover:scale-105 group-hover:border-saffron group-hover:shadow-[0_0_20px_-4px_rgba(255,107,26,0.65)]">
         <SacredEmblem className="h-5 w-5" />
       </span>
       <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[1.35rem] font-semibold tracking-[-0.02em] ${
-            isLight ? "text-chalk" : "text-brown"
-          }`}
-        >
-          PoojaDekho
+        <span className="font-display text-[1.22rem] font-semibold tracking-[-0.03em] text-chalk">
+          Pooja<span className="text-saffron">Dekho</span>
         </span>
         {showTagline && (
-          <span
-            className={`mt-1 text-[11px] font-medium tracking-[0.04em] ${
-              isLight ? "text-mist" : "text-ink-muted"
-            }`}
-          >
-            Vedic Rituals &amp; Panchang
+          <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-mist uppercase">
+            Vedic Observatory
           </span>
         )}
       </span>
@@ -72,25 +61,19 @@ export function BrandLogo({ tone = "dark", href = "/", showTagline = false }) {
   );
 }
 
-/**
- * Quiet minimal hairline divider used sparingly for editorial breaks.
- */
-export function LotusDivider({ className = "", tone = "dark" }) {
-  const line = tone === "light" ? "bg-chalk/25" : "bg-rule";
-  const dot = tone === "light" ? "bg-gold-light" : "bg-saffron";
-
+export function LotusDivider({ className = "" }) {
   return (
     <div
       className={`flex items-center justify-center gap-3 ${className}`}
       aria-hidden="true"
     >
-      <span className={`h-px w-10 ${line}`} />
-      <span className={`h-1.5 w-1.5 rotate-45 ${dot}`} />
-      <span className={`h-px w-10 ${line}`} />
+      <span className="h-px w-12 bg-gradient-to-r from-transparent to-white/25" />
+      <span className="h-1.5 w-1.5 rotate-45 rounded-[1px] bg-saffron" />
+      <span className="h-px w-12 bg-gradient-to-l from-transparent to-white/25" />
     </div>
   );
 }
 
-export function MandalaWatermark({ className = "" }) {
+export function MandalaWatermark() {
   return null;
 }
