@@ -4,68 +4,70 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { SacredEmblem } from "@/components/ui/BrandMark";
 import { poojaService } from "@/services/pooja.service";
 import { getMediaUrl } from "@/lib/media";
 
-function CarouselCard({ pooja }) {
+function PoojaEditorialCard({ pooja, wide = false }) {
   const imageUrl = getMediaUrl(pooja?.poojaThumbnail);
-  const categoryName = pooja?.poojaCategory?.categoryName || "Vedic Ritual";
+  const categoryName = pooja?.poojaCategory?.categoryName || "Vedic ritual";
 
   return (
-    <SpotlightCard
-      as={Link}
+    <Link
       href={`/poojas/${pooja._id}`}
-      className="sacred-focus group mx-3 flex w-[300px] shrink-0 flex-col hover:-translate-y-1.5 sm:w-[345px]"
+      className={`sacred-focus group mx-3.5 flex shrink-0 flex-col bg-transparent ${
+        wide ? "w-[320px] sm:w-[390px]" : "w-[285px] sm:w-[320px]"
+      }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-parchment">
+      <div
+        className={`relative w-full overflow-hidden rounded-[6px] bg-parchment ${
+          wide ? "aspect-[4/3]" : "aspect-[4/5]"
+        }`}
+      >
         {imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageUrl}
             alt={pooja.title}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1A2034] to-[#0D101B] text-gold-light">
-            <SacredEmblem className="h-11 w-11 opacity-60" />
+          <div className="flex h-full w-full items-center justify-center bg-parchment text-ink-muted">
+            <SacredEmblem className="h-10 w-10 opacity-45" />
           </div>
         )}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D101A] to-transparent"
-        />
         {pooja.isMostSelling && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-saffron/45 bg-[#0A0D16]/85 px-3 py-1 text-[11px] font-semibold text-gold-light backdrop-blur-md">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-saffron" />
-            Most Selling
+          <span className="absolute top-3 left-3 rounded-[2px] bg-charcoal px-2.5 py-1 text-[11px] font-medium text-chalk">
+            Most selling
           </span>
         )}
       </div>
 
-      <div className="relative z-10 flex flex-1 flex-col p-5">
-        <p className="text-xs font-medium text-cyan">{categoryName}</p>
-        <h3 className="mt-1.5 font-display text-xl leading-snug font-semibold text-chalk transition-colors group-hover:text-saffron sm:text-[1.4rem]">
+      <div className="flex flex-1 flex-col pt-4 pb-2">
+        <p className="text-xs font-medium text-ink-muted">{categoryName}</p>
+        <h3 className="mt-1 font-display text-2xl leading-snug font-medium text-brown transition-colors group-hover:text-saffron">
           {pooja.title}
         </h3>
-        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-mist">
+        <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-ink-muted">
           {pooja.poojaDescription}
         </p>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-          <span className="tabular-nums font-display text-2xl font-semibold text-chalk">
-            {pooja.price ? `₹${pooja.price}` : "Consult"}
+        <div className="mt-4 flex items-center justify-between border-t border-rule pt-3.5">
+          <span className="tabular-nums text-sm font-semibold text-brown">
+            {pooja.price ? `₹${pooja.price}` : "Price on request"}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-saffron/15 px-3 py-1.5 text-xs font-semibold text-saffron transition-all group-hover:bg-saffron group-hover:text-white">
-            Book now
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2.2} />
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-saffron">
+            <span>Book this pooja</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={1.8}
+            />
           </span>
         </div>
       </div>
-    </SpotlightCard>
+    </Link>
   );
 }
 
@@ -102,7 +104,7 @@ export function MostSellingCarousel() {
   useEffect(() => {
     if (paused && pendingScrollRef.current && scrollerRef.current) {
       scrollerRef.current.scrollBy({
-        left: pendingScrollRef.current * 365,
+        left: pendingScrollRef.current * 360,
         behavior: "smooth",
       });
       pendingScrollRef.current = 0;
@@ -116,7 +118,7 @@ export function MostSellingCarousel() {
       return;
     }
     scrollerRef.current?.scrollBy({
-      left: direction * 365,
+      left: direction * 360,
       behavior: "smooth",
     });
   };
@@ -125,16 +127,16 @@ export function MostSellingCarousel() {
   const displayItems = shouldMarquee ? [...poojas, ...poojas] : poojas;
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-26">
+    <section className="overflow-hidden bg-cream py-20 sm:py-26">
       <Container>
         <MotionReveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
-            <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-chalk sm:text-5xl">
-              Most Selling Poojas
+            <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.02em] text-brown sm:text-5xl">
+              Most selling poojas
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-mist">
-              Book instantly without creating an account and track your ritual
-              live using the Booking ID emailed to you.
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">
+              You can book any ceremony without an account. We send a booking ID
+              to your email address after submission.
             </p>
           </div>
 
@@ -145,27 +147,27 @@ export function MostSellingCarousel() {
                   type="button"
                   onClick={() => nudgeScroll(-1)}
                   aria-label="Scroll previous"
-                  className="sacred-focus flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-white/5 text-chalk transition-all hover:border-saffron hover:bg-saffron/15"
+                  className="sacred-focus flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-rule bg-white text-brown transition-colors hover:border-brown"
                 >
-                  <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
                 </button>
                 <button
                   type="button"
                   onClick={() => nudgeScroll(1)}
                   aria-label="Scroll next"
-                  className="sacred-focus flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-white/5 text-chalk transition-all hover:border-saffron hover:bg-saffron/15"
+                  className="sacred-focus flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-rule bg-white text-brown transition-colors hover:border-brown"
                 >
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.9} />
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
                 </button>
               </div>
             )}
 
             <Link
               href="/book-pooja"
-              className="sacred-focus inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/6 px-5 text-sm font-semibold text-chalk transition-all hover:border-saffron/55 hover:bg-white/10"
+              className="sacred-focus inline-flex min-h-[44px] items-center gap-2 border-b border-brown pb-0.5 text-sm font-semibold text-brown transition-colors hover:border-saffron hover:text-saffron"
             >
-              View all poojas
-              <ArrowRight className="h-4 w-4" strokeWidth={2} />
+              <span>View all poojas</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
             </Link>
           </div>
         </MotionReveal>
@@ -174,60 +176,67 @@ export function MostSellingCarousel() {
       <div className="mt-12">
         {loading ? (
           <Container>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="glass-panel overflow-hidden">
-                  <div className="aspect-[4/3] w-full animate-pulse bg-white/5" />
-                  <div className="space-y-3 p-5">
-                    <div className="h-3 w-20 animate-pulse rounded bg-white/8" />
-                    <div className="h-6 w-3/4 animate-pulse rounded bg-white/8" />
-                  </div>
+                <div key={i} className="space-y-3">
+                  <div className="aspect-[4/3] w-full animate-pulse rounded-[6px] bg-parchment" />
+                  <div className="h-3 w-20 animate-pulse rounded bg-parchment" />
+                  <div className="h-6 w-2/3 animate-pulse rounded bg-parchment" />
                 </div>
               ))}
             </div>
           </Container>
         ) : poojas.length === 0 ? (
           <Container>
-            <SpotlightCard className="max-w-2xl p-9">
-              <h3 className="font-display text-2xl font-semibold text-chalk">
-                No poojas highlighted yet
+            <div className="editorial-panel max-w-2xl p-8 sm:p-10">
+              <h3 className="font-display text-2xl font-medium text-brown">
+                No poojas are marked as most selling yet
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-mist">
-                Toggle &ldquo;Most Selling&rdquo; in the Admin Panel to populate
-                this live carousel, or request custom ritual guidance directly.
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Open the admin panel and mark a pooja as most selling to show it
+                here. You can also send a consultation request for a custom
+                ceremony.
               </p>
               <Link
                 href="/consult-panditji"
-                className="solar-btn sacred-focus mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-6 text-sm font-semibold"
+                className="sacred-focus mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-saffron px-6 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
               >
-                Consult a Panditji
+                <span>Consult a panditji</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-            </SpotlightCard>
+            </div>
           </Container>
         ) : shouldMarquee ? (
           <div className="marquee-wrapper relative overflow-hidden">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#07080D] to-transparent sm:w-24"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-cream to-transparent sm:w-20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#07080D] to-transparent sm:w-24"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-cream to-transparent sm:w-20"
             />
-            <div className="marquee-track py-3">
+            <div className="marquee-track items-start py-2">
               {displayItems.map((pooja, idx) => (
-                <CarouselCard key={`${pooja._id}-${idx}`} pooja={pooja} />
+                <PoojaEditorialCard
+                  key={`${pooja._id}-${idx}`}
+                  pooja={pooja}
+                  wide={idx % 2 === 0}
+                />
               ))}
             </div>
           </div>
         ) : (
           <div
             ref={scrollerRef}
-            className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 pt-2 pb-4 sm:px-8"
+            className="mx-auto flex max-w-7xl items-start gap-2 overflow-x-auto px-5 pb-4 sm:px-8"
           >
-            {poojas.map((pooja) => (
-              <CarouselCard key={pooja._id} pooja={pooja} />
+            {poojas.map((pooja, idx) => (
+              <PoojaEditorialCard
+                key={pooja._id}
+                pooja={pooja}
+                wide={idx % 2 === 0}
+              />
             ))}
           </div>
         )}

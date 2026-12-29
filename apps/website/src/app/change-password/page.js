@@ -15,8 +15,8 @@ export default function ChangePasswordPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          title="Change Password"
-          subtitle="Choose a strong new password. All existing sessions will be signed out afterwards."
+          title="Change password"
+          subtitle="Set a new password. All existing sessions will sign out after the update."
         />
         <ChangePasswordClient />
       </main>

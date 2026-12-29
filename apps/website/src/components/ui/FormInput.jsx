@@ -29,7 +29,7 @@ export function FormInput({
           {label && (
             <label
               htmlFor={inputId}
-              className="text-xs font-semibold tracking-[0.02em] text-ink"
+              className="text-xs font-semibold text-brown"
             >
               {label}
               {required && (
@@ -62,12 +62,12 @@ export function FormInput({
               ? `${inputId}-helper`
               : undefined
           }
-          className={`min-h-[46px] w-full rounded-xl border bg-[#0C101A]/90 px-4 py-2.5 text-sm text-chalk placeholder:text-mist/55 transition-all duration-200 focus:bg-[#101524] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+          className={`min-h-[46px] w-full rounded-[4px] border bg-white px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/65 transition-colors duration-200 focus:outline-none disabled:cursor-not-allowed disabled:bg-parchment ${
             rightElement ? "pr-11" : ""
           } ${
             showError
-              ? "border-kumkum/70 focus:border-kumkum focus:ring-2 focus:ring-kumkum/20"
-              : "border-white/12 hover:border-white/25 focus:border-saffron focus:ring-2 focus:ring-saffron/20"
+              ? "border-kumkum focus:border-kumkum focus:ring-2 focus:ring-kumkum/15"
+              : "border-rule hover:border-brown/40 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
           }`}
         />
         {rightElement && (
@@ -86,7 +86,7 @@ export function FormInput({
           {error}
         </p>
       ) : helperText ? (
-        <p id={`${inputId}-helper`} className="mt-1.5 text-xs text-mist">
+        <p id={`${inputId}-helper`} className="mt-1.5 text-xs text-ink-muted">
           {helperText}
         </p>
       ) : null}

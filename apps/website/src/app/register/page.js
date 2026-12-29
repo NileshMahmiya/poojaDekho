@@ -12,8 +12,8 @@ export const metadata = {
 export default function RegisterPage() {
   return (
     <AuthShell
-      title="Create Account"
-      subtitle="Join PoojaDekho to arrange auspicious rituals, preserve samagri guides, and stay connected with tradition."
+      title="Create account"
+      subtitle="Create a PoojaDekho account to view your booking history and update your profile."
       footer={
         <>
           Already have an account?{" "}

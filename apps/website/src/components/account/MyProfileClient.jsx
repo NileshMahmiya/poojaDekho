@@ -32,10 +32,10 @@ export function MyProfileClient() {
       try {
         const res = await authService.updateMe(values);
         await refreshUser();
-        setServerSuccess(res?.message || "Profile updated successfully.");
+        setServerSuccess(res?.message || "Profile updated.");
         toast.success("Profile updated.");
       } catch (err) {
-        const msg = extractErrorMessage(err, "Could not update profile.");
+        const msg = extractErrorMessage(err, "Could not update your profile.");
         setServerError(msg);
         toast.error(msg);
       } finally {
@@ -47,7 +47,7 @@ export function MyProfileClient() {
   if (loading) {
     return (
       <Container className="py-16">
-        <div className="glass-panel mx-auto h-64 max-w-md animate-pulse" />
+        <div className="mx-auto h-64 max-w-md animate-pulse rounded-[6px] bg-parchment" />
       </Container>
     );
   }
@@ -55,18 +55,18 @@ export function MyProfileClient() {
   if (!isAuthenticated) {
     return (
       <Container className="py-20 text-center">
-        <div className="glass-panel mx-auto max-w-md p-9">
-          <h2 className="font-display text-2xl font-semibold text-chalk">
+        <div className="editorial-panel mx-auto max-w-md p-9">
+          <h2 className="font-display text-2xl font-medium text-brown">
             Please sign in
           </h2>
-          <p className="mt-2 text-sm text-mist">
+          <p className="mt-2 text-sm text-ink-muted">
             Sign in to view and update your profile details.
           </p>
           <Link
             href="/login"
-            className="solar-btn mt-6 inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
+            className="mt-6 inline-flex min-h-[44px] items-center rounded-[4px] bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
           >
-            Sign In
+            Sign in
           </Link>
         </div>
       </Container>
@@ -74,15 +74,19 @@ export function MyProfileClient() {
   }
 
   return (
-    <section className="bg-void py-14 sm:py-18">
+    <section className="bg-cream py-14 sm:py-18">
       <Container className="max-w-lg">
-        <form onSubmit={formik.handleSubmit} noValidate className="glass-panel space-y-5 p-7 sm:p-9">
-          <div className="border-b border-white/10 pb-4">
-            <h2 className="font-display text-2xl font-semibold text-chalk sm:text-3xl">
+        <form
+          onSubmit={formik.handleSubmit}
+          noValidate
+          className="editorial-panel space-y-5 p-7 sm:p-9"
+        >
+          <div className="border-b border-rule pb-4">
+            <h2 className="font-display text-2xl font-medium text-brown sm:text-3xl">
               {user?.fullName}
             </h2>
-            <p className="mt-1 text-xs font-medium text-cyan">
-              {user?.userType === "admin" ? "Administrator Account" : "Devotee Account"}
+            <p className="mt-1 text-xs font-medium text-ink-muted">
+              {user?.userType === "admin" ? "Administrator account" : "Customer account"}
             </p>
           </div>
 
@@ -91,7 +95,7 @@ export function MyProfileClient() {
 
           <FormInput
             name="fullName"
-            label="Full Name"
+            label="Full name"
             required
             value={formik.values.fullName}
             onChange={formik.handleChange}
@@ -102,7 +106,7 @@ export function MyProfileClient() {
           <FormInput
             name="email"
             type="email"
-            label="Email Address"
+            label="Email address"
             required
             value={formik.values.email}
             onChange={formik.handleChange}

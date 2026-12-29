@@ -12,8 +12,8 @@ export const metadata = {
 export default function ForgotPasswordPage() {
   return (
     <AuthShell
-      title="Forgot Password"
-      subtitle="Enter your registered email address to receive a secure 6-digit verification code."
+      title="Forgot password"
+      subtitle="Enter your registered email address to receive a 6-digit verification code."
       footer={
         <>
           Remembered your password?{" "}

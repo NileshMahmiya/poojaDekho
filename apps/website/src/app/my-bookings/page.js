@@ -15,8 +15,8 @@ export default function MyBookingsPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          title="My Bookings"
-          subtitle="Follow the status of every ceremony reserved with your PoojaDekho account."
+          title="My bookings"
+          subtitle="Check the status of each pooja booked with your account."
         />
         <MyBookingsClient />
       </main>

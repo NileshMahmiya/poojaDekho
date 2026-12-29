@@ -12,8 +12,8 @@ export const metadata = {
 export default function ResetPasswordPage() {
   return (
     <AuthShell
-      title="Reset Password"
-      subtitle="Choose a strong new password to safeguard your PoojaDekho account."
+      title="Reset password"
+      subtitle="Choose a new password for your PoojaDekho account."
       footer={
         <>
           Need a new code?{" "}

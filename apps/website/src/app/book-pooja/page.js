@@ -1,13 +1,13 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PoojaCatalog } from "@/components/pooja/PoojaCatalog";
 
 export const metadata = {
-  title: "Book Pooja",
+  title: "Book a pooja",
   description:
-    "Browse authentic Vedic poojas and book directly with or without creating an account.",
+    "Browse Vedic poojas and book online with or without an account.",
 };
 
 export default function BookPoojaPage() {
@@ -16,10 +16,18 @@ export default function BookPoojaPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          title="Book a Pooja"
-          subtitle="Select your desired ceremony and submit your sankalp details online — no account required to book."
+          title="Book a pooja"
+          subtitle="Select a ceremony and submit your details online. No account is required."
         />
-        <PoojaCatalog />
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+              <div className="h-64 animate-pulse rounded-[6px] bg-parchment" />
+            </div>
+          }
+        >
+          <PoojaCatalog />
+        </Suspense>
       </main>
       <SiteFooter />
     </>

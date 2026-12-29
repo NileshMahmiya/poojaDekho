@@ -1,37 +1,33 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Gift, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Gift, Heart, Calendar } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata = {
-  title: "Gift a Pooja",
+  title: "Gift a pooja",
   description:
-    "Gift a meaningful Vedic ceremony to parents, elders, or loved ones on auspicious occasions.",
+    "Book a Vedic pooja as a gift for parents, elders, or family on special occasions.",
 };
 
 const OCCASIONS = [
   {
     icon: Heart,
-    title: "Parents & Elders",
-    desc: "Arrange a Satyanarayan Katha, Rudrabhishek, or Ayushya Havan to pray for their health and peace.",
-    tone: "text-sindoor bg-sindoor-soft border-sindoor/35",
+    title: "Parents and elders",
+    desc: "Book a Satyanarayan Katha, Rudrabhishek, or Ayushya Havan for their health and peace.",
   },
   {
-    icon: Sparkles,
-    title: "New Homes & Milestones",
-    desc: "Bless a loved one's Griha Pravesh, anniversary, wedding, or new venture with sacred mantras.",
-    tone: "text-gold-light bg-gold/15 border-gold/35",
+    icon: Calendar,
+    title: "Housewarmings and milestones",
+    desc: "Arrange a Griha Pravesh, anniversary, or new venture ceremony in their name.",
   },
   {
     icon: Gift,
-    title: "Thoughtful Remote Giving",
-    desc: "Book from anywhere in the world and share the live Booking ID directly with your family.",
-    tone: "text-cyan bg-cyan-soft border-cyan/35",
+    title: "Booking from another city",
+    desc: "Place the booking online and share the emailed booking ID with the family.",
   },
 ];
 
@@ -39,20 +35,20 @@ export default function GiftPoojaPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-void">
+      <main className="flex-1 bg-cream">
         <PageHeader
-          title="Gift a Pooja"
-          subtitle="Offer something enduring — prayers, peace, and authentic Vedic blessings performed in your loved one's name."
+          title="Gift a pooja"
+          subtitle="Arrange an authentic Vedic ceremony in the name of your family or friends."
         />
 
         <section className="py-16 sm:py-24">
           <Container>
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/12">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-parchment">
                   <Image
                     src="/images/havan-ritual.jpg"
-                    alt="Copper havan kund with warm flames and sacred kalash"
+                    alt="Copper havan kund with lit fire and sacred kalash"
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover"
@@ -61,34 +57,33 @@ export default function GiftPoojaPage() {
               </div>
 
               <div className="space-y-6 lg:col-span-6">
-                <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-chalk sm:text-4xl">
-                  Why families choose to gift sacred rituals
+                <h2 className="font-display text-3xl font-medium tracking-[-0.02em] text-brown sm:text-4xl">
+                  Occasions suited for gifting a ceremony
                 </h2>
-                <p className="max-w-[58ch] text-base leading-relaxed text-mist">
-                  Material gifts fade with time, whereas a sincere sankalp stays
-                  etched in family memory. We coordinate every step and keep you
-                  informed via live email updates.
+                <p className="max-w-[56ch] text-base leading-relaxed text-ink-muted">
+                  PoojaDekho handles date confirmation, pandit coordination, and
+                  email status updates. You can gift a ceremony even without an
+                  account.
                 </p>
 
-                <div className="space-y-3.5 pt-2">
+                <div className="divide-y divide-rule border-y border-rule">
                   {OCCASIONS.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <SpotlightCard key={item.title} className="flex items-start gap-4 p-5">
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${item.tone}`}
-                        >
-                          <Icon className="h-5 w-5" strokeWidth={1.8} />
-                        </div>
+                      <div key={item.title} className="flex items-start gap-4 py-5">
+                        <Icon
+                          className="mt-1 h-5 w-5 shrink-0 text-saffron"
+                          strokeWidth={1.7}
+                        />
                         <div>
-                          <h3 className="font-display text-lg font-semibold text-chalk">
+                          <h3 className="font-display text-xl font-medium text-brown">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-sm leading-relaxed text-mist">
+                          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                             {item.desc}
                           </p>
                         </div>
-                      </SpotlightCard>
+                      </div>
                     );
                   })}
                 </div>
@@ -96,16 +91,16 @@ export default function GiftPoojaPage() {
                 <div className="flex flex-wrap gap-3.5 pt-2">
                   <Link
                     href="/book-pooja"
-                    className="solar-btn sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-xl px-7 text-sm font-semibold"
+                    className="sacred-focus inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
                   >
-                    Choose a pooja to gift
+                    <span>Choose a pooja to gift</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/consult-panditji"
-                    className="sacred-focus inline-flex min-h-[48px] items-center rounded-xl border border-white/20 bg-white/5 px-7 text-sm font-semibold text-chalk transition-colors hover:border-saffron/55"
+                    className="sacred-focus inline-flex min-h-[48px] items-center rounded-[4px] border border-brown/25 bg-white px-7 text-sm font-semibold text-brown transition-colors hover:border-brown"
                   >
-                    Ask a Panditji
+                    Consult a panditji
                   </Link>
                 </div>
               </div>

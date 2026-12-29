@@ -20,7 +20,7 @@ export function EnquiryForm({
     "Gift a Pooja",
     "Custom Anushthan",
   ],
-  submitLabel = "Request Consultation",
+  submitLabel = "Submit consultation request",
 }) {
   const { user } = useAuth();
   const toast = useToast();
@@ -44,12 +44,12 @@ export function EnquiryForm({
         const res = await contactService.submitEnquiry(values);
         const msg =
           res?.message ||
-          "Thank you for reaching out. Our coordinator will contact you shortly.";
+          "We received your request. Our coordinator will contact you soon.";
         setServerSuccess(msg);
         toast.success("Consultation request submitted.");
         resetForm();
       } catch (err) {
-        const msg = extractErrorMessage(err, "Failed to submit request.");
+        const msg = extractErrorMessage(err, "Could not submit your request.");
         setServerError(msg);
         toast.error(msg);
       } finally {
@@ -59,13 +59,17 @@ export function EnquiryForm({
   });
 
   return (
-    <form onSubmit={formik.handleSubmit} noValidate className="glass-panel space-y-5 p-6 sm:p-9">
-      <div className="border-b border-white/10 pb-4">
-        <h2 className="font-display text-2xl font-semibold text-chalk sm:text-3xl">
+    <form
+      onSubmit={formik.handleSubmit}
+      noValidate
+      className="editorial-panel space-y-5 p-6 sm:p-9"
+    >
+      <div className="border-b border-rule pb-4">
+        <h2 className="font-display text-2xl font-medium text-brown sm:text-3xl">
           Request a consultation
         </h2>
-        <p className="mt-1 text-sm text-mist">
-          Share your occasion and preferred dates — our coordinator will reach out promptly.
+        <p className="mt-1 text-sm text-ink-muted">
+          Enter your occasion, city, and preferred dates.
         </p>
       </div>
 
@@ -75,7 +79,7 @@ export function EnquiryForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <FormInput
           name="fullName"
-          label="Full Name"
+          label="Full name"
           placeholder="Your full name"
           required
           value={formik.values.fullName}
@@ -86,7 +90,7 @@ export function EnquiryForm({
         />
         <FormInput
           name="mobile"
-          label="Mobile Number"
+          label="Mobile number"
           placeholder="10-digit number"
           required
           value={formik.values.mobile}
@@ -103,7 +107,7 @@ export function EnquiryForm({
         <FormInput
           name="email"
           type="email"
-          label="Email Address"
+          label="Email address"
           placeholder="you@example.com"
           required
           value={formik.values.email}
@@ -114,7 +118,7 @@ export function EnquiryForm({
         />
 
         <div>
-          <label htmlFor="queryType" className="mb-1.5 block text-xs font-semibold text-ink">
+          <label htmlFor="queryType" className="mb-1.5 block text-xs font-semibold text-brown">
             Subject <span className="text-saffron">*</span>
           </label>
           <select
@@ -123,10 +127,10 @@ export function EnquiryForm({
             value={formik.values.queryType}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#0C101A] px-3.5 py-2.5 text-sm text-chalk focus:border-saffron focus:ring-2 focus:ring-saffron/20 focus:outline-none"
+            className="min-h-[46px] w-full rounded-[4px] border border-rule bg-white px-3.5 py-2.5 text-sm text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none"
           >
             {queryOptions.map((opt) => (
-              <option key={opt} value={opt} className="bg-[#0C101A] text-chalk">
+              <option key={opt} value={opt}>
                 {opt}
               </option>
             ))}
@@ -135,7 +139,7 @@ export function EnquiryForm({
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-xs font-semibold text-ink">
+        <label htmlFor="message" className="mb-1.5 block text-xs font-semibold text-brown">
           Message <span className="text-saffron">*</span>
         </label>
         <textarea
@@ -145,11 +149,11 @@ export function EnquiryForm({
           value={formik.values.message}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
-          placeholder="Share your ceremony occasion, preferred dates, city, or questions…"
-          className={`w-full rounded-xl border bg-[#0C101A]/90 px-4 py-3 text-sm text-chalk placeholder:text-mist/55 focus:bg-[#101524] focus:outline-none ${
+          placeholder="Share the occasion, preferred dates, city, or questions."
+          className={`w-full rounded-[4px] border bg-white px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/65 focus:outline-none ${
             formik.touched.message && formik.errors.message
-              ? "border-kumkum/70 focus:ring-2 focus:ring-kumkum/20"
-              : "border-white/12 hover:border-white/25 focus:border-saffron focus:ring-2 focus:ring-saffron/20"
+              ? "border-kumkum focus:ring-2 focus:ring-kumkum/15"
+              : "border-rule hover:border-brown/40 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
           }`}
         />
         {formik.touched.message && formik.errors.message && (
@@ -160,7 +164,7 @@ export function EnquiryForm({
       </div>
 
       <Button type="submit" size="lg" fullWidth loading={formik.isSubmitting}>
-        {formik.isSubmitting ? "Sending…" : submitLabel}
+        {formik.isSubmitting ? "Submitting..." : submitLabel}
       </Button>
     </form>
   );

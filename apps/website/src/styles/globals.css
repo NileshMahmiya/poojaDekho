@@ -1,69 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  /* PoojaDekho — Solar Obsidian & Molten Saffron (Futuristic Sacred Observatory) */
-  --color-cream: #07080d;
-  --color-void: #07080d;
-  --color-obsidian: #0c0f18;
-  --color-ivory: #111522;
-  --color-parchment: #171c2c;
-  --color-parchment-deep: #22293e;
-  --color-twilight: #0b0e17;
-  --color-twilight-soft: #151a2a;
+  /* PoojaDekho — Warm Ivory, Deep Saffron, Antique Gold, Forest Green & Charcoal */
+  --color-cream: #fbf8f3;
+  --color-ivory: #ffffff;
+  --color-parchment: #f3ede3;
+  --color-parchment-deep: #e3d9ca;
+  --color-forest: #1c4532;
+  --color-forest-deep: #143324;
+  --color-charcoal: #1c1917;
+  --color-charcoal-soft: #2b2623;
 
-  /* Crisp high-contrast inks on dark void */
-  --color-brown: #f8f7f4;
-  --color-brown-deep: #05060a;
-  --color-ink: #d5d8e2;
-  --color-ink-muted: #98a0b5;
-  --color-chalk: #f8f7f4;
-  --color-mist: #98a0b5;
+  /* Typography inks (WCAG AA+ contrast) */
+  --color-brown: #1c1917;
+  --color-ink: #302b27;
+  --color-ink-muted: #5c544d;
+  --color-chalk: #faf7f2;
+  --color-mist: #d6cfc4;
 
-  /* Futuristic Sacred Accents */
-  --color-saffron: #ff6b1a;
-  --color-saffron-deep: #e85408;
-  --color-saffron-soft: rgba(255, 107, 26, 0.14);
-  --color-gold: #f5b942;
-  --color-gold-light: #fcd37d;
-  --color-cyan: #22d3ee;
-  --color-cyan-soft: rgba(34, 211, 238, 0.12);
-  --color-sindoor: #ff4f64;
-  --color-sindoor-soft: rgba(255, 79, 100, 0.14);
-  --color-rule: rgba(255, 255, 255, 0.1);
+  /* Intentional Indian heritage accents */
+  --color-saffron: #c4511d;
+  --color-saffron-deep: #9c3d13;
+  --color-saffron-soft: #f9ebe4;
+  --color-gold: #9e7428;
+  --color-gold-light: #e2c483;
+  --color-sindoor: #8b2020;
+  --color-rule: #e4dbcd;
 
   /* Semantic */
-  --color-sacred-green: #34d399;
-  --color-sacred-green-bg: rgba(52, 211, 153, 0.12);
-  --color-kumkum: #fb7185;
-  --color-kumkum-bg: rgba(251, 113, 133, 0.12);
+  --color-sacred-green: #1c5c3b;
+  --color-sacred-green-bg: #eaf4ee;
+  --color-kumkum: #a12020;
+  --color-kumkum-bg: #fbeeee;
 
   /* Typography */
-  --font-display: var(--font-space-grotesk), "Space Grotesk", -apple-system, sans-serif;
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", Georgia, serif;
 
-  /* Futuristic Glass Shadows */
-  --shadow-card: 0 18px 46px -22px rgba(0, 0, 0, 0.85);
-  --shadow-card-hover: 0 28px 64px -20px rgba(255, 107, 26, 0.18);
-  --shadow-glow-saffron: 0 10px 30px -8px rgba(255, 107, 26, 0.55);
-  --shadow-popover: 0 24px 60px -16px rgba(0, 0, 0, 0.9);
+  /* Restrained editorial shadows */
+  --shadow-card: 0 10px 28px -18px rgba(28, 25, 23, 0.16);
+  --shadow-popover: 0 18px 40px -14px rgba(28, 25, 23, 0.18);
 }
 
 :root {
-  color-scheme: dark;
-  caret-color: #ff6b1a;
-  scrollbar-color: #272f47 #07080d;
+  color-scheme: light;
+  caret-color: #c4511d;
+  scrollbar-color: #d4cabd #fbf8f3;
   scrollbar-width: thin;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #07080d;
+  background-color: #fbf8f3;
 }
 
 body {
-  background-color: #07080d;
-  color: #f8f7f4;
+  background-color: #fbf8f3;
+  color: #1c1917;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
@@ -71,10 +65,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(255, 107, 26, 0.11), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 100% 35%, rgba(34, 211, 238, 0.05), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 0% 80%, rgba(245, 185, 66, 0.05), transparent 55%);
 }
 
 h1,
@@ -90,8 +80,8 @@ p {
 }
 
 ::selection {
-  background-color: #ff6b1a;
-  color: #07080d;
+  background-color: #c4511d;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -100,27 +90,22 @@ p {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07080d;
+  background: #fbf8f3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #252c42;
+  background: #d4cabd;
   border-radius: 9999px;
-  border: 2px solid #07080d;
+  border: 2px solid #fbf8f3;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff6b1a;
-}
-
-/* Date picker dark icon tint */
-input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.85) sepia(0.2) saturate(2) hue-rotate(340deg);
-  cursor: pointer;
+  background: #9e7428;
 }
 
 .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 .font-devanagari {
@@ -131,146 +116,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp focus ring */
 .sacred-focus:focus-visible {
-  outline: 2px solid #ff6b1a;
+  outline: 2px solid #c4511d;
   outline-offset: 2px;
 }
 
-/* Smoked glass bento panel */
-.glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.025) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.095);
-  border-radius: 18px;
-  backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-card);
+/* Clean flat bordered container */
+.editorial-panel {
+  background-color: #ffffff;
+  border: 1px solid #e4dbcd;
+  border-radius: 6px;
 }
 
-/* Subtle celestial dot starfield matrix */
-.star-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Mouse-tracking spotlight container */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    165deg,
-    rgba(24, 29, 46, 0.85) 0%,
-    rgba(13, 16, 26, 0.92) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px;
-  transition: border-color 0.3s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.32s ease;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 107, 26, 0.16),
-    transparent 42%
-  );
-}
-
-.spotlight-card:hover {
-  border-color: rgba(255, 107, 26, 0.42);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* Legacy aliases harmonized to futuristic dark glass */
-.surface-card,
-.hairline-panel,
-.sacred-frame {
-  background: linear-gradient(
-    180deg,
-    rgba(22, 27, 42, 0.86) 0%,
-    rgba(13, 16, 25, 0.92) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.095);
-  border-radius: 18px;
-  box-shadow: var(--shadow-card);
-}
-
-/* Luminous accent button fill */
-.solar-btn {
-  background: linear-gradient(135deg, #ff7a2b 0%, #e85408 100%);
-  color: #ffffff;
-  box-shadow: var(--shadow-glow-saffron);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.solar-btn:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 36px -8px rgba(255, 107, 26, 0.72);
-}
-
-/* Slow orbital spin for Jantar Mantar hero rings */
-@keyframes orbitSpinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbitSpinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.orbit-cw {
-  animation: orbitSpinSlow 72s linear infinite;
-  transform-origin: center;
-}
-
-.orbit-ccw {
-  animation: orbitSpinReverse 56s linear infinite;
-  transform-origin: center;
-}
-
-/* Smooth ambient aurora drift */
-@keyframes auraPulse {
-  0%,
-  100% {
-    opacity: 0.48;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.82;
-    transform: scale(1.08);
-  }
-}
-
-.aura-pulse {
-  animation: auraPulse 8s ease-in-out infinite;
-}
-
-/* Smooth kinetic carousel marquee */
+/* Smooth horizontal marquee collection */
 @keyframes pdMarquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -283,7 +141,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: pdMarquee 40s linear infinite;
+  animation: pdMarquee 44s linear infinite;
   will-change: transform;
 }
 
@@ -296,10 +154,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
-  .orbit-cw,
-  .orbit-ccw,
-  .aura-pulse {
+  .marquee-track {
     animation: none !important;
   }
   *,
@@ -321,23 +176,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    background-image: none !important;
   }
-  .glass-panel,
-  .spotlight-card,
-  .hairline-panel,
-  .surface-card,
-  .sacred-frame {
-    background: #ffffff !important;
-    color: #000000 !important;
+  .editorial-panel {
     box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 6px !important;
+    border: 1px solid #d4cabd !important;
+    border-radius: 4px !important;
     break-inside: avoid;
-  }
-  .print-full,
-  .print-full * {
-    color: #000000 !important;
   }
   .print-full {
     max-width: 100% !important;

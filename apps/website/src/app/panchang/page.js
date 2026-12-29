@@ -16,8 +16,8 @@ export default function PanchangPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          title="Dainik Panchang"
-          subtitle="Explore auspicious muhurats, planetary transitions, and Choghadiya in English or Hindi for any date and location."
+          title="Daily Panchang"
+          subtitle="Read tithi, nakshatra, yoga, karana, muhurta, and choghadiya in English or Hindi for any date and city."
         />
         <Suspense fallback={<div className="py-16 text-center text-sm text-ink-muted">Loading Panchang…</div>}>
           <FullPanchangClient />

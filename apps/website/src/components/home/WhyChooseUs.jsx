@@ -1,75 +1,76 @@
 import React from "react";
 import { Compass, Flame, ShieldCheck, Users } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 
-const PILLARS = [
+const REASONS = [
   {
     icon: Flame,
-    title: "Shastric Vidhi",
+    title: "Authentic Vedic procedure",
     description:
-      "Every ceremony follows authentic Vedic procedure, honoring family parampara without shortcuts.",
-    tone: "text-saffron bg-saffron/15 border-saffron/35",
+      "Each ceremony follows established Vedic vidhi and respects your family traditions.",
   },
   {
     icon: Users,
-    title: "Experienced Pandits",
+    title: "Experienced pandits",
     description:
-      "Knowledgeable acharyas who guide every sankalp and ritual step with clarity and respect.",
-    tone: "text-gold-light bg-gold/15 border-gold/35",
+      "Pandits explain each sankalp and ritual step clearly during the ceremony.",
   },
   {
     icon: Compass,
-    title: "Accurate Muhurat",
+    title: "City-accurate Panchang",
     description:
-      "Plan ceremonies using live bilingual Panchang computed for your exact city and date.",
-    tone: "text-cyan bg-cyan-soft border-cyan/35",
+      "Check tithi, nakshatra, yoga, karana, and muhurta windows in English or Hindi for any city.",
   },
   {
     icon: ShieldCheck,
-    title: "Transparent Tracking",
+    title: "Booking ID status tracking",
     description:
-      "Instant Booking ID delivered by email so guest and registered devotees track status effortlessly.",
-    tone: "text-sacred-green bg-sacred-green-bg border-sacred-green/35",
+      "Guest and registered users receive a unique booking ID by email to track status online.",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="border-y border-white/10 bg-[#0A0D16] py-20 sm:py-26">
+    <section className="bg-cream py-20 sm:py-26">
       <Container>
-        <MotionReveal className="max-w-2xl">
-          <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-chalk sm:text-5xl">
-            Engineered for devotion and trust
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-mist">
-            Ancient Vedic discipline paired with modern digital precision from
-            booking to completion.
-          </p>
-        </MotionReveal>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <MotionReveal className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.02em] text-brown sm:text-5xl">
+                Why families choose PoojaDekho
+              </h2>
+              <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-ink-muted">
+                Clear details, accurate Vedic timing, and straightforward online
+                booking for every ceremony.
+              </p>
+            </div>
+          </MotionReveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <MotionReveal key={pillar.title} delay={idx * 0.06}>
-                <SpotlightCard className="h-full p-7 sm:p-8 hover:-translate-y-1">
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl border ${pillar.tone}`}
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={1.9} />
+          <div className="divide-y divide-rule border-y border-rule lg:col-span-7">
+            {REASONS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <MotionReveal
+                  key={item.title}
+                  delay={idx * 0.05}
+                  className="flex items-start gap-5 py-7 sm:py-8"
+                >
+                  <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-parchment text-saffron">
+                    <Icon className="h-5 w-5" strokeWidth={1.7} />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl font-medium text-brown">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em] text-chalk">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-mist">
-                    {pillar.description}
-                  </p>
-                </SpotlightCard>
-              </MotionReveal>
-            );
-          })}
+                </MotionReveal>
+              );
+            })}
+          </div>
         </div>
       </Container>
     </section>

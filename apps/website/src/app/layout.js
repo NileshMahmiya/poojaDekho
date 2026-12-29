@@ -1,16 +1,17 @@
 import React from "react";
 import {
-  Space_Grotesk,
+  Newsreader,
   Plus_Jakarta_Sans,
   Noto_Serif_Devanagari,
 } from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/components/layout/Providers";
 
-const spaceGrotesk = Space_Grotesk({
+const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -30,20 +31,20 @@ const notoDevanagari = Noto_Serif_Devanagari({
 
 export const metadata = {
   title: {
-    default: "PoojaDekho — Futuristic Vedic Rituals, Live Panchang & Sacred Services",
+    default: "PoojaDekho | Book authentic Vedic poojas and daily Panchang",
     template: "%s | PoojaDekho",
   },
   description:
-    "Experience authentic Vedic poojas with modern precision — live bilingual Panchang in English and Hindi, guest booking with instant Booking ID tracking, and experienced acharyas.",
+    "Book Vedic poojas online with experienced pandits, read daily Panchang in English and Hindi, gift ceremonies to family, and track booking status with a booking ID.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jakarta.variable} ${notoDevanagari.variable}`}
+      className={`${newsreader.variable} ${jakarta.variable} ${notoDevanagari.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-void font-sans text-chalk antialiased">
+      <body className="flex min-h-screen flex-col bg-cream font-sans text-brown antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

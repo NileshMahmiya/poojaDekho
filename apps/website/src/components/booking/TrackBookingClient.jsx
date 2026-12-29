@@ -11,7 +11,7 @@ import { extractErrorMessage } from "@/lib/media";
 
 const STATUS_STEPS = [
   { key: "pending", label: "Received" },
-  { key: "processing", label: "Scheduled & Preparing" },
+  { key: "processing", label: "Scheduled and preparing" },
   { key: "completed", label: "Completed" },
 ];
 
@@ -27,7 +27,7 @@ export function TrackBookingClient() {
   const lookup = useCallback(async (idValue) => {
     const clean = idValue.trim();
     if (!clean) {
-      setError("Please enter your Booking ID.");
+      setError("Enter your booking ID.");
       return;
     }
     setLoading(true);
@@ -38,7 +38,7 @@ export function TrackBookingClient() {
       setTrace(res?.trace || null);
     } catch (err) {
       setError(
-        extractErrorMessage(err, "No booking found for that Booking ID.")
+        extractErrorMessage(err, "No booking found for that booking ID.")
       );
     } finally {
       setLoading(false);
@@ -57,28 +57,28 @@ export function TrackBookingClient() {
   const currentIdx = STATUS_STEPS.findIndex((s) => s.key === trace?.status);
 
   return (
-    <section className="bg-void py-14 sm:py-20">
+    <section className="bg-cream py-14 sm:py-20">
       <Container className="max-w-2xl">
         <form
           onSubmit={handleSubmit}
-          className="glass-panel flex flex-col gap-3 p-5 sm:flex-row sm:p-6"
+          className="editorial-panel flex flex-col gap-3 p-5 sm:flex-row sm:p-6"
         >
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-mist"
-              strokeWidth={1.9}
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              strokeWidth={1.8}
             />
             <input
               type="text"
               value={bookingId}
               onChange={(e) => setBookingId(e.target.value)}
-              placeholder="Enter Booking ID (e.g. PD-A1B2C3D4)"
+              placeholder="Enter booking ID, for example PD-A1B2C3D4"
               aria-label="Booking ID"
-              className="tabular-nums min-h-[46px] w-full rounded-xl border border-white/12 bg-[#080A12] py-2.5 pr-4 pl-11 font-mono text-sm text-chalk placeholder:font-sans placeholder:text-mist/55 focus:border-saffron focus:outline-none"
+              className="tabular-nums min-h-[46px] w-full rounded-[4px] border border-rule bg-white py-2.5 pr-4 pl-10 font-mono text-sm text-brown placeholder:font-sans placeholder:text-ink-muted/65 focus:border-saffron focus:outline-none"
             />
           </div>
           <Button type="submit" loading={loading}>
-            Track status
+            Check status
           </Button>
         </form>
 
@@ -87,23 +87,23 @@ export function TrackBookingClient() {
         </div>
 
         {trace && (
-          <div className="glass-panel mt-8 p-7 sm:p-9">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="editorial-panel mt-8 p-7 sm:p-9">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-5">
               <div>
-                <p className="text-xs font-medium text-mist">
-                  Booking Reference
+                <p className="text-xs font-medium text-ink-muted">
+                  Booking ID
                 </p>
-                <p className="tabular-nums mt-1 font-mono text-xl font-bold text-gold-light">
+                <p className="tabular-nums mt-1 font-mono text-xl font-bold text-brown">
                   {trace.bookingID}
                 </p>
               </div>
               <span
                 className={`rounded-full px-3.5 py-1 text-xs font-semibold capitalize ${
                   trace.status === "cancelled"
-                    ? "border border-kumkum/35 bg-kumkum-bg text-kumkum"
+                    ? "bg-kumkum-bg text-kumkum"
                     : trace.status === "completed"
-                    ? "border border-sacred-green/35 bg-sacred-green-bg text-sacred-green"
-                    : "border border-saffron/35 bg-saffron/15 text-saffron"
+                    ? "bg-sacred-green-bg text-sacred-green"
+                    : "bg-saffron-soft text-saffron"
                 }`}
               >
                 {trace.status}
@@ -117,14 +117,14 @@ export function TrackBookingClient() {
                   return (
                     <div
                       key={step.key}
-                      className={`rounded-xl border px-4 py-3.5 text-center ${
+                      className={`rounded-[4px] px-4 py-3.5 text-center ${
                         done
-                          ? "border-sacred-green/40 bg-sacred-green-bg text-sacred-green"
-                          : "border-white/10 bg-[#0A0D16] text-mist"
+                          ? "bg-sacred-green-bg text-sacred-green"
+                          : "bg-parchment text-ink-muted"
                       }`}
                     >
                       <p className="text-xs font-medium">Step {i + 1}</p>
-                      <p className="mt-1 font-display text-lg font-semibold">
+                      <p className="mt-1 font-display text-lg font-medium">
                         {step.label}
                       </p>
                     </div>
@@ -133,33 +133,33 @@ export function TrackBookingClient() {
               </div>
             )}
 
-            <dl className="grid gap-5 border-t border-white/10 pt-5 text-sm sm:grid-cols-2">
+            <dl className="grid gap-5 border-t border-rule pt-5 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-mist">Ceremony</dt>
-                <dd className="mt-1 font-display text-xl font-semibold text-chalk">
-                  {trace.pooja?.title || "Vedic Pooja"}
+                <dt className="text-xs text-ink-muted">Pooja</dt>
+                <dd className="mt-1 font-display text-xl font-medium text-brown">
+                  {trace.pooja?.title || "Vedic pooja"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-mist">Scheduled Date</dt>
-                <dd className="tabular-nums mt-1 font-semibold text-chalk">
+                <dt className="text-xs text-ink-muted">Scheduled date</dt>
+                <dd className="tabular-nums mt-1 font-semibold text-brown">
                   {trace.poojaDate
                     ? new Date(trace.poojaDate).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "long",
                         year: "numeric",
                       })
-                    : "—"}
+                    : "Not available"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-mist">Devotee</dt>
-                <dd className="mt-1 text-ink">{trace.customerName || "—"}</dd>
+                <dt className="text-xs text-ink-muted">Customer name</dt>
+                <dd className="mt-1 text-brown">{trace.customerName || "Not available"}</dd>
               </div>
               <div>
-                <dt className="text-xs text-mist">Location</dt>
-                <dd className="mt-1 text-ink">
-                  {[trace.city, trace.state].filter(Boolean).join(", ") || "—"}
+                <dt className="text-xs text-ink-muted">Location</dt>
+                <dd className="mt-1 text-brown">
+                  {[trace.city, trace.state].filter(Boolean).join(", ") || "Not available"}
                 </dd>
               </div>
             </dl>

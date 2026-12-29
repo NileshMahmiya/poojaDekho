@@ -8,27 +8,23 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="relative flex flex-1 items-center overflow-hidden pt-32 pb-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/14 blur-3xl"
-        />
-        <Container className="relative z-10 max-w-lg text-center">
-          <p className="tabular-nums font-display text-8xl font-bold tracking-[-0.05em] text-saffron">
+      <main className="flex flex-1 items-center bg-cream py-24">
+        <Container className="max-w-lg text-center">
+          <p className="tabular-nums font-display text-7xl font-medium tracking-[-0.03em] text-saffron">
             404
           </p>
-          <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-chalk sm:text-4xl">
-            Signal lost in the cosmos
+          <h1 className="mt-3 font-display text-3xl font-medium tracking-[-0.02em] text-brown sm:text-4xl">
+            This page does not exist
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-mist">
-            The page you requested may have moved or no longer exists. Return
-            home to continue your journey.
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+            The link may have moved. Return to the homepage to book a pooja or
+            read today's Panchang.
           </p>
           <Link
             href="/"
-            className="solar-btn sacred-focus mt-8 inline-flex min-h-[46px] items-center justify-center rounded-xl px-7 text-sm font-semibold"
+            className="sacred-focus mt-8 inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-saffron px-7 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
           >
-            Return to Homepage
+            Return to homepage
           </Link>
         </Container>
       </main>

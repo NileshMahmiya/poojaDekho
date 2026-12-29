@@ -96,7 +96,7 @@ export function LoginForm() {
         labelRight={
           <Link
             href="/forgot-password"
-            className="sacred-focus cursor-pointer rounded-md text-xs font-semibold text-saffron transition-colors hover:text-gold-light hover:underline"
+            className="sacred-focus cursor-pointer rounded-sm text-xs font-semibold text-saffron transition-colors hover:text-saffron-deep hover:underline"
           >
             Forgot password?
           </Link>
@@ -115,7 +115,7 @@ export function LoginForm() {
           checked={formik.values.rememberMe}
           onChange={formik.handleChange}
           disabled={formik.isSubmitting}
-          className="h-4 w-4 cursor-pointer rounded border-white/25 accent-[#ff6b1a]"
+          className="h-4 w-4 cursor-pointer rounded-sm border-rule accent-[#c4511d]"
         />
         <span className="text-sm text-ink">
           Remember me on this device

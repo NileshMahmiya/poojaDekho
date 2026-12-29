@@ -7,17 +7,17 @@ export function MotionReveal({
   children,
   className = "",
   delay = 0,
-  y = 22,
+  y = 18,
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.65,
+        duration: 0.6,
         delay,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >

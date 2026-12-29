@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Calendar, Moon, Printer, Sun } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { AlertBanner } from "@/components/ui/AlertBanner";
 import { LocationSearchInput } from "@/components/panchang/LocationSearchInput";
 import {
@@ -16,24 +15,24 @@ import {
 
 const COPY = {
   en: {
-    title: "Complete Daily Panchang",
-    subtitle: "Accurate tithi, nakshatra, yoga, karana, muhurta, and choghadiya timings.",
+    title: "Complete daily Panchang",
+    subtitle: "Tithi, nakshatra, yoga, karana, muhurta, and choghadiya timings.",
     print: "Print sheet",
-    core: "Core Almanac",
-    vara: "Vara (Day)",
-    masa: "Masa (Month)",
+    core: "Core almanac",
+    vara: "Vara",
+    masa: "Masa",
     paksha: "Paksha",
-    ritu: "Ritu (Season)",
+    ritu: "Ritu",
     ayana: "Ayana",
-    sunRashi: "Sun Rashi",
-    moonRashi: "Moon Rashi",
-    sunNakshatra: "Sun Nakshatra",
-    sunMoon: "Sun & Moon",
+    sunRashi: "Sun rashi",
+    moonRashi: "Moon rashi",
+    sunNakshatra: "Sun nakshatra",
+    sunMoon: "Sun and moon",
     sunrise: "Sunrise",
     sunset: "Sunset",
     moonrise: "Moonrise",
     moonset: "Moonset",
-    muhurta: "Auspicious & Inauspicious Windows",
+    muhurta: "Auspicious and inauspicious windows",
     abhijit: "Abhijit Muhurta",
     brahma: "Brahma Muhurta",
     rahu: "Rahu Kalam",
@@ -43,9 +42,9 @@ const COPY = {
     nakshatra: "Nakshatra",
     yoga: "Yoga",
     karana: "Karana",
-    dayChogh: "Day Choghadiya",
-    nightChogh: "Night Choghadiya",
-    festivals: "Festivals & Observances",
+    dayChogh: "Day choghadiya",
+    nightChogh: "Night choghadiya",
+    festivals: "Festivals and observances",
   },
   hi: {
     title: "संपूर्ण दैनिक पंचांग",
@@ -82,34 +81,34 @@ const COPY = {
 };
 
 const safeStr = (v) => {
-  if (v === null || v === undefined || v === "") return "—";
+  if (v === null || v === undefined || v === "") return "Not available";
   if (typeof v === "string" || typeof v === "number") return String(v);
   if (typeof v === "object" && v.name) return v.name;
-  return "—";
+  return "Not available";
 };
 
 function TransitionList({ title, items }) {
   return (
-    <SpotlightCard className="p-6">
-      <h3 className="font-display text-2xl font-semibold text-chalk">{title}</h3>
-      <div className="mt-4 divide-y divide-white/10">
+    <div className="editorial-panel p-6">
+      <h3 className="font-display text-2xl font-medium text-brown">{title}</h3>
+      <div className="mt-4 divide-y divide-rule">
         {Array.isArray(items) && items.length > 0 ? (
           items.map((item, idx) => (
             <div
               key={`${title}-${idx}`}
               className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
             >
-              <span className="font-semibold text-chalk">{safeStr(item.name)}</span>
-              <span className="tabular-nums text-xs text-mist">
-                {item.startTime || "—"} &ndash; {item.endTime || "—"}
+              <span className="font-semibold text-brown">{safeStr(item.name)}</span>
+              <span className="tabular-nums text-xs text-ink-muted">
+                {item.startTime || "Not available"} to {item.endTime || "Not available"}
               </span>
             </div>
           ))
         ) : (
-          <p className="py-3 text-sm text-mist">—</p>
+          <p className="py-3 text-sm text-ink-muted">Not available</p>
         )}
       </div>
-    </SpotlightCard>
+    </div>
   );
 }
 
@@ -147,7 +146,7 @@ export function FullPanchangClient() {
       })
       .catch(() => {
         if (active) {
-          setError("Could not load Panchang timings. Please ensure the API is running.");
+          setError("Could not load Panchang timings. Check that the API server is running.");
           setPanchang(null);
         }
       })
@@ -160,9 +159,9 @@ export function FullPanchangClient() {
   }, [date, location, lang]);
 
   return (
-    <section className={`bg-void py-12 sm:py-16 ${lang === "hi" ? "font-devanagari" : ""}`}>
+    <section className={`bg-cream py-12 sm:py-16 ${lang === "hi" ? "font-devanagari" : ""}`}>
       <Container className="print-full space-y-8">
-        <div className="no-print glass-panel grid gap-4 p-4 sm:p-5 md:grid-cols-12 md:items-center">
+        <div className="no-print editorial-panel grid gap-4 p-4 sm:p-5 md:grid-cols-12 md:items-center">
           <div className="relative md:col-span-3">
             <Calendar className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-saffron" />
             <input
@@ -170,7 +169,7 @@ export function FullPanchangClient() {
               value={date}
               onChange={(e) => setDate(e.target.value)}
               aria-label="Select date"
-              className="tabular-nums min-h-[44px] w-full rounded-xl border border-white/12 bg-[#080A12] py-2.5 pr-3 pl-10 text-sm text-chalk focus:border-saffron focus:outline-none"
+              className="tabular-nums min-h-[44px] w-full rounded-[4px] border border-rule bg-white py-2.5 pr-3 pl-10 text-sm text-brown focus:border-saffron focus:outline-none"
             />
           </div>
 
@@ -179,7 +178,7 @@ export function FullPanchangClient() {
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 md:col-span-4">
-            <div className="inline-flex rounded-full border border-white/12 bg-[#080A12] p-1 text-xs font-semibold">
+            <div className="inline-flex rounded-full border border-rule bg-cream p-1 text-xs font-semibold">
               {[
                 { code: "en", label: "English" },
                 { code: "hi", label: "हिन्दी" },
@@ -190,13 +189,13 @@ export function FullPanchangClient() {
                   onClick={() => setLang(opt.code)}
                   className={`relative min-h-[32px] cursor-pointer rounded-full px-3.5 ${
                     opt.code === "hi" ? "font-devanagari" : ""
-                  } ${lang === opt.code ? "text-white" : "text-mist"}`}
+                  } ${lang === opt.code ? "text-white" : "text-ink-muted"}`}
                 >
                   {lang === opt.code && (
                     <motion.span
                       layoutId="full-panchang-lang"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-full bg-saffron"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-forest"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -207,7 +206,7 @@ export function FullPanchangClient() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="sacred-focus inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-chalk hover:border-saffron"
+              className="sacred-focus inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-[4px] border border-rule bg-white px-4 text-xs font-semibold text-brown hover:border-brown"
             >
               <Printer className="h-3.5 w-3.5" />
               {t.print}
@@ -215,13 +214,13 @@ export function FullPanchangClient() {
           </div>
         </div>
 
-        <div className="border-b border-white/10 pb-5">
-          <h2 className="font-display text-3xl font-semibold text-chalk sm:text-4xl">
+        <div className="border-b border-rule pb-5">
+          <h2 className="font-display text-3xl font-medium text-brown sm:text-4xl">
             {t.title}
           </h2>
-          <p className="tabular-nums mt-1 text-sm text-mist">
-            {date} &middot; {location.city}
-            {location.state ? `, ${location.state}` : ""} (IST)
+          <p className="tabular-nums mt-1 text-sm text-ink-muted">
+            {date}, {location.city}
+            {location.state ? `, ${location.state}` : ""}, IST
           </p>
         </div>
 
@@ -230,13 +229,13 @@ export function FullPanchangClient() {
         {loading ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="glass-panel h-24 animate-pulse" />
+              <div key={i} className="h-24 animate-pulse rounded-[6px] bg-parchment" />
             ))}
           </div>
         ) : panchang ? (
           <>
-            <div className="glass-panel p-6 sm:p-8">
-              <h3 className="font-display text-2xl font-semibold text-chalk">
+            <div className="editorial-panel p-6 sm:p-8">
+              <h3 className="font-display text-2xl font-medium text-brown">
                 {t.core}
               </h3>
               <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
@@ -250,9 +249,9 @@ export function FullPanchangClient() {
                   [t.moonRashi, panchang.moonRashi],
                   [t.sunNakshatra, panchang.sunNakshatra],
                 ].map(([label, val]) => (
-                  <div key={label} className="border-t border-white/10 pt-3.5">
-                    <dt className="text-xs font-medium text-mist">{label}</dt>
-                    <dd className="mt-1 font-display text-xl font-semibold text-gold-light">
+                  <div key={label} className="border-t border-rule pt-3.5">
+                    <dt className="text-xs font-medium text-ink-muted">{label}</dt>
+                    <dd className="mt-1 font-display text-xl font-medium text-brown">
                       {safeStr(val)}
                     </dd>
                   </div>
@@ -261,25 +260,25 @@ export function FullPanchangClient() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              <div className="glass-panel p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-semibold text-chalk">
+              <div className="editorial-panel p-6 sm:p-8">
+                <h3 className="font-display text-2xl font-medium text-brown">
                   {t.sunMoon}
                 </h3>
                 <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
                   {[
-                    [t.sunrise, panchang.sunrise, Sun, "text-gold-light"],
-                    [t.sunset, panchang.sunset, Sun, "text-saffron"],
-                    [t.moonrise, panchang.moonrise, Moon, "text-cyan"],
-                    [t.moonset, panchang.moonset, Moon, "text-mist"],
-                  ].map(([label, val, Icon, color]) => (
+                    [t.sunrise, panchang.sunrise, Sun],
+                    [t.sunset, panchang.sunset, Sun],
+                    [t.moonrise, panchang.moonrise, Moon],
+                    [t.moonset, panchang.moonset, Moon],
+                  ].map(([label, val, Icon]) => (
                     <div
                       key={label}
-                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#0A0D16] p-4"
+                      className="flex items-center gap-3 rounded-[4px] bg-parchment p-4"
                     >
-                      <Icon className={`h-4 w-4 ${color}`} strokeWidth={2} />
+                      <Icon className="h-4 w-4 text-saffron" strokeWidth={1.8} />
                       <div>
-                        <dt className="text-xs text-mist">{label}</dt>
-                        <dd className="tabular-nums font-semibold text-chalk">
+                        <dt className="text-xs text-ink-muted">{label}</dt>
+                        <dd className="tabular-nums font-semibold text-brown">
                           {safeStr(val)}
                         </dd>
                       </div>
@@ -288,11 +287,11 @@ export function FullPanchangClient() {
                 </dl>
               </div>
 
-              <div className="glass-panel p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-semibold text-chalk">
+              <div className="editorial-panel p-6 sm:p-8">
+                <h3 className="font-display text-2xl font-medium text-brown">
                   {t.muhurta}
                 </h3>
-                <dl className="mt-5 divide-y divide-white/10 text-sm">
+                <dl className="mt-5 divide-y divide-rule text-sm">
                   {[
                     [t.abhijit, panchang.abhijitMuhurta, "text-sacred-green"],
                     [t.brahma, panchang.brahmaMuhurta, "text-sacred-green"],
@@ -301,9 +300,9 @@ export function FullPanchangClient() {
                     [t.gulika, panchang.gulikaKalam, "text-ink"],
                   ].map(([label, win, color]) => (
                     <div key={label} className="flex items-center justify-between py-3">
-                      <dt className="text-mist">{label}</dt>
+                      <dt className="text-ink-muted">{label}</dt>
                       <dd className={`tabular-nums font-semibold ${color}`}>
-                        {win?.start ? `${win.start} – ${win.end}` : "—"}
+                        {win?.start ? `${win.start} to ${win.end}` : "Not available"}
                       </dd>
                     </div>
                   ))}
@@ -323,25 +322,25 @@ export function FullPanchangClient() {
                 { title: t.dayChogh, list: panchang.choghadiya?.day || [] },
                 { title: t.nightChogh, list: panchang.choghadiya?.night || [] },
               ].map((block) => (
-                <div key={block.title} className="glass-panel p-6">
-                  <h3 className="font-display text-2xl font-semibold text-chalk">
+                <div key={block.title} className="editorial-panel p-6">
+                  <h3 className="font-display text-2xl font-medium text-brown">
                     {block.title}
                   </h3>
-                  <div className="mt-4 divide-y divide-white/10 text-sm">
+                  <div className="mt-4 divide-y divide-rule text-sm">
                     {block.list.map((row, idx) => (
                       <div key={idx} className="flex items-center justify-between py-3">
                         <div>
-                          <span className="font-semibold text-chalk">
+                          <span className="font-semibold text-brown">
                             {safeStr(row.name)}
                           </span>
                           {row.rating && (
-                            <span className="ml-2 text-xs text-mist">
-                              ({safeStr(row.rating)})
+                            <span className="ml-2 text-xs text-ink-muted">
+                              {safeStr(row.rating)}
                             </span>
                           )}
                         </div>
-                        <span className="tabular-nums text-xs text-mist">
-                          {row.startTime || "—"} &ndash; {row.endTime || "—"}
+                        <span className="tabular-nums text-xs text-ink-muted">
+                          {row.startTime || "Not available"} to {row.endTime || "Not available"}
                         </span>
                       </div>
                     ))}
@@ -351,15 +350,15 @@ export function FullPanchangClient() {
             </div>
 
             {Array.isArray(panchang.festivals) && panchang.festivals.length > 0 && (
-              <div className="glass-panel p-6">
-                <h3 className="font-display text-2xl font-semibold text-chalk">
+              <div className="editorial-panel p-6">
+                <h3 className="font-display text-2xl font-medium text-brown">
                   {t.festivals}
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {panchang.festivals.map((fest, i) => (
                     <li
                       key={i}
-                      className="rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1.5 text-sm font-medium text-gold-light"
+                      className="rounded-full bg-saffron-soft px-3.5 py-1.5 text-sm font-medium text-brown"
                     >
                       {safeStr(fest)}
                     </li>

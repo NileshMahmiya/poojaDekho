@@ -28,7 +28,7 @@ Simple zero-overhead monorepo (independent `package.json` per app, no Turborepo/
 
 | Layer | Technology |
 |---|---|
-| Public Website (`apps/website`) | Next.js `15.5` (App Router, **JavaScript**), React `19`, Tailwind CSS `4`, `framer-motion`, Formik, Yup, Axios, `lucide-react`, **`Space Grotesk` + `Plus Jakarta Sans` + `Noto Serif Devanagari`** |
+| Public Website (`apps/website`) | Next.js `15.5` (App Router, **JavaScript**), React `19`, Tailwind CSS `4`, `framer-motion`, Formik, Yup, Axios, `lucide-react`, **`Newsreader` + `Plus Jakarta Sans` + `Noto Serif Devanagari`** |
 | Admin Panel (`apps/admin`) | React `19.2.8`, Vite `8.2.0`, `react-router-dom ^7.18.2`, Axios `^1.19.0`, `html2pdf.js ^0.14.0`, ESLint `10.8` |
 | Backend API (`apps/api`) | Node.js (ESM), Express `^5.2.1`, Mongoose `^9.9.1`, `bcrypt ^6`, `jsonwebtoken ^9`, `multer ^2.2`, `nodemailer ^9`, `@ishubhamx/panchangam-js ^3`, `astronomy-engine ^2.1` |
 | Database | MongoDB Atlas (configured via `MONGO_URI` in gitignored `apps/api/.env`) |
@@ -103,7 +103,7 @@ Full ADRs live in [docs/DECISIONS.md](./docs/DECISIONS.md).
   - Added `apps/api/src/utils/panchangI18n.js` and `?lang=en|hi` support in `panchang.controller.js`, paired with `Noto Serif Devanagari` font and print-friendly `/panchang` stylesheet.
   - Enabled guest + logged-in booking via `optionalAuthMiddleware` on `POST /api/v1/booking/book-pooja`; rewrote `bookingSuccessEmail.js`.
   - Removed the enquiry form from `/contact-us` so it displays **only email and mobile number** (`src/data/contact.js`, shared with `SiteFooter`); kept `EnquiryForm` exclusively on `/consult-panditji`.
-  - Upgraded the entire `apps/website` visual system to **Solar Obsidian & Molten Saffron** (futuristic Vedic Observatory): obsidian void `#07080D`, smoked-glass bento panels, Solar Saffron `#FF6B1A`, Celestial Gold `#F5B942`, Cosmic Cyan `#22D3EE`, `Space Grotesk` + `Plus Jakarta Sans` + `Noto Serif Devanagari`, floating frosted pill navbar with `layoutId` active indicator, `ScrollProgress` telemetry bar, mouse-tracking `SpotlightCard` bento surfaces, slow-rotating Jantar Mantar orbital astrolabe SVG rings, `AnimatePresence` blur/slide mantra rotation, and white print override for `/panchang`.
+  - Finalized `apps/website` on the **Modern Indian Luxury Editorial** design system: warm ivory `#FBF8F3`, white `#FFFFFF`, sandstone `#F3EDE3`, deep forest green `#1C4532`, saffron `#C4511D`, antique gold `#9E7428`, charcoal `#1C1917`, `Newsreader` + `Plus Jakarta Sans` + `Noto Serif Devanagari`, scroll-parallax hero + rotating mantra strip, asymmetric editorial pooja cards, live `FindPoojaDiscovery` category index wired to `/book-pooja?category=`, 4-step booking strip, forest-green bilingual Panchang band, and strict Section 16 editorial copy standards (sentence case, straight quotes, zero emojis, zero em/en dashes, zero AI vocabulary).
   - Verified: `apps/api` **40/40 tests passing**, `apps/admin` `vite build` clean (450ms), `apps/website` `next build` clean (3.5s, 18/18 static pages, 0 emojis, 0 eyebrow props).
 
 ## 8. Ongoing Features

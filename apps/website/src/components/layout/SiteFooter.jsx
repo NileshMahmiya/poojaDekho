@@ -6,82 +6,72 @@ import { CONTACT_INFO } from "@/data/contact";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print relative overflow-hidden border-t border-white/10 bg-[#05060A] text-chalk">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-saffron/70 to-transparent"
-      />
+    <footer className="no-print bg-charcoal text-chalk">
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <BrandLogo showTagline />
+            <BrandLogo tone="light" showTagline />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">
-              Authentic Vedic rituals engineered for modern clarity — live
-              bilingual Panchang timings, direct booking, and real-time status
-              tracking.
+              PoojaDekho connects families across India with experienced pandits,
+              live Panchang calculations in English and Hindi, and email booking
+              confirmation.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-[0.12em] text-chalk uppercase">
-              Services
-            </h3>
+            <h3 className="text-xs font-semibold text-chalk">Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-mist">
               <li>
-                <Link href="/book-pooja" className="transition-colors hover:text-saffron">
-                  Book Pooja
+                <Link href="/book-pooja" className="transition-colors hover:text-chalk">
+                  Book pooja
                 </Link>
               </li>
               <li>
-                <Link href="/consult-panditji" className="transition-colors hover:text-saffron">
-                  Consult a Panditji
+                <Link href="/consult-panditji" className="transition-colors hover:text-chalk">
+                  Consult a panditji
                 </Link>
               </li>
               <li>
-                <Link href="/panchang" className="transition-colors hover:text-saffron">
+                <Link href="/panchang" className="transition-colors hover:text-chalk">
                   Daily Panchang
                 </Link>
               </li>
               <li>
-                <Link href="/gift-pooja" className="transition-colors hover:text-saffron">
-                  Gift a Pooja
+                <Link href="/gift-pooja" className="transition-colors hover:text-chalk">
+                  Gift a pooja
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="text-xs font-semibold tracking-[0.12em] text-chalk uppercase">
-              Sanctuary
-            </h3>
+            <h3 className="text-xs font-semibold text-chalk">Account</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-mist">
               <li>
-                <Link href="/about-us" className="transition-colors hover:text-saffron">
-                  About Us
+                <Link href="/about-us" className="transition-colors hover:text-chalk">
+                  About us
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="transition-colors hover:text-saffron">
-                  Contact Us
+                <Link href="/contact-us" className="transition-colors hover:text-chalk">
+                  Contact us
                 </Link>
               </li>
               <li>
-                <Link href="/track-booking" className="transition-colors hover:text-saffron">
-                  Booking Status
+                <Link href="/track-booking" className="transition-colors hover:text-chalk">
+                  Booking status
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="transition-colors hover:text-saffron">
-                  Sign In
+                <Link href="/login" className="transition-colors hover:text-chalk">
+                  Sign in
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-[0.12em] text-chalk uppercase">
-              Contact
-            </h3>
+            <h3 className="text-xs font-semibold text-chalk">Contact</h3>
             <div className="mt-4 space-y-2 text-sm">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
@@ -99,10 +89,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-mist sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-chalk/15 pt-8 text-xs text-mist sm:flex-row">
           <p>&copy; {new Date().getFullYear()} PoojaDekho. All rights reserved.</p>
-          <p className="font-display text-sm text-gold-light">
-            Shubham Karoti Kalyanam
+          <p className="font-display text-sm italic text-gold-light">
+            Shubham karoti kalyanam
           </p>
         </div>
       </Container>

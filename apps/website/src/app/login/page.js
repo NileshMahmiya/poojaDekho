@@ -12,8 +12,8 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <AuthShell
-      title="Welcome Back"
-      subtitle="Sign in to access your sacred bookings, saved addresses, and devotional offerings."
+      title="Sign in"
+      subtitle="Access your PoojaDekho bookings and account details."
       footer={
         <>
           New to PoojaDekho?{" "}

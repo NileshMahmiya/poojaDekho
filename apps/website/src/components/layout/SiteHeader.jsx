@@ -17,16 +17,17 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandMark";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { Container } from "@/components/ui/Container";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
 
 const NAV_LINKS = [
-  { href: "/book-pooja", label: "Book Pooja" },
-  { href: "/consult-panditji", label: "Consult a Panditji" },
+  { href: "/book-pooja", label: "Book pooja" },
+  { href: "/consult-panditji", label: "Consult a panditji" },
   { href: "/panchang", label: "Panchang" },
-  { href: "/gift-pooja", label: "Gift a Pooja" },
-  { href: "/about-us", label: "About Us" },
-  { href: "/contact-us", label: "Contact Us" },
+  { href: "/gift-pooja", label: "Gift a pooja" },
+  { href: "/about-us", label: "About us" },
+  { href: "/contact-us", label: "Contact us" },
 ];
 
 export function SiteHeader() {
@@ -37,7 +38,15 @@ export function SiteHeader() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -57,7 +66,7 @@ export function SiteHeader() {
   const handleLogout = async () => {
     await logout();
     setMenuOpen(false);
-    toast.success("You have been signed out.");
+    toast.success("You have signed out.");
     router.push("/");
   };
 
@@ -73,14 +82,19 @@ export function SiteHeader() {
   return (
     <>
       <ScrollProgress />
-      <header className="no-print fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6">
-        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0B0E18]/78 px-4 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:px-5">
+      <header
+        className={`no-print sticky top-0 z-40 border-b transition-colors duration-300 ${
+          scrolled
+            ? "border-rule bg-white/95 backdrop-blur-md"
+            : "border-rule/70 bg-cream"
+        }`}
+      >
+        <Container className="flex h-[74px] items-center justify-between gap-4">
           <BrandLogo />
 
-          {/* Floating animated nav links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-6 lg:flex"
           >
             {NAV_LINKS.map((item) => {
               const isActive =
@@ -90,29 +104,28 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`sacred-focus relative rounded-full px-3.5 py-2 text-[13px] whitespace-nowrap transition-colors ${
+                  className={`sacred-focus relative rounded-sm py-1 text-[14px] whitespace-nowrap transition-colors ${
                     isActive
-                      ? "font-semibold text-white"
-                      : "font-medium text-mist hover:text-chalk"
+                      ? "font-semibold text-saffron"
+                      : "font-medium text-ink-muted hover:text-brown"
                   }`}
                 >
+                  {item.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-saffron/45 bg-saffron/18"
+                      layoutId="header-active-underline"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="absolute right-0 -bottom-[22px] left-0 h-[2px] bg-saffron"
                     />
                   )}
-                  {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Profile Trigger */}
           <div className="hidden items-center gap-2 lg:flex">
             {loading ? (
-              <div className="h-10 w-10 animate-pulse rounded-full bg-white/10" />
+              <div className="h-10 w-10 animate-pulse rounded-full bg-parchment" />
             ) : (
               <div ref={dropdownRef} className="relative">
                 <button
@@ -120,13 +133,13 @@ export function SiteHeader() {
                   onClick={() => setMenuOpen((prev) => !prev)}
                   aria-label="Account menu"
                   aria-expanded={menuOpen}
-                  className="sacred-focus flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-white/14 bg-white/5 py-1 pl-1 pr-3 text-sm text-chalk transition-all hover:border-saffron/55 hover:bg-white/10"
+                  className="sacred-focus flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-rule bg-white py-1 pl-1 pr-3 text-sm text-brown transition-colors hover:border-brown/35"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-saffron to-gold text-xs font-bold text-[#07080D]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal text-xs font-semibold text-chalk">
                     {isAuthenticated ? (
                       initials(user?.fullName)
                     ) : (
-                      <User className="h-4 w-4" strokeWidth={2.1} />
+                      <User className="h-4 w-4" strokeWidth={1.8} />
                     )}
                   </span>
                   {isAuthenticated && (
@@ -135,7 +148,7 @@ export function SiteHeader() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`h-3.5 w-3.5 text-mist transition-transform duration-200 ${
+                    className={`h-3.5 w-3.5 text-ink-muted transition-transform duration-200 ${
                       menuOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -144,19 +157,19 @@ export function SiteHeader() {
                 <AnimatePresence>
                   {menuOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-white/12 bg-[#0F1320]/96 py-1.5 shadow-[var(--shadow-popover)] backdrop-blur-2xl"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute right-0 mt-2 w-60 overflow-hidden rounded-[6px] border border-rule bg-white py-1.5 shadow-[var(--shadow-popover)]"
                     >
                       {isAuthenticated ? (
                         <>
-                          <div className="border-b border-white/10 px-4 py-3">
-                            <p className="truncate text-sm font-semibold text-chalk">
+                          <div className="border-b border-rule px-4 py-3">
+                            <p className="truncate text-sm font-semibold text-brown">
                               {user?.fullName}
                             </p>
-                            <p className="truncate text-xs text-mist">
+                            <p className="truncate text-xs text-ink-muted">
                               {user?.email}
                             </p>
                           </div>
@@ -165,39 +178,39 @@ export function SiteHeader() {
                             <div className="px-2 py-2">
                               <a
                                 href={adminUrl}
-                                className="solar-btn flex min-h-[38px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold"
+                                className="flex min-h-[38px] items-center justify-center gap-2 rounded-[4px] bg-saffron px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-saffron-deep"
                               >
                                 <Shield className="h-3.5 w-3.5" strokeWidth={2} />
-                                Admin Panel
+                                Admin panel
                               </a>
                             </div>
                           )}
 
                           <Link
                             href="/my-bookings"
-                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/6 hover:text-chalk"
+                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-parchment hover:text-brown"
                           >
                             <CalendarCheck className="h-4 w-4 text-saffron" strokeWidth={1.8} />
-                            My Bookings
+                            My bookings
                           </Link>
                           <Link
                             href="/my-profile"
-                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/6 hover:text-chalk"
+                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-parchment hover:text-brown"
                           >
                             <User className="h-4 w-4 text-saffron" strokeWidth={1.8} />
-                            My Profile
+                            My profile
                           </Link>
                           <Link
                             href="/change-password"
-                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/6 hover:text-chalk"
+                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-parchment hover:text-brown"
                           >
                             <KeyRound className="h-4 w-4 text-saffron" strokeWidth={1.8} />
-                            Change Password
+                            Change password
                           </Link>
                           <button
                             type="button"
                             onClick={handleLogout}
-                            className="mt-1 flex w-full cursor-pointer items-center gap-2.5 border-t border-white/10 px-4 py-2.5 text-left text-sm font-medium text-kumkum transition-colors hover:bg-kumkum-bg"
+                            className="mt-1 flex w-full cursor-pointer items-center gap-2.5 border-t border-rule px-4 py-2.5 text-left text-sm font-medium text-kumkum transition-colors hover:bg-kumkum-bg"
                           >
                             <LogOut className="h-4 w-4" strokeWidth={1.8} />
                             Logout
@@ -207,22 +220,22 @@ export function SiteHeader() {
                         <>
                           <Link
                             href="/track-booking"
-                            className="flex items-center gap-2.5 border-b border-white/10 px-4 py-3 text-sm font-semibold text-gold-light transition-colors hover:bg-white/6"
+                            className="flex items-center gap-2.5 border-b border-rule px-4 py-2.5 text-sm font-semibold text-saffron transition-colors hover:bg-saffron-soft"
                           >
-                            <Search className="h-4 w-4 text-saffron" strokeWidth={2} />
-                            Booking Status
+                            <Search className="h-4 w-4" strokeWidth={2} />
+                            Booking status
                           </Link>
                           <Link
                             href="/login"
-                            className="block px-4 py-2.5 text-sm font-medium text-chalk transition-colors hover:bg-white/6"
+                            className="block px-4 py-2.5 text-sm font-medium text-brown transition-colors hover:bg-parchment"
                           >
-                            Sign In
+                            Sign in
                           </Link>
                           <Link
                             href="/register"
-                            className="block px-4 py-2.5 text-sm text-mist transition-colors hover:bg-white/6 hover:text-chalk"
+                            className="block px-4 py-2.5 text-sm text-ink-muted transition-colors hover:bg-parchment hover:text-brown"
                           >
-                            Create Account
+                            Create account
                           </Link>
                         </>
                       )}
@@ -237,7 +250,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="sacred-focus flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/14 bg-white/5 text-chalk lg:hidden"
+            className="sacred-focus flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-brown lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" strokeWidth={1.8} />
@@ -245,101 +258,101 @@ export function SiteHeader() {
               <Menu className="h-5 w-5" strokeWidth={1.8} />
             )}
           </button>
-        </div>
+        </Container>
 
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-white/12 bg-[#0C101B]/96 p-4 shadow-[var(--shadow-popover)] backdrop-blur-2xl lg:hidden"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-t border-rule bg-white lg:hidden"
             >
-              <div className="flex flex-col gap-1">
+              <Container className="flex flex-col gap-1 py-4">
                 {NAV_LINKS.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${
+                    className={`rounded-[4px] px-3 py-3 text-sm font-medium transition-colors ${
                       pathname === item.href
-                        ? "bg-saffron/18 text-white"
-                        : "text-mist hover:bg-white/6 hover:text-chalk"
+                        ? "bg-saffron-soft text-saffron"
+                        : "text-brown hover:bg-parchment"
                     }`}
                   >
                     {item.label}
                   </Link>
                 ))}
-              </div>
 
-              <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4">
-                {isAuthenticated ? (
-                  <>
-                    <div className="px-3 pb-1">
-                      <p className="text-sm font-semibold text-chalk">
-                        {user?.fullName}
-                      </p>
-                      <p className="text-xs text-mist">{user?.email}</p>
-                    </div>
-                    {isAdmin && (
-                      <a
-                        href={adminUrl}
-                        className="solar-btn flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold"
+                <div className="mt-3 flex flex-col gap-2 border-t border-rule pt-4">
+                  {isAuthenticated ? (
+                    <>
+                      <div className="px-3 pb-1">
+                        <p className="text-sm font-semibold text-brown">
+                          {user?.fullName}
+                        </p>
+                        <p className="text-xs text-ink-muted">{user?.email}</p>
+                      </div>
+                      {isAdmin && (
+                        <a
+                          href={adminUrl}
+                          className="flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] bg-saffron px-4 text-sm font-semibold text-white"
+                        >
+                          <Shield className="h-4 w-4" strokeWidth={2} />
+                          Admin panel
+                        </a>
+                      )}
+                      <Link
+                        href="/my-bookings"
+                        className="rounded-[4px] px-3 py-2.5 text-sm font-medium text-brown hover:bg-parchment"
                       >
-                        <Shield className="h-4 w-4" strokeWidth={2} />
-                        Admin Panel
-                      </a>
-                    )}
-                    <Link
-                      href="/my-bookings"
-                      className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-white/6"
-                    >
-                      My Bookings
-                    </Link>
-                    <Link
-                      href="/my-profile"
-                      className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-white/6"
-                    >
-                      My Profile
-                    </Link>
-                    <Link
-                      href="/change-password"
-                      className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink hover:bg-white/6"
-                    >
-                      Change Password
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-kumkum/35 px-4 text-sm font-medium text-kumkum hover:bg-kumkum-bg"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      Logout
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/track-booking"
-                      className="flex min-h-[44px] items-center justify-center rounded-xl border border-gold/35 bg-gold/10 px-4 text-sm font-semibold text-gold-light"
-                    >
-                      Booking Status
-                    </Link>
-                    <Link
-                      href="/login"
-                      className="flex min-h-[44px] items-center justify-center rounded-xl border border-white/18 px-4 text-sm font-semibold text-chalk"
-                    >
-                      Sign In
-                    </Link>
-                    <Link
-                      href="/register"
-                      className="solar-btn flex min-h-[44px] items-center justify-center rounded-xl px-4 text-sm font-semibold"
-                    >
-                      Create Account
-                    </Link>
-                  </>
-                )}
-              </div>
+                        My bookings
+                      </Link>
+                      <Link
+                        href="/my-profile"
+                        className="rounded-[4px] px-3 py-2.5 text-sm font-medium text-brown hover:bg-parchment"
+                      >
+                        My profile
+                      </Link>
+                      <Link
+                        href="/change-password"
+                        className="rounded-[4px] px-3 py-2.5 text-sm font-medium text-brown hover:bg-parchment"
+                      >
+                        Change password
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-kumkum/30 px-4 text-sm font-medium text-kumkum hover:bg-kumkum-bg"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        Logout
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href="/track-booking"
+                        className="flex min-h-[44px] items-center justify-center rounded-[4px] border border-rule bg-parchment px-4 text-sm font-semibold text-saffron"
+                      >
+                        Booking status
+                      </Link>
+                      <Link
+                        href="/login"
+                        className="flex min-h-[44px] items-center justify-center rounded-[4px] border border-brown/25 px-4 text-sm font-semibold text-brown"
+                      >
+                        Sign in
+                      </Link>
+                      <Link
+                        href="/register"
+                        className="flex min-h-[44px] items-center justify-center rounded-[4px] bg-saffron px-4 text-sm font-semibold text-white"
+                      >
+                        Create account
+                      </Link>
+                    </>
+                  )}
+                </div>
+              </Container>
             </motion.div>
           )}
         </AnimatePresence>

@@ -16,8 +16,8 @@ export default function TrackBookingPage() {
       <SiteHeader />
       <main className="flex-1">
         <PageHeader
-          title="Track Your Pooja"
-          subtitle="Enter the Booking ID sent to your confirmation email to view real-time status without signing in."
+          title="Booking status"
+          subtitle="Enter the booking ID from your confirmation email to check status without signing in."
         />
         <Suspense fallback={<div className="py-16 text-center text-sm text-ink-muted">Loading tracker…</div>}>
           <TrackBookingClient />

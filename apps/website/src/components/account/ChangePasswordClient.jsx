@@ -33,15 +33,13 @@ export function ChangePasswordClient() {
       setServerSuccess("");
       try {
         const res = await authService.changePassword(values);
-        setServerSuccess(
-          res?.message || "Password changed. Please sign in again."
-        );
-        toast.success("Password updated. Please sign in again.");
+        setServerSuccess(res?.message || "Password updated. Sign in again.");
+        toast.success("Password updated. Sign in again.");
         resetForm();
         await logout();
         setTimeout(() => router.push("/login"), 1200);
       } catch (err) {
-        const msg = extractErrorMessage(err, "Could not change password.");
+        const msg = extractErrorMessage(err, "Could not update your password.");
         setServerError(msg);
         toast.error(msg);
       } finally {
@@ -53,7 +51,7 @@ export function ChangePasswordClient() {
   if (loading) {
     return (
       <Container className="py-16">
-        <div className="glass-panel mx-auto h-64 max-w-md animate-pulse" />
+        <div className="mx-auto h-64 max-w-md animate-pulse rounded-[6px] bg-parchment" />
       </Container>
     );
   }
@@ -61,18 +59,18 @@ export function ChangePasswordClient() {
   if (!isAuthenticated && !serverSuccess) {
     return (
       <Container className="py-20 text-center">
-        <div className="glass-panel mx-auto max-w-md p-9">
-          <h2 className="font-display text-2xl font-semibold text-chalk">
+        <div className="editorial-panel mx-auto max-w-md p-9">
+          <h2 className="font-display text-2xl font-medium text-brown">
             Please sign in
           </h2>
-          <p className="mt-2 text-sm text-mist">
-            Sign in to update your account password.
+          <p className="mt-2 text-sm text-ink-muted">
+            Sign in to update your password.
           </p>
           <Link
             href="/login"
-            className="solar-btn mt-6 inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
+            className="mt-6 inline-flex min-h-[44px] items-center rounded-[4px] bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
           >
-            Sign In
+            Sign in
           </Link>
         </div>
       </Container>
@@ -80,15 +78,19 @@ export function ChangePasswordClient() {
   }
 
   return (
-    <section className="bg-void py-14 sm:py-18">
+    <section className="bg-cream py-14 sm:py-18">
       <Container className="max-w-lg">
-        <form onSubmit={formik.handleSubmit} noValidate className="glass-panel space-y-5 p-7 sm:p-9">
+        <form
+          onSubmit={formik.handleSubmit}
+          noValidate
+          className="editorial-panel space-y-5 p-7 sm:p-9"
+        >
           <AlertBanner type="error" message={serverError} />
           <AlertBanner type="success" message={serverSuccess} />
 
           <PasswordInput
             name="currentPassword"
-            label="Current Password"
+            label="Current password"
             required
             value={formik.values.currentPassword}
             onChange={formik.handleChange}
@@ -98,7 +100,7 @@ export function ChangePasswordClient() {
           />
           <PasswordInput
             name="newPassword"
-            label="New Password"
+            label="New password"
             required
             value={formik.values.newPassword}
             onChange={formik.handleChange}
@@ -108,7 +110,7 @@ export function ChangePasswordClient() {
           />
           <PasswordInput
             name="confirmNewPassword"
-            label="Confirm New Password"
+            label="Confirm new password"
             required
             value={formik.values.confirmNewPassword}
             onChange={formik.handleChange}

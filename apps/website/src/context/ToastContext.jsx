@@ -14,15 +14,15 @@ const ToastContext = createContext(null);
 
 const TONE_STYLES = {
   success: {
-    container: "border-sacred-green/35 bg-[#0E1716]/95 text-sacred-green",
+    container: "border-sacred-green/30 bg-sacred-green-bg text-sacred-green",
     icon: CheckCircle2,
   },
   error: {
-    container: "border-kumkum/40 bg-[#1B0F14]/95 text-kumkum",
+    container: "border-kumkum/30 bg-kumkum-bg text-kumkum",
     icon: AlertCircle,
   },
   info: {
-    container: "border-cyan/35 bg-[#0D1620]/95 text-cyan",
+    container: "border-rule bg-white text-brown",
     icon: Info,
   },
 };
@@ -72,21 +72,21 @@ export function ToastProvider({ children }) {
               <motion.div
                 key={toast.id}
                 role="status"
-                initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-[var(--shadow-popover)] backdrop-blur-xl ${config.container}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.2 }}
+                className={`pointer-events-auto flex items-start gap-3 rounded-[4px] border px-4 py-3 shadow-[var(--shadow-popover)] ${config.container}`}
               >
                 <Icon className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
-                <p className="flex-1 text-sm leading-snug font-medium text-chalk">
+                <p className="flex-1 text-sm leading-snug font-medium text-brown">
                   {toast.message}
                 </p>
                 <button
                   type="button"
                   onClick={() => removeToast(toast.id)}
                   aria-label="Dismiss notification"
-                  className="cursor-pointer text-mist transition-colors hover:text-chalk"
+                  className="cursor-pointer text-ink-muted transition-colors hover:text-brown"
                 >
                   <X className="h-4 w-4" />
                 </button>

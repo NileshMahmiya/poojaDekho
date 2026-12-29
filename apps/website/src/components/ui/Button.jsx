@@ -2,17 +2,16 @@ import React from "react";
 import { Spinner } from "./Spinner";
 
 const VARIANTS = {
-  primary: "solar-btn border border-saffron/40",
+  primary:
+    "bg-saffron text-white border border-saffron hover:bg-saffron-deep hover:border-saffron-deep",
   secondary:
-    "bg-white/5 text-chalk border border-white/15 hover:bg-white/10 hover:border-white/30",
-  goldOutline:
-    "bg-gold/10 text-gold-light border border-gold/40 hover:bg-gold/20",
-  dark:
-    "bg-parchment text-chalk border border-white/12 hover:bg-parchment-deep",
+    "bg-transparent text-brown border border-brown/25 hover:border-brown hover:bg-parchment",
+  forest:
+    "bg-forest text-chalk border border-forest hover:bg-forest-deep hover:border-forest-deep",
   lightOutline:
-    "bg-transparent text-chalk border border-white/25 hover:bg-white/10",
+    "bg-transparent text-chalk border border-chalk/35 hover:bg-chalk/10",
   ghost:
-    "bg-transparent text-ink hover:text-chalk hover:bg-white/6 border border-transparent",
+    "bg-transparent text-brown border border-transparent hover:bg-parchment",
 };
 
 const SIZES = {
@@ -38,7 +37,7 @@ export function Button({
     <button
       type={type}
       disabled={isDisabled}
-      className={`sacred-focus inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 ${
+      className={`sacred-focus inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[4px] transition-colors duration-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 ${
         VARIANTS[variant] || VARIANTS.primary
       } ${SIZES[size] || SIZES.md} ${fullWidth ? "w-full" : ""} ${className}`}
       {...rest}
