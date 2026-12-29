@@ -1,5 +1,12 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — Animated Futuristic Redesign of `/gift-pooja` (`apps/website`)
+- Built `src/components/gift/GiftPoojaExperience.jsx`:
+  - Asymmetric hero with rotating static-coordinate lotus-diamond backdrop and interactive 3D tilting Sacred Gift Note card (`useMotionValue`, `useSpring`, `useTransform`, pointer-reactive gold shimmer).
+  - Live Personalize Your Blessing Note studio (`layoutId` occasion & `Forest & Gold` / `Ivory & Saffron` finish pills, real-time card preview, clipboard copy button).
+  - Diagonal `.slant-panel` 4-occasion forest-green showcase linked straight to the studio, scroll-linked drawing gold 3-step timeline, and closing `temple-sunrise.jpg` banner.
+- Verified with `next build` (20/20 static pages) and headless Chrome CDP screenshots (`1440×900` desktop, full-page scroll, `390×844` mobile, theme toggle verified, `imgsLoaded: true`, zero errors, zero overflow). Fixed right text clearance on diagonal `.slant-panel` cards after visual review.
+
 ## 2026-12-30 — Animated Redesign of `/consult-panditji` (`apps/website`)
 - Built `src/components/contact/ConsultationExperience.jsx` and upgraded `EnquiryForm.jsx` with rich, purposeful Framer Motion interactions while preserving `contactService.submitEnquiry` and Yup validation:
   - Forest-green hero with slowly rotating static-coordinate gold astrolabe rings and scroll-linked parallax on `puja-thali.jpg` + floating `sacred-diya.jpg` companion card.
