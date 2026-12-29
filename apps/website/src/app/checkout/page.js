@@ -22,7 +22,7 @@ export default function CheckoutPage() {
         <Suspense
           fallback={
             <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
-              <div className="h-72 animate-pulse rounded-[6px] bg-sandstone" />
+              <div className="h-72 animate-pulse rounded-[24px] bg-sandstone" />
             </div>
           }
         >

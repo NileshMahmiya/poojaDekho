@@ -22,7 +22,7 @@ export default function BookPoojaPage() {
         <Suspense
           fallback={
             <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-              <div className="h-64 animate-pulse rounded-[6px] bg-parchment" />
+              <div className="h-64 animate-pulse rounded-[22px] bg-sandstone" />
             </div>
           }
         >

@@ -50,17 +50,17 @@ export function ChangePasswordClient() {
 
   if (loading) {
     return (
-      <Container className="py-16">
-        <div className="mx-auto h-64 max-w-md animate-pulse rounded-[6px] bg-parchment" />
+      <Container className="py-12">
+        <div className="mx-auto h-64 max-w-md animate-pulse rounded-[24px] bg-sandstone" />
       </Container>
     );
   }
 
   if (!isAuthenticated && !serverSuccess) {
     return (
-      <Container className="py-20 text-center">
-        <div className="editorial-panel mx-auto max-w-md p-9">
-          <h2 className="font-display text-2xl font-medium text-brown">
+      <Container className="py-16 text-center">
+        <div className="mx-auto max-w-md rounded-[24px] border border-gold/28 bg-ivory p-9 shadow-[var(--shadow-card)]">
+          <h2 className="font-display text-3xl font-semibold text-charcoal">
             Please sign in
           </h2>
           <p className="mt-2 text-sm text-ink-muted">
@@ -68,7 +68,7 @@ export function ChangePasswordClient() {
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex min-h-[44px] items-center rounded-[4px] bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
+            className="sacred-focus mt-6 inline-flex h-11 items-center rounded-full bg-saffron px-7 text-sm font-semibold text-white shadow-[var(--shadow-pill)] hover:bg-saffron-deep"
           >
             Sign in
           </Link>
@@ -78,12 +78,12 @@ export function ChangePasswordClient() {
   }
 
   return (
-    <section className="bg-cream py-14 sm:py-18">
+    <section className="bg-cream py-10 sm:py-14">
       <Container className="max-w-lg">
         <form
           onSubmit={formik.handleSubmit}
           noValidate
-          className="editorial-panel space-y-5 p-7 sm:p-9"
+          className="space-y-5 rounded-[24px] border border-gold/28 bg-ivory p-7 shadow-[var(--shadow-card)] sm:p-9"
         >
           <AlertBanner type="error" message={serverError} />
           <AlertBanner type="success" message={serverSuccess} />

@@ -24,10 +24,10 @@ export function AlertBanner({ type = "info", message, className = "" }) {
   return (
     <div
       role={type === "error" ? "alert" : "status"}
-      className={`flex items-start gap-2.5 rounded-[4px] border px-3.5 py-3 text-sm leading-snug ${config.wrap} ${className}`}
+      className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm leading-snug ${config.wrap} ${className}`}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
-      <span className="text-brown">{message}</span>
+      <span className="text-charcoal">{message}</span>
     </div>
   );
 }

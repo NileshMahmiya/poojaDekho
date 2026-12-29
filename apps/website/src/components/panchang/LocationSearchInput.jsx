@@ -73,7 +73,7 @@ export function LocationSearchInput({ value, onSelect, compact = false }) {
           }}
           placeholder="Search city, for example Varanasi or Jaipur"
           aria-label="Search city for Panchang"
-          className={`w-full rounded-[4px] border border-rule bg-white pr-9 pl-10 text-sm font-medium text-brown placeholder:text-ink-muted/65 focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none ${
+          className={`w-full rounded-xl border border-rule bg-ivory pr-9 pl-10 text-sm font-medium text-charcoal placeholder:text-ink-muted/65 focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none ${
             compact ? "min-h-[46px] py-2.5" : "min-h-[44px] py-2.5"
           }`}
         />
@@ -86,7 +86,7 @@ export function LocationSearchInput({ value, onSelect, compact = false }) {
       </div>
 
       {open && (
-        <div className="absolute z-30 mt-1.5 max-h-60 w-full overflow-y-auto rounded-[6px] border border-rule bg-white py-1.5 shadow-[var(--shadow-popover)]">
+        <div className="absolute z-30 mt-2 max-h-60 w-full overflow-y-auto rounded-2xl border border-gold/30 bg-ivory py-1.5 shadow-[var(--shadow-popover)]">
           {suggestions.length > 0 ? (
             suggestions.map((loc, idx) => (
               <button

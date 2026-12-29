@@ -45,16 +45,16 @@ export function AuthShell({ title, subtitle, children, footer = null }) {
           </div>
           <Link
             href="/"
-            className="sacred-focus ml-auto inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-ink-muted transition-colors hover:text-saffron"
+            className="sacred-focus ml-auto inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-ivory px-4 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:border-saffron hover:text-saffron"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
             Back to home
           </Link>
         </div>
 
-        <Reveal immediate duration={0.6} y={16} className="mx-auto my-10 w-full max-w-[420px]">
-          <div className="mb-8">
-            <h1 className="font-display text-4xl font-semibold tracking-[-0.015em] text-charcoal">
+        <Reveal immediate duration={0.6} y={16} className="mx-auto my-10 w-full max-w-[440px]">
+          <div className="mb-7 text-center lg:text-left">
+            <h1 className="font-display text-4xl font-semibold tracking-[-0.015em] text-charcoal sm:text-[2.6rem]">
               {title}
             </h1>
             {subtitle && (
@@ -64,7 +64,9 @@ export function AuthShell({ title, subtitle, children, footer = null }) {
             )}
           </div>
 
-          <div className="editorial-panel p-6 sm:p-8">{children}</div>
+          <div className="rounded-[24px] border border-gold/30 bg-ivory p-6 shadow-[var(--shadow-card)] sm:p-8">
+            {children}
+          </div>
 
           {footer && (
             <div className="mt-6 text-center text-sm text-ink-muted">

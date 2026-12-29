@@ -62,12 +62,12 @@ export function FormInput({
               ? `${inputId}-helper`
               : undefined
           }
-          className={`min-h-[46px] w-full rounded-[4px] border bg-white px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/65 transition-colors duration-200 focus:outline-none disabled:cursor-not-allowed disabled:bg-parchment ${
+          className={`min-h-[46px] w-full rounded-xl border bg-ivory px-4 py-2.5 text-sm text-charcoal placeholder:text-ink-muted/65 transition-colors duration-200 focus:outline-none disabled:cursor-not-allowed disabled:bg-sandstone ${
             rightElement ? "pr-11" : ""
           } ${
             showError
               ? "border-kumkum focus:border-kumkum focus:ring-2 focus:ring-kumkum/15"
-              : "border-rule hover:border-brown/40 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
+              : "border-rule hover:border-gold focus:border-saffron focus:ring-2 focus:ring-saffron/15"
           }`}
         />
         {rightElement && (

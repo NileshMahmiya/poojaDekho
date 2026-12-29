@@ -17,7 +17,7 @@ const TOPICS = [
   {
     icon: Compass,
     title: "Muhurat selection",
-    desc: "Ask for a suitable date and time window for Griha Pravesh, naming ceremonies, or business openings.",
+    desc: "Ask for a suitable date and time window for Griha Pravesh, naming ceremonies, or new ventures.",
   },
   {
     icon: Calendar,
@@ -37,37 +37,40 @@ export default function ConsultPanditjiPage() {
       <SiteHeader />
       <main className="flex-1 bg-cream">
         <PageHeader
-          title="Consult a panditji"
+          eyebrow="Vedic Guidance"
+          title="Consult a Panditji"
           subtitle="Submit your details to request guidance on muhurat, vidhi, or custom ceremonies."
         />
 
-        <section className="py-16 sm:py-22">
-          <Container className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-8 lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-parchment">
+        <section className="py-10 sm:py-14">
+          <Container className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-5 lg:col-span-5">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-gold/25 bg-sandstone shadow-[var(--shadow-card)]">
                 <Image
                   src="/images/puja-thali.jpg"
                   alt="Brass puja thali arranged with marigolds, hibiscus, and a lit diya"
                   fill
-                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
                 />
               </div>
 
-              <div className="divide-y divide-rule border-y border-rule">
+              <div className="space-y-3">
                 {TOPICS.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.title} className="flex items-start gap-4 py-5">
-                      <Icon
-                        className="mt-1 h-5 w-5 shrink-0 text-saffron"
-                        strokeWidth={1.7}
-                      />
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-4 rounded-[18px] border border-gold/25 bg-ivory p-4 shadow-[var(--shadow-card)]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron-soft text-saffron">
+                        <Icon className="h-5 w-5" strokeWidth={1.7} />
+                      </span>
                       <div>
-                        <h2 className="font-display text-xl font-medium text-brown">
+                        <h2 className="font-display text-xl font-semibold text-charcoal">
                           {item.title}
                         </h2>
-                        <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                        <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">
                           {item.desc}
                         </p>
                       </div>

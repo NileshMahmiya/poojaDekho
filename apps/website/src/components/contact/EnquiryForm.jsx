@@ -62,10 +62,10 @@ export function EnquiryForm({
     <form
       onSubmit={formik.handleSubmit}
       noValidate
-      className="editorial-panel space-y-5 p-6 sm:p-9"
+      className="space-y-5 rounded-[24px] border border-gold/28 bg-ivory p-6 shadow-[var(--shadow-card)] sm:p-8"
     >
-      <div className="border-b border-rule pb-4">
-        <h2 className="font-display text-2xl font-medium text-brown sm:text-3xl">
+      <div className="border-b border-gold/25 pb-4">
+        <h2 className="font-display text-2xl font-semibold text-charcoal sm:text-3xl">
           Request a consultation
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
@@ -127,7 +127,7 @@ export function EnquiryForm({
             value={formik.values.queryType}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            className="min-h-[46px] w-full rounded-[4px] border border-rule bg-white px-3.5 py-2.5 text-sm text-brown focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none"
+            className="min-h-[46px] w-full rounded-xl border border-rule bg-ivory px-4 py-2.5 text-sm text-charcoal focus:border-saffron focus:ring-2 focus:ring-saffron/15 focus:outline-none"
           >
             {queryOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -150,10 +150,10 @@ export function EnquiryForm({
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           placeholder="Share the occasion, preferred dates, city, or questions."
-          className={`w-full rounded-[4px] border bg-white px-3.5 py-2.5 text-sm text-brown placeholder:text-ink-muted/65 focus:outline-none ${
+          className={`w-full rounded-xl border bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-ink-muted/65 focus:outline-none ${
             formik.touched.message && formik.errors.message
               ? "border-kumkum focus:ring-2 focus:ring-kumkum/15"
-              : "border-rule hover:border-brown/40 focus:border-saffron focus:ring-2 focus:ring-saffron/15"
+              : "border-rule hover:border-gold focus:border-saffron focus:ring-2 focus:ring-saffron/15"
           }`}
         />
         {formik.touched.message && formik.errors.message && (

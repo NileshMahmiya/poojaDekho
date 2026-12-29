@@ -217,9 +217,9 @@ export function ForgotPasswordForm() {
         </form>
       ) : (
         <form onSubmit={otpFormik.handleSubmit} noValidate className="space-y-5">
-          <div className="rounded-[4px] bg-parchment px-3.5 py-2.5 text-xs leading-relaxed text-ink">
+          <div className="rounded-2xl bg-sandstone/70 px-4 py-3 text-xs leading-relaxed text-ink">
             Enter the 6-digit code sent to{" "}
-            <strong className="font-medium text-brown">{email}</strong>. Codes
+            <strong className="font-semibold text-charcoal">{email}</strong>. Codes
             expire after 5 minutes.
           </div>
 

@@ -83,11 +83,11 @@ export function BookingForm({ poojaId, poojaTitle }) {
 
   if (confirmed) {
     return (
-      <div className="editorial-panel p-8 text-center">
+      <div className="rounded-[24px] border border-gold/30 bg-ivory p-8 text-center shadow-[var(--shadow-card)]">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sacred-green-bg text-sacred-green">
           <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
         </div>
-        <h3 className="mt-4 font-display text-3xl font-medium text-brown">
+        <h3 className="mt-4 font-display text-3xl font-semibold text-charcoal">
           Booking confirmed
         </h3>
         <p className="mt-2 text-sm text-ink-muted">
@@ -95,9 +95,9 @@ export function BookingForm({ poojaId, poojaTitle }) {
           this booking ID has been sent to your address.
         </p>
 
-        <div className="mx-auto mt-6 max-w-xs rounded-[4px] bg-parchment px-6 py-4">
+        <div className="mx-auto mt-6 max-w-xs rounded-2xl bg-sandstone px-6 py-4">
           <p className="text-xs font-medium text-ink-muted">Booking ID</p>
-          <p className="tabular-nums mt-1 font-mono text-2xl font-bold tracking-wider text-brown">
+          <p className="tabular-nums mt-1 font-mono text-2xl font-bold tracking-wider text-charcoal">
             {confirmed.bookingID}
           </p>
         </div>
@@ -107,7 +107,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
             href={`/track-booking?bookingId=${encodeURIComponent(
               confirmed.bookingID || ""
             )}`}
-            className="sacred-focus inline-flex min-h-[44px] items-center rounded-[4px] bg-saffron px-6 text-sm font-semibold text-white hover:bg-saffron-deep"
+            className="sacred-focus inline-flex h-11 items-center rounded-full bg-saffron px-6 text-sm font-semibold text-white shadow-[var(--shadow-pill)] hover:bg-saffron-deep"
           >
             Track status
           </Link>
@@ -117,7 +117,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
               setConfirmed(null);
               formik.resetForm();
             }}
-            className="sacred-focus min-h-[44px] cursor-pointer rounded-[4px] border border-rule bg-white px-6 text-sm font-semibold text-brown hover:bg-parchment"
+            className="sacred-focus h-11 cursor-pointer rounded-full border border-gold/45 bg-ivory px-6 text-sm font-semibold text-charcoal hover:bg-sandstone"
           >
             Book another
           </button>
@@ -130,15 +130,14 @@ export function BookingForm({ poojaId, poojaTitle }) {
     <form
       onSubmit={formik.handleSubmit}
       noValidate
-      className="editorial-panel space-y-5 p-6 sm:p-8"
+      className="space-y-4 rounded-[24px] border border-gold/30 bg-ivory p-6 shadow-[var(--shadow-card)] sm:p-7"
     >
-      <div className="border-b border-rule pb-4">
-        <h2 className="font-display text-2xl font-medium text-brown sm:text-3xl">
-          Booking details
+      <div className="border-b border-gold/25 pb-4">
+        <h2 className="font-display text-2xl font-semibold text-charcoal sm:text-3xl">
+          Book this pooja
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">
-          No account is required. We email your booking ID immediately after
-          confirmation.
+        <p className="mt-1 text-xs text-ink-muted">
+          No account needed. Your booking ID is emailed right away.
         </p>
       </div>
 
@@ -176,7 +175,7 @@ export function BookingForm({ poojaId, poojaTitle }) {
           name="email"
           type="email"
           label="Email address"
-          placeholder="We send your booking ID here"
+          placeholder="you@example.com"
           required
           value={formik.values.email}
           onChange={formik.handleChange}

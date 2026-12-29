@@ -1,5 +1,9 @@
 # Development Log — PoojaDekho
 
+## 2026-12-30 — All Inner & Single Pages Redesigned (`apps/website`)
+- Unified every inner route and shared primitive onto the reference rounded cream/forest-green/saffron design system: `PageHeader`, `Button` (pill), `FormInput`, `AlertBanner`, `LocationSearchInput`, `ToastContext`, `AuthShell`, `PoojaCatalog` (4-column `aspect-[16/10]` inset-photo `20px` cards with circular arrow buttons), `PoojaDetailClient`, `BookingForm`, `CheckoutClient`, `TrackBookingClient` (horizontal step progress bar), `FullPanchangClient`, `EnquiryForm`, `MyBookingsClient`, `MyProfileClient`, `ChangePasswordClient`, `about-us`, `gift-pooja`, `contact-us` (email + mobile only, no form), `consult-panditji`, and `not-found.js`.
+- Verified all 9 primary inner pages via headless Chrome CDP screenshots with populated mock API responses (`scrollWidth === clientWidth === 1440` across every route). Fixed truncated email placeholder in `BookingForm` and switched price badges to crisp lining numerals (`font-sans font-bold tabular-nums`).
+
 ## 2026-12-30 — Reference UI Redesign & Ganesha Hero (`apps/website`)
 - Implemented the user-provided PoojaDekho reference layout across `apps/website`: updated `src/styles/globals.css` (`#FBF4E6` warm cream, `#FFFDF8` ivory, `#F5E9D4` sandstone, `#E65D20` saffron, `#123229` deep forest green, `#C69A52` / `#E5BE73` gold, `#241D18` charcoal, `.slant-panel`, `.pooja-card`), `BrandMark.jsx`, `SiteHeader.jsx` (top trust micro-bar + `Book Now` pill), `SiteFooter.jsx`, `src/app/page.js`, and all 7 homepage sections (`MantraOpeningBand`, `MostSellingCarousel`, `FindPoojaDiscovery`, `PanchangSneakPeek`, `WhyChooseUs`, `WhyGiftPooja`, `ClosingInvite`).
 - Generated bespoke 16:9 sunlit sandstone temple Lord Ganesha hero photograph (`apps/website/public/images/ganesha-hero.jpg`), inspected iconography at high resolution, and added `apps/website/src/app/icon.svg` to eliminate browser `/favicon.ico` 404s.

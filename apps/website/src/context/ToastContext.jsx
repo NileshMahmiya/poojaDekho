@@ -76,7 +76,7 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.2 }}
-                className={`pointer-events-auto flex items-start gap-3 rounded-[4px] border px-4 py-3 shadow-[var(--shadow-popover)] ${config.container}`}
+                className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-[var(--shadow-popover)] ${config.container}`}
               >
                 <Icon className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
                 <p className="flex-1 text-sm leading-snug font-medium text-brown">

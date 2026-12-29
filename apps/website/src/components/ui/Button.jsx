@@ -6,11 +6,13 @@ import { Spinner } from "./Spinner";
 
 const VARIANTS = {
   primary:
-    "bg-saffron text-white border border-saffron hover:bg-saffron-deep hover:border-saffron-deep",
+    "bg-saffron text-white border border-saffron shadow-[var(--shadow-pill)] hover:bg-saffron-deep hover:border-saffron-deep",
   secondary:
     "bg-forest text-white border border-forest hover:bg-forest-deep hover:border-forest-deep",
+  gold:
+    "bg-gold-light text-charcoal border border-gold-light hover:bg-white hover:border-white",
   outline:
-    "bg-transparent text-charcoal border border-gold/70 hover:border-saffron hover:text-saffron hover:bg-saffron-soft/45",
+    "bg-ivory text-charcoal border border-gold/55 hover:border-saffron hover:text-saffron hover:bg-saffron-soft/45",
   lightOutline:
     "bg-transparent text-white border border-gold-light/65 hover:bg-white/12 hover:border-gold-light",
   ghost:
@@ -18,9 +20,9 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: "px-4 py-2 text-xs font-semibold tracking-[0.02em]",
-  md: "px-5 py-2.5 text-sm font-semibold tracking-[0.01em]",
-  lg: "px-7 py-3.5 text-sm font-semibold tracking-[0.02em]",
+  sm: "min-h-[38px] px-4 py-1.5 text-xs font-semibold tracking-[0.015em]",
+  md: "min-h-[44px] px-6 py-2.5 text-sm font-semibold tracking-[0.01em]",
+  lg: "min-h-[48px] px-7 py-3 text-sm font-semibold tracking-[0.015em]",
 };
 
 export function Button({
@@ -43,7 +45,7 @@ export function Button({
       whileHover={isDisabled ? undefined : { y: -1.5 }}
       whileTap={isDisabled ? undefined : { scale: 0.97 }}
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className={`sacred-focus group inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[4px] transition-colors duration-250 disabled:cursor-not-allowed disabled:opacity-60 ${
+      className={`sacred-focus group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full transition-colors duration-250 disabled:cursor-not-allowed disabled:opacity-60 ${
         VARIANTS[variant] || VARIANTS.primary
       } ${SIZES[size] || SIZES.md} ${fullWidth ? "w-full" : ""} ${className}`}
       {...rest}

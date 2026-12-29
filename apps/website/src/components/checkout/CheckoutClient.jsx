@@ -201,11 +201,11 @@ export function CheckoutClient() {
 
   if (loading) {
     return (
-      <section className="bg-cream py-16">
-        <Container className="max-w-4xl">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="h-72 animate-pulse rounded-[6px] bg-sandstone lg:col-span-7" />
-            <div className="h-72 animate-pulse rounded-[6px] bg-sandstone lg:col-span-5" />
+      <section className="bg-cream py-12">
+        <Container className="max-w-5xl">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="h-72 animate-pulse rounded-[24px] bg-sandstone lg:col-span-7" />
+            <div className="h-72 animate-pulse rounded-[24px] bg-sandstone lg:col-span-5" />
           </div>
         </Container>
       </section>
@@ -214,16 +214,18 @@ export function CheckoutClient() {
 
   if (!checkout) {
     return (
-      <section className="bg-cream py-18">
-        <Container className="max-w-xl space-y-6 text-center">
-          <AlertBanner type="error" message={error || "Booking not found."} />
-          <Link
-            href="/book-pooja"
-            className="sacred-focus inline-flex min-h-[46px] items-center gap-2 rounded-[4px] bg-saffron px-7 text-sm font-semibold text-white hover:bg-saffron-deep"
-          >
-            <span>Browse poojas</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+      <section className="bg-cream py-14">
+        <Container className="max-w-lg">
+          <div className="space-y-5 rounded-[24px] border border-gold/28 bg-ivory p-8 text-center shadow-[var(--shadow-card)]">
+            <AlertBanner type="error" message={error || "Booking not found."} />
+            <Link
+              href="/book-pooja"
+              className="sacred-focus group inline-flex h-11 items-center gap-2 rounded-full bg-saffron px-7 text-sm font-semibold text-white shadow-[var(--shadow-pill)] transition-colors hover:bg-saffron-deep"
+            >
+              <span>Browse poojas</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </Container>
       </section>
     );
@@ -243,14 +245,14 @@ export function CheckoutClient() {
     : "Not available";
 
   return (
-    <section className="bg-cream py-12 sm:py-18">
+    <section className="bg-cream py-10 sm:py-14">
       <Container className="max-w-5xl">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
           {/* Left: Order & Ceremony Summary */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className="editorial-panel overflow-hidden">
-              <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-7">
-                <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-[4px] bg-sandstone sm:w-36">
+          <div className="space-y-5 lg:col-span-7">
+            <div className="overflow-hidden rounded-[24px] border border-gold/28 bg-ivory shadow-[var(--shadow-card)]">
+              <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
+                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[16px] bg-sandstone sm:w-40">
                   {thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -266,10 +268,10 @@ export function CheckoutClient() {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="tabular-nums font-mono text-xs font-semibold text-gold">
+                  <span className="tabular-nums inline-flex rounded-full bg-sandstone px-3 py-0.5 font-mono text-xs font-semibold text-charcoal">
                     {checkout.bookingID}
-                  </p>
-                  <h2 className="mt-1 font-display text-3xl font-semibold text-charcoal">
+                  </span>
+                  <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal">
                     {checkout.pooja?.title || "Vedic pooja"}
                   </h2>
                   <p className="mt-1 text-sm text-ink-muted">
@@ -278,7 +280,7 @@ export function CheckoutClient() {
                 </div>
               </div>
 
-              <dl className="grid gap-4 border-t border-gold/25 bg-sandstone/45 px-6 py-5 text-sm sm:grid-cols-2 sm:px-7">
+              <dl className="grid gap-4 border-t border-gold/20 bg-sandstone/50 px-6 py-5 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="text-xs font-medium text-ink-muted">Devotee</dt>
                   <dd className="mt-1 font-semibold text-charcoal">
@@ -320,7 +322,7 @@ export function CheckoutClient() {
             </div>
 
             {isPaid && (
-              <div className="editorial-panel border-forest/35 bg-sacred-green-bg p-7">
+              <div className="rounded-[24px] border border-forest/25 bg-sacred-green-bg p-6 shadow-[var(--shadow-card)] sm:p-7">
                 <div className="flex items-start gap-3.5">
                   <CheckCircle2
                     className="mt-0.5 h-6 w-6 shrink-0 text-forest"
@@ -344,14 +346,14 @@ export function CheckoutClient() {
                         href={`/track-booking?bookingId=${encodeURIComponent(
                           checkout.bookingID
                         )}`}
-                        className="sacred-focus inline-flex min-h-[42px] items-center gap-2 rounded-[4px] bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-deep"
+                        className="sacred-focus inline-flex h-10 items-center gap-2 rounded-full bg-forest px-5 text-xs font-semibold text-white hover:bg-forest-deep"
                       >
                         <span>Track booking status</span>
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
                         href="/book-pooja"
-                        className="sacred-focus inline-flex min-h-[42px] items-center rounded-[4px] border border-gold/60 bg-white px-5 text-sm font-semibold text-charcoal hover:border-saffron"
+                        className="sacred-focus inline-flex h-10 items-center rounded-full border border-gold/50 bg-ivory px-5 text-xs font-semibold text-charcoal hover:border-saffron"
                       >
                         Book another pooja
                       </Link>
@@ -363,8 +365,8 @@ export function CheckoutClient() {
           </div>
 
           {/* Right: Payment Box */}
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="editorial-panel space-y-5 p-6 sm:p-7">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="space-y-5 rounded-[24px] border border-gold/28 bg-ivory p-6 shadow-[var(--shadow-card)] sm:p-7">
               <div className="border-b border-gold/25 pb-4">
                 <h2 className="font-display text-2xl font-semibold text-charcoal">
                   Payment summary
@@ -387,16 +389,16 @@ export function CheckoutClient() {
                     {checkout.currency || "INR"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-gold/30 pt-3.5 text-base">
+                <div className="flex items-center justify-between border-t border-gold/25 pt-3.5 text-base">
                   <span className="font-semibold text-charcoal">Total payable</span>
-                  <span className="tabular-nums font-display text-2xl font-semibold text-saffron">
+                  <span className="tabular-nums font-sans text-xl font-bold text-saffron">
                     {isNoPayment ? "₹0" : `₹${checkout.amount}`}
                   </span>
                 </div>
               </div>
 
               {isPaid ? (
-                <div className="flex items-center justify-center gap-2 rounded-[4px] bg-sacred-green-bg px-4 py-3 text-sm font-semibold text-forest">
+                <div className="flex items-center justify-center gap-2 rounded-full bg-sacred-green-bg px-4 py-3 text-sm font-semibold text-forest">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Paid securely via Razorpay</span>
                 </div>
@@ -405,7 +407,7 @@ export function CheckoutClient() {
                   href={`/track-booking?bookingId=${encodeURIComponent(
                     checkout.bookingID
                   )}`}
-                  className="sacred-focus flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[4px] bg-forest px-6 text-sm font-semibold text-white hover:bg-forest-deep"
+                  className="sacred-focus flex h-12 w-full items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-semibold text-white hover:bg-forest-deep"
                 >
                   <span>Track booking status</span>
                   <ArrowRight className="h-4 w-4" />
@@ -413,7 +415,7 @@ export function CheckoutClient() {
               ) : (
                 <>
                   {!checkout.paymentConfigured && (
-                    <div className="flex items-start gap-2.5 rounded-[4px] border border-gold/45 bg-sandstone px-3.5 py-3 text-xs leading-relaxed text-charcoal">
+                    <div className="flex items-start gap-2.5 rounded-2xl border border-gold/40 bg-sandstone/75 px-4 py-3 text-xs leading-relaxed text-charcoal">
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                       <span>
                         Razorpay keys are not set yet. Paste{" "}
@@ -447,7 +449,7 @@ export function CheckoutClient() {
                 </>
               )}
 
-              <div className="flex items-center justify-center gap-2 border-t border-rule pt-4 text-xs text-ink-muted">
+              <div className="flex items-center justify-center gap-2 border-t border-gold/20 pt-4 text-xs text-ink-muted">
                 <ShieldCheck className="h-4 w-4 text-forest" strokeWidth={1.8} />
                 <span>UPI, cards, netbanking, and wallets supported</span>
               </div>

@@ -100,7 +100,7 @@ export function ResetPasswordForm() {
         </div>
         <Link
           href="/forgot-password"
-          className="sacred-focus inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] bg-saffron px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-saffron-deep"
+          className="sacred-focus inline-flex h-11 w-full items-center justify-center rounded-full bg-saffron px-6 text-sm font-semibold text-white shadow-[var(--shadow-pill)] transition-colors hover:bg-saffron-deep"
         >
           Request Verification OTP
         </Link>
@@ -114,9 +114,9 @@ export function ResetPasswordForm() {
       <AlertBanner type="success" message={serverSuccess} />
 
       {resetSession?.email && !serverSuccess && (
-        <p className="rounded-[4px] bg-parchment px-3.5 py-2.5 text-xs text-ink">
+        <p className="rounded-2xl bg-sandstone/70 px-4 py-3 text-xs text-ink">
           Resetting password for{" "}
-          <strong className="font-medium text-brown">
+          <strong className="font-semibold text-charcoal">
             {resetSession.email}
           </strong>
         </p>
