@@ -1,5 +1,11 @@
 # Development Log — PoojaDekho
 
+## 2026-12-31 — Animated Admin Dashboard & Typographic Sidebar (`apps/admin`)
+- Installed `framer-motion` in `apps/admin`.
+- Rebuilt `AdminLayout.jsx` with pure typographic numbered links (`01–06`, zero emojis, zero generic sidebar icons), `layoutId` spring active indicator + gold left rail, smooth desktop width collapse (`264px ↔ 0px`), mobile frosted-scrim slide-over drawer, and animated route transitions.
+- Rebuilt `DashboardHome.jsx` with forest-green Operations Overview masthead (rotating static-coordinate astrolabe + live radial Completion Rate gauge), spring count-up KPI cards, custom animated multi-segment SVG Bookings Donut Chart (refined forest/saffron/gold/terracotta palette), and animated Inquiry Progress horizontal bars.
+- Verified with `npm --prefix apps/admin run build` (**596ms**) and headless Chrome checks (open dashboard, collapsed sidebar `closedWidth: 0`, and `390×844` mobile drawer, `errors: []`). Tightened mobile topbar pill padding after visual review.
+
 ## 2026-12-31 — Complete React Admin Panel Overhaul (`apps/admin`)
 - Removed all 24 legacy public-portal and deleted-module files (`books`, `mantras`, `samagri*`, `pandits`, legacy `home`/`ViewPooja`/`FullPanchang`, `Navbar`/`Footer`); simplified `App.jsx` so `/` redirects to `/admin` with clean admin-only routes (`/login`, `/forgot-password`, `/admin/*`).
 - Installed `lucide-react`, copied `temple-sunrise.jpg` & matching SVG favicon, and rebuilt `index.html`, `App.css`, `BrandMark.jsx`, `AuthShell.jsx`, `ProtectedRoute.jsx`, and `AdminLayout.jsx` onto the unified `apps/website` warm cream / deep forest green / saffron / antique gold design system (zero emojis).
