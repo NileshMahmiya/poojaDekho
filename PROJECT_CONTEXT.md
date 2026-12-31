@@ -6,8 +6,8 @@
 - **Project Name:** PoojaDekho
 - **Owner:** Nilesh Mahmiya (`https://github.com/NileshMahmiya`)
 - **Last Updated:** 2026-12-30
-- **Current Phase:** Reference UI Redesign Completed & Verified (`apps/website`)
-- **Next Task:** **Paste Razorpay credentials into `.env` (plus optional real mobile number in `apps/website/src/data/contact.js`), test live sandbox payment, then Phase 11 (Production Readiness)**
+- **Current Phase:** React Admin Panel Complete Overhaul Finished (`apps/admin`)
+- **Next Task:** **Paste Razorpay keys into `.env`, run end-to-end live test (`apps/api` + `apps/website` + `apps/admin`), then Phase 11 (Production Readiness)**
 
 ---
 
@@ -62,10 +62,11 @@ pooja_dekho/
 - **Media:** Local Multer uploads under `apps/api/uploads/` (gitignored; files preserved locally).
 
 ### Frontend (`apps/admin`)
-- 30 flat page files in `src/pages/` (~17,593 LOC), 2 shared components (`Navbar.jsx`, `Footer.jsx`), 1 layout (`AdminLayout.jsx`).
-- **Styling:** Unified heritage Hindu editorial theme matching `apps/website` (`#FFF8E9` Cream, `#FFFDF7` Ivory, `#F8EED8` Parchment, `#C46A24` Saffron, `#B58A3B` Antique Gold, `#472D22` Sandalwood Brown, `Cormorant Garamond` + `DM Sans`). Zero legacy dark-maroon/neon colors remain.
-- `AddPanditji.jsx` is a UI-only stub (no backend model/API).
-- Branding currently says "Divine Pooja" in UI/emails (to be updated to "PoojaDekho").
+- Pure, focused React 19 + Vite 8 Admin Panel (**legacy public user pages and dead `book`/`mantra`/`samagri*` files removed** — root `/` redirects to `/admin`).
+- 8 active pages: `Login`, `ForgotPassword`, `DashboardHome`, `AdminBookings` (with Razorpay `amount`, `paymentStatus`, `razorpayOrderId`, `razorpayPaymentId`, `paidAt`), `ManageInquiries`, `ManageUsers` (dual user/admin creation), `AddPoojaCategory` (`showOnHomepage` toggle), and `AddPooja` (`isMostSelling` toggle + photo uploads).
+- All active pages use centralized `apiClient.js` (HttpOnly cookies + single-flight `/auth/refresh-token`).
+- **Styling:** Exact parity with `apps/website` (`#FBF4E6` cream, `#FFFDF8` ivory, `#F5E9D4` sandstone, `#123229` deep forest green sidebar & auth panel, `#E65D20` saffron pills, `#C69A52` / `#E5BE73` antique gold, `Cormorant Garamond` + `Manrope`, `lucide-react` icons, zero emojis).
+- Production bundle reduced from `1.65 MB` to **`355.79 kB`** (`108.31 kB` gzip).
 
 ## 6. Approved Architecture & Security Decisions
 

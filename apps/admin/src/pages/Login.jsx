@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { AuthShell } from "../components/auth/AuthShell";
 import { useAuth } from "../context/AuthContext";
 import { extractErrorMessage } from "../utils/media";
@@ -44,40 +45,50 @@ const Login = () => {
         String(data?.user?.userType || data?.user?.role || "").toLowerCase() ===
         "admin";
 
-      setSuccessMessage("Sign in successful. Redirecting…");
+      if (!isAdminUser) {
+        setErrorMessage("This portal requires an administrator account.");
+        return;
+      }
+
+      setSuccessMessage("Sign in successful. Redirecting...");
       const fromPath = location.state?.from?.pathname;
-      const target = fromPath || (isAdminUser ? "/admin" : "/");
-      setTimeout(() => navigate(target, { replace: true }), 400);
+      const target = fromPath && fromPath.startsWith("/admin") ? fromPath : "/admin";
+      setTimeout(() => navigate(target, { replace: true }), 350);
     } catch (err) {
       setErrorMessage(
-        extractErrorMessage(err, "Login failed. Please check your credentials.")
+        extractErrorMessage(err, "Login failed. Check your email and password.")
       );
     } finally {
       setLoading(false);
     }
   };
 
+  const websiteUrl =
+    import.meta.env.VITE_WEBSITE_URL || "http://localhost:3000";
+
   return (
     <AuthShell
-      eyebrow="Swagatam"
-      title="Welcome Back"
-      subtitle="Sign in to access your sacred bookings or manage PoojaDekho operations."
+      title="Admin Sign In"
+      subtitle="Sign in with your administrator account to manage PoojaDekho."
       footer={
         <>
-          New to PoojaDekho?{" "}
-          <Link
-            to="/signup"
-            style={{ color: "#c46a24", fontWeight: 600, textDecoration: "none" }}
+          Looking to book a pooja?{" "}
+          <a
+            href={websiteUrl}
+            style={{ color: "#e65d20", fontWeight: 600, textDecoration: "none" }}
           >
-            Create an account
-          </Link>
+            Visit PoojaDekho Website
+          </a>
         </>
       }
     >
-      {errorMessage && <div style={errorBanner}>{errorMessage}</div>}
-      {successMessage && <div style={successBanner}>{successMessage}</div>}
+      {errorMessage && <div className="alert-banner error">{errorMessage}</div>}
+      {successMessage && <div className="alert-banner success">{successMessage}</div>}
 
-      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
+      <form
+        onSubmit={handleSubmit}
+        style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}
+      >
         <div className="form-group">
           <label htmlFor="email">Email Address *</label>
           <input
@@ -87,7 +98,7 @@ const Login = () => {
             required
             value={formData.email}
             onChange={handleChange}
-            placeholder="you@example.com"
+            placeholder="admin@poojadekho.com"
           />
         </div>
 
@@ -96,7 +107,12 @@ const Login = () => {
             <label htmlFor="password">Password *</label>
             <Link
               to="/forgot-password"
-              style={{ color: "#c46a24", fontSize: "0.78rem", textDecoration: "none", fontWeight: 500 }}
+              style={{
+                color: "#e65d20",
+                fontSize: "0.76rem",
+                textDecoration: "none",
+                fontWeight: 600,
+              }}
             >
               Forgot password?
             </Link>
@@ -110,11 +126,12 @@ const Login = () => {
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
-              style={{ paddingRight: "3.75rem" }}
+              style={{ paddingRight: "2.75rem" }}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
               style={{
                 position: "absolute",
                 right: "0.7rem",
@@ -122,13 +139,12 @@ const Login = () => {
                 transform: "translateY(-50%)",
                 background: "transparent",
                 border: "none",
-                color: "#7c5e4e",
-                fontSize: "0.75rem",
-                fontWeight: 600,
+                color: "#5d5146",
                 cursor: "pointer",
+                display: "flex",
               }}
             >
-              {showPassword ? "Hide" : "Show"}
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
           </div>
         </div>
@@ -138,9 +154,10 @@ const Login = () => {
             display: "flex",
             alignItems: "center",
             gap: "0.55rem",
-            fontSize: "0.86rem",
-            color: "#5a3e31",
+            fontSize: "0.84rem",
+            color: "#3a2f26",
             cursor: "pointer",
+            marginBottom: "1rem",
           }}
         >
           <input
@@ -148,42 +165,22 @@ const Login = () => {
             name="rememberMe"
             checked={formData.rememberMe}
             onChange={handleChange}
-            style={{ accentColor: "#c46a24", width: "16px", height: "16px" }}
+            style={{ accentColor: "#e65d20", width: "16px", height: "16px" }}
           />
-          Remember me on this device
+          <span>Remember me on this device</span>
         </label>
 
         <button
           type="submit"
           disabled={loading}
           className="btn-action"
-          style={{ width: "100%", justifyContent: "center", padding: "0.82rem" }}
+          style={{ width: "100%", minHeight: "46px" }}
         >
-          {loading ? "Signing In…" : "Sign In"}
+          {loading ? "Signing In..." : "Sign In"}
         </button>
       </form>
     </AuthShell>
   );
-};
-
-const errorBanner = {
-  background: "#f9eded",
-  border: "1px solid rgba(155, 44, 44, 0.35)",
-  color: "#9b2c2c",
-  padding: "0.7rem 0.9rem",
-  borderRadius: "4px",
-  fontSize: "0.84rem",
-  marginBottom: "1rem",
-};
-
-const successBanner = {
-  background: "#eef5f0",
-  border: "1px solid rgba(47, 107, 72, 0.35)",
-  color: "#2f6b48",
-  padding: "0.7rem 0.9rem",
-  borderRadius: "4px",
-  fontSize: "0.84rem",
-  marginBottom: "1rem",
 };
 
 export default Login;

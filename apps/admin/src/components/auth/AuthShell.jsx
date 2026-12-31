@@ -1,22 +1,25 @@
-import { Link } from "react-router-dom";
-import { BrandLogo, LotusDivider } from "../BrandMark";
+import { ArrowLeft } from "lucide-react";
+import { BrandLogo } from "../BrandMark";
 
-export function AuthShell({ eyebrow = "PoojaDekho", title, subtitle, children, footer }) {
+export function AuthShell({ title, subtitle, children, footer }) {
+  const websiteUrl =
+    import.meta.env.VITE_WEBSITE_URL || "http://localhost:3000";
+
   return (
     <div
       style={{
         minHeight: "100vh",
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-        background: "#fff8e9",
+        background: "#fbf4e6",
       }}
     >
-      {/* Left Editorial Visual Panel */}
+      {/* Left Deep Forest Editorial Visual */}
       <aside
         style={{
           position: "relative",
-          minHeight: "300px",
-          background: "#472d22",
+          minHeight: "280px",
+          background: "#123229",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
@@ -25,15 +28,15 @@ export function AuthShell({ eyebrow = "PoojaDekho", title, subtitle, children, f
         }}
       >
         <img
-          src="/images/sacred-diya.jpg"
-          alt="Hand-hammered brass diya lamp with marigold petals on carved sandstone"
+          src="/images/temple-sunrise.jpg"
+          alt="Carved sandstone temple courtyard at sunrise"
           style={{
             position: "absolute",
             inset: 0,
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            opacity: 0.85,
+            opacity: 0.72,
           }}
         />
         <div
@@ -41,50 +44,31 @@ export function AuthShell({ eyebrow = "PoojaDekho", title, subtitle, children, f
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(46,27,19,0.58) 0%, rgba(46,27,19,0.2) 45%, rgba(46,27,19,0.88) 100%)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: "18px",
-            border: "1px solid rgba(215, 182, 112, 0.3)",
-            pointerEvents: "none",
+              "linear-gradient(180deg, rgba(18,50,41,0.72) 0%, rgba(18,50,41,0.28) 45%, rgba(11,34,27,0.92) 100%)",
           }}
         />
 
         <div style={{ position: "relative", zIndex: 1 }}>
-          <BrandLogo tone="light" to="/" />
+          <BrandLogo tone="light" to="/login" badge="Admin" />
         </div>
 
-        <div style={{ position: "relative", zIndex: 1, maxWidth: "400px" }}>
+        <div style={{ position: "relative", zIndex: 1, maxWidth: "420px" }}>
           <p
             style={{
               fontFamily: "Cormorant Garamond, Georgia, serif",
-              fontSize: "1.8rem",
-              fontStyle: "italic",
-              lineHeight: 1.32,
-              color: "#fff8e9",
+              fontSize: "2rem",
+              fontWeight: 600,
+              lineHeight: 1.2,
+              color: "#ffffff",
             }}
           >
-            &ldquo;Where devotion meets clarity — every ritual performed with
-            authentic Vedic vidhi and care.&rdquo;
-          </p>
-          <p
-            style={{
-              marginTop: "1rem",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "#d7b670",
-            }}
-          >
-            Trusted Vedic Services
+            Manage poojas, categories, bookings, payments, and consultation
+            requests in one workspace.
           </p>
         </div>
       </aside>
 
-      {/* Right Form Column */}
+      {/* Right Sign-In Column */}
       <main
         style={{
           display: "flex",
@@ -94,64 +78,66 @@ export function AuthShell({ eyebrow = "PoojaDekho", title, subtitle, children, f
         }}
       >
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
-          <Link
-            to="/"
+          <a
+            href={websiteUrl}
             style={{
-              fontSize: "0.75rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "#7c5e4e",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.4rem",
+              padding: "0.4rem 0.9rem",
+              borderRadius: "999px",
+              border: "1px solid rgba(198, 154, 82, 0.35)",
+              background: "#fffdf8",
+              fontSize: "0.78rem",
+              color: "#5d5146",
               textDecoration: "none",
-              fontWeight: 500,
+              fontWeight: 600,
             }}
           >
-            ← Back to Home
-          </Link>
+            <ArrowLeft size={14} />
+            <span>Public Website</span>
+          </a>
         </div>
 
-        <div style={{ maxWidth: "440px", width: "100%", margin: "2rem auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "1.75rem" }}>
-            <p
-              style={{
-                fontSize: "0.7rem",
-                fontWeight: 600,
-                letterSpacing: "0.24em",
-                textTransform: "uppercase",
-                color: "#c46a24",
-              }}
-            >
-              {eyebrow}
-            </p>
+        <div style={{ maxWidth: "430px", width: "100%", margin: "2rem auto" }}>
+          <div style={{ marginBottom: "1.6rem" }}>
             <h1
               style={{
                 fontFamily: "Cormorant Garamond, Georgia, serif",
                 fontSize: "2.5rem",
                 fontWeight: 600,
-                color: "#472d22",
-                marginTop: "0.35rem",
+                color: "#241d18",
+                lineHeight: 1.08,
               }}
             >
               {title}
             </h1>
-            <LotusDivider style={{ margin: "0.75rem auto" }} />
             {subtitle && (
-              <p style={{ fontSize: "0.9rem", color: "#7c5e4e", lineHeight: 1.6 }}>
+              <p style={{ fontSize: "0.9rem", color: "#5d5146", marginTop: "0.4rem" }}>
                 {subtitle}
               </p>
             )}
           </div>
 
-          <div className="sacred-frame" style={{ padding: "2rem" }}>
+          <div
+            style={{
+              background: "#fffdf8",
+              border: "1px solid rgba(198, 154, 82, 0.3)",
+              borderRadius: "24px",
+              padding: "2rem",
+              boxShadow: "0 16px 40px -20px rgba(36, 29, 24, 0.16)",
+            }}
+          >
             {children}
           </div>
 
           {footer && (
             <div
               style={{
-                marginTop: "1.4rem",
+                marginTop: "1.25rem",
                 textAlign: "center",
-                fontSize: "0.86rem",
-                color: "#7c5e4e",
+                fontSize: "0.84rem",
+                color: "#5d5146",
               }}
             >
               {footer}
@@ -159,14 +145,8 @@ export function AuthShell({ eyebrow = "PoojaDekho", title, subtitle, children, f
           )}
         </div>
 
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "0.72rem",
-            color: "rgba(124, 94, 78, 0.8)",
-          }}
-        >
-          &copy; {new Date().getFullYear()} PoojaDekho &middot; Sacred rituals with devotion
+        <p style={{ textAlign: "center", fontSize: "0.74rem", color: "#5d5146" }}>
+          &copy; {new Date().getFullYear()} PoojaDekho Operations
         </p>
       </main>
     </div>

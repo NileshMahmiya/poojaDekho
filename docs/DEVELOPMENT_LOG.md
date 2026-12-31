@@ -1,5 +1,11 @@
 # Development Log — PoojaDekho
 
+## 2026-12-31 — Complete React Admin Panel Overhaul (`apps/admin`)
+- Removed all 24 legacy public-portal and deleted-module files (`books`, `mantras`, `samagri*`, `pandits`, legacy `home`/`ViewPooja`/`FullPanchang`, `Navbar`/`Footer`); simplified `App.jsx` so `/` redirects to `/admin` with clean admin-only routes (`/login`, `/forgot-password`, `/admin/*`).
+- Installed `lucide-react`, copied `temple-sunrise.jpg` & matching SVG favicon, and rebuilt `index.html`, `App.css`, `BrandMark.jsx`, `AuthShell.jsx`, `ProtectedRoute.jsx`, and `AdminLayout.jsx` onto the unified `apps/website` warm cream / deep forest green / saffron / antique gold design system (zero emojis).
+- Rewrote `DashboardHome.jsx`, `AdminBookings.jsx` (added **Razorpay payment columns + dossier modal**), `ManageInquiries.jsx`, `ManageUsers.jsx`, `AddPoojaCategory.jsx` (`showOnHomepage` toggle), `AddPooja.jsx` (`isMostSelling` toggle + Multer upload), and `Login.jsx` to use centralized `apiClient.js` (HttpOnly cookies + refresh rotation).
+- Verified `npm --prefix apps/admin run build` (built in **460ms**, `index.js` dropped from `700.47 kB` + `935.49 kB` `html2pdf` to **`355.79 kB` / `108.31 kB` gzip**) and inspected all 7 views in headless Chrome (`login`, `dashboard`, `bookings`, `booking-modal`, `categories`, `poojas`, `users`) with `errors: []`.
+
 ## 2026-12-30 — Homepage Category Flag & Panchang Refinements (`api` + `admin` + `website`)
 - Added `showOnHomepage` (`Boolean`, default `false`, indexed) to `PoojaCategory` model & controller (`create`, `update`, and `?showOnHomepage=true` query filter), added `Display on Homepage` toggle checkboxes + badges + `credentials: "include"` in `apps/admin/src/pages/AddPoojaCategory.jsx`, and updated `FindPoojaDiscovery.jsx` + `pooja.service.js` to fetch only homepage-flagged categories.
 - Removed the Print button and `@media print` Patra styles from `/panchang` (`FullPanchangClient.jsx`, `globals.css`).

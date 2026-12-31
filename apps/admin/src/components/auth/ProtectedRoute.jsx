@@ -1,6 +1,7 @@
-import { Navigate, useLocation, Link } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
+import { ShieldAlert } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
-import { LotusDivider, SacredEmblem } from "../BrandMark";
+import { SacredEmblem } from "../BrandMark";
 
 const LoadingScreen = () => (
   <div
@@ -8,17 +9,18 @@ const LoadingScreen = () => (
       minHeight: "100vh",
       display: "flex",
       flexDirection: "column",
-      gap: "0.85rem",
+      gap: "0.8rem",
       alignItems: "center",
       justifyContent: "center",
-      background: "#fff8e9",
-      color: "#472d22",
+      background: "#fbf4e6",
+      color: "#241d18",
       fontFamily: "Cormorant Garamond, Georgia, serif",
-      fontSize: "1.35rem",
+      fontSize: "1.4rem",
+      fontWeight: 600,
     }}
   >
-    <SacredEmblem size={42} color="#c46a24" />
-    <span>Verifying sacred session…</span>
+    <SacredEmblem size={42} color="#e65d20" />
+    <span>Verifying admin session...</span>
   </div>
 );
 
@@ -34,7 +36,7 @@ export const ProtectedRoute = ({ children }) => {
 };
 
 export const ProtectedAdminRoute = ({ children }) => {
-  const { isAuthenticated, isAdmin, loading } = useAuth();
+  const { isAuthenticated, isAdmin, loading, logout } = useAuth();
   const location = useLocation();
 
   if (loading) return <LoadingScreen />;
@@ -43,56 +45,63 @@ export const ProtectedAdminRoute = ({ children }) => {
   }
 
   if (!isAdmin) {
+    const websiteUrl =
+      import.meta.env.VITE_WEBSITE_URL || "http://localhost:3000";
+
     return (
       <div
         style={{
           minHeight: "100vh",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#fff8e9",
-          color: "#472d22",
+          background: "#fbf4e6",
           padding: "2rem",
           textAlign: "center",
         }}
       >
         <div
           className="sacred-frame"
-          style={{ maxWidth: "460px", width: "100%", padding: "2.8rem 2.2rem" }}
+          style={{ maxWidth: "460px", width: "100%", padding: "2.5rem 2rem" }}
         >
-          <SacredEmblem size={44} color="#c46a24" />
-          <h1
+          <span
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              fontSize: "2.1rem",
-              marginTop: "1rem",
-              color: "#472d22",
+              width: "52px",
+              height: "52px",
+              borderRadius: "16px",
+              background: "#fdeee6",
+              color: "#e65d20",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: "1rem",
             }}
           >
+            <ShieldAlert size={26} />
+          </span>
+          <h1 style={{ fontSize: "2.1rem", fontWeight: 600 }}>
             Administrator Access Required
           </h1>
-          <LotusDivider style={{ margin: "1rem auto" }} />
-          <p style={{ color: "#7c5e4e", fontSize: "0.92rem", lineHeight: 1.65 }}>
+          <p style={{ color: "#5d5146", fontSize: "0.9rem", marginTop: "0.6rem" }}>
             Your current account does not have administrator permissions for the
             PoojaDekho Admin Panel.
           </p>
-          <Link
-            to="/"
+          <div
             style={{
-              display: "inline-block",
               marginTop: "1.5rem",
-              padding: "0.7rem 1.8rem",
-              borderRadius: "4px",
-              background: "#c46a24",
-              color: "#fff8e9",
-              textDecoration: "none",
-              fontSize: "0.88rem",
-              fontWeight: 500,
+              display: "flex",
+              justifyContent: "center",
+              gap: "0.7rem",
+              flexWrap: "wrap",
             }}
           >
-            Return to Portal
-          </Link>
+            <a href={websiteUrl} className="btn-primary">
+              Public Website
+            </a>
+            <button type="button" onClick={logout} className="btn-secondary">
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     );

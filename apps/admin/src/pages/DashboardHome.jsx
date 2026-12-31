@@ -1,189 +1,285 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Flame,
+  MessageSquareText,
+  RefreshCw,
+  Tags,
+  Users,
+} from "lucide-react";
 import apiClient from "../services/apiClient";
-import { LotusDivider } from "../components/BrandMark";
 
 const DashboardHome = () => {
   const navigate = useNavigate();
-
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
 
   const fetchDashboardData = async () => {
     setLoading(true);
     setError("");
     try {
       const response = await apiClient.get("/admin/");
-      if (response.data && response.data.status) {
+      if (response.data?.status) {
         setData(response.data);
       } else {
         setError("Failed to fetch dashboard data.");
       }
     } catch (err) {
       setError(
-        err.response?.data?.message || "Unable to connect to admin API."
+        err.response?.data?.message || "Unable to connect to the API server."
       );
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
   const mainStats = [
-    { id: 1, icon: "🪔", count: data?.totalBookings ?? 0, label: "Total Bookings", path: "/admin/bookings" },
-    { id: 2, icon: "👥", count: data?.totalUser ?? 0, label: "Registered Devotees", path: "/admin/users" },
-    { id: 3, icon: "✨", count: data?.totalPooja ?? 0, label: "Available Poojas", path: "/admin/poojas" },
-    { id: 4, icon: "◈", count: data?.totalCategories ?? 0, label: "Pooja Categories", path: "/admin/pooja-categories" },
-    { id: 5, icon: "✉️", count: data?.totalContacts ?? 0, label: "Contact Inquiries", path: "/admin/inquiries" },
+    {
+      label: "Total Bookings",
+      count: data?.totalBookings ?? 0,
+      icon: CalendarCheck,
+      path: "/admin/bookings",
+      tone: "",
+    },
+    {
+      label: "Pooja Packages",
+      count: data?.totalPooja ?? 0,
+      icon: Flame,
+      path: "/admin/poojas",
+      tone: "forest",
+    },
+    {
+      label: "Pooja Categories",
+      count: data?.totalCategories ?? 0,
+      icon: Tags,
+      path: "/admin/pooja-categories",
+      tone: "",
+    },
+    {
+      label: "Consult Inquiries",
+      count: data?.totalContacts ?? 0,
+      icon: MessageSquareText,
+      path: "/admin/inquiries",
+      tone: "forest",
+    },
+    {
+      label: "Registered Users",
+      count: data?.totalUser ?? 0,
+      icon: Users,
+      path: "/admin/users",
+      tone: "",
+    },
   ];
 
-  const bookingStatusStats = [
-    { id: "pending", count: data?.pendingBooking ?? 0, label: "Pending", color: "#b58a3b" },
-    { id: "processing", count: data?.processingBooking ?? 0, label: "Processing", color: "#c46a24" },
-    { id: "completed", count: data?.completedBooking ?? 0, label: "Completed", color: "#2f6b48" },
-    { id: "cancelled", count: data?.cancelledBooking ?? 0, label: "Cancelled", color: "#9b2c2c" },
+  const bookingStatuses = [
+    { label: "Pending", count: data?.pendingBooking ?? 0, key: "pending", cls: "warning" },
+    { label: "Processing", count: data?.processingBooking ?? 0, key: "processing", cls: "info" },
+    { label: "Completed", count: data?.completedBooking ?? 0, key: "completed", cls: "success" },
+    { label: "Cancelled", count: data?.cancelledBooking ?? 0, key: "cancelled", cls: "danger" },
   ];
 
-  const contactStatusStats = [
-    { id: "pending", count: data?.pendingContact ?? 0, label: "Pending", color: "#b58a3b" },
-    { id: "contacted", count: data?.contactedContact ?? 0, label: "Contacted", color: "#c46a24" },
-    { id: "completed", count: data?.completedContact ?? 0, label: "Resolved", color: "#2f6b48" },
+  const inquiryStatuses = [
+    { label: "Pending", count: data?.pendingContact ?? 0, key: "pending", cls: "warning" },
+    { label: "Contacted", count: data?.contactedContact ?? 0, key: "contacted", cls: "info" },
+    { label: "Resolved", count: data?.completedContact ?? 0, key: "completed", cls: "success" },
   ];
 
   return (
     <div>
-      {/* Header Banner */}
       <div className="page-title-bar">
         <div>
-          <p style={{ fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", color: "#c46a24" }}>
-            PoojaDekho Operations
-          </p>
+          <p className="page-eyebrow">PoojaDekho Operations</p>
           <h1>Dashboard Overview</h1>
+          <p className="page-subtitle">
+            Live counts across bookings, consultations, poojas, categories, and
+            users.
+          </p>
         </div>
-        <button type="button" onClick={fetchDashboardData} className="btn-secondary">
-          Refresh Metrics
+        <button
+          type="button"
+          onClick={fetchDashboardData}
+          disabled={loading}
+          className="btn-secondary"
+        >
+          <RefreshCw size={15} className={loading ? "spin" : ""} />
+          <span>{loading ? "Refreshing..." : "Refresh Metrics"}</span>
         </button>
       </div>
 
-      {error && (
-        <div
-          style={{
-            background: "#f9eded",
-            border: "1px solid rgba(155, 44, 44, 0.35)",
-            color: "#9b2c2c",
-            padding: "0.85rem 1.1rem",
-            borderRadius: "4px",
-            marginBottom: "1.5rem",
-            fontSize: "0.88rem",
-          }}
-        >
-          {error}
-        </div>
-      )}
+      {error && <div className="alert-banner error">{error}</div>}
 
       {/* Primary KPI Grid */}
       <div className="stats-grid">
-        {mainStats.map((stat) => (
-          <button
-            key={stat.id}
-            type="button"
-            onClick={() => navigate(stat.path)}
-            className="stat-card"
-            style={{ width: "100%", textAlign: "left", cursor: "pointer" }}
-          >
-            <div className="stat-icon">{stat.icon}</div>
-            <div className="stat-info">
-              <div className="count">{loading ? "—" : stat.count}</div>
-              <div className="label">{stat.label}</div>
+        {mainStats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <div
+              key={stat.label}
+              role="button"
+              tabIndex={0}
+              className="stat-card"
+              onClick={() => navigate(stat.path)}
+              onKeyDown={(e) => e.key === "Enter" && navigate(stat.path)}
+            >
+              <div className={`stat-icon ${stat.tone}`}>
+                <Icon size={21} strokeWidth={1.85} />
+              </div>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="stat-value">
+                  {loading && !data ? "—" : stat.count}
+                </div>
+                <div className="stat-label">{stat.label}</div>
+              </div>
             </div>
-          </button>
-        ))}
+          );
+        })}
       </div>
 
-      <LotusDivider style={{ margin: "0.5rem 0 2rem" }} />
-
-      {/* Breakdown Panels */}
+      {/* Breakdown Cards */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-          gap: "1.5rem",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: "1.25rem",
         }}
       >
         <div className="panel-card" style={{ marginBottom: 0 }}>
           <div className="panel-header">
-            <h2>Booking Status</h2>
+            <h2>Bookings by Status</h2>
             <button
               type="button"
               onClick={() => navigate("/admin/bookings")}
-              className="btn-sm-edit"
+              className="btn-sm-view"
             >
-              View All →
+              <span>View all</span>
+              <ArrowRight size={13} />
             </button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
-            {bookingStatusStats.map((s) => (
-              <div
-                key={s.id}
-                onClick={() => navigate(`/admin/bookings?status=${s.id}`)}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0.75rem" }}>
+            {bookingStatuses.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => navigate(`/admin/bookings?status=${item.key}`)}
                 style={{
-                  padding: "1rem",
-                  background: "#fff8e9",
-                  border: "1px solid rgba(181, 138, 59, 0.28)",
-                  borderLeft: `3px solid ${s.color}`,
-                  borderRadius: "4px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "0.95rem 1rem",
+                  borderRadius: "16px",
+                  border: "1px solid rgba(198, 154, 82, 0.25)",
+                  background: "#fbf4e6",
                   cursor: "pointer",
+                  textAlign: "left",
                 }}
               >
-                <div style={{ fontSize: "0.72rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#7c5e4e" }}>
-                  {s.label}
-                </div>
-                <div style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "2rem", fontWeight: 600, color: "#472d22", marginTop: "0.15rem" }}>
-                  {loading ? "—" : s.count}
-                </div>
-              </div>
+                <span className={`status-badge ${item.cls}`}>{item.label}</span>
+                <span
+                  className="tabular-nums"
+                  style={{ fontSize: "1.35rem", fontWeight: 700, color: "#241d18" }}
+                >
+                  {loading && !data ? "—" : item.count}
+                </span>
+              </button>
             ))}
           </div>
         </div>
 
         <div className="panel-card" style={{ marginBottom: 0 }}>
           <div className="panel-header">
-            <h2>Inquiry Status</h2>
+            <h2>Consultation Inquiries</h2>
             <button
               type="button"
               onClick={() => navigate("/admin/inquiries")}
-              className="btn-sm-edit"
+              className="btn-sm-view"
             >
-              View All →
+              <span>View all</span>
+              <ArrowRight size={13} />
             </button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "1rem" }}>
-            {contactStatusStats.map((s) => (
-              <div
-                key={s.id}
-                onClick={() => navigate(`/admin/inquiries?status=${s.id}`)}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.7rem" }}>
+            {inquiryStatuses.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => navigate(`/admin/inquiries?status=${item.key}`)}
                 style={{
-                  padding: "1rem",
-                  background: "#fff8e9",
-                  border: "1px solid rgba(181, 138, 59, 0.28)",
-                  borderLeft: `3px solid ${s.color}`,
-                  borderRadius: "4px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "0.9rem 1rem",
+                  borderRadius: "16px",
+                  border: "1px solid rgba(198, 154, 82, 0.25)",
+                  background: "#fbf4e6",
                   cursor: "pointer",
                 }}
               >
-                <div style={{ fontSize: "0.72rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#7c5e4e" }}>
-                  {s.label}
-                </div>
-                <div style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "2rem", fontWeight: 600, color: "#472d22", marginTop: "0.15rem" }}>
-                  {loading ? "—" : s.count}
-                </div>
-              </div>
+                <span className={`status-badge ${item.cls}`}>{item.label}</span>
+                <span
+                  className="tabular-nums"
+                  style={{ fontSize: "1.25rem", fontWeight: 700, color: "#241d18" }}
+                >
+                  {loading && !data ? "—" : item.count}
+                </span>
+              </button>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Quick Actions Banner */}
+      <div
+        style={{
+          marginTop: "1.5rem",
+          borderRadius: "24px",
+          background: "#123229",
+          color: "#fbf4e6",
+          padding: "1.6rem 1.8rem",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "1rem",
+        }}
+      >
+        <div>
+          <h2
+            style={{
+              fontFamily: "Cormorant Garamond, Georgia, serif",
+              color: "#ffffff",
+              fontSize: "1.8rem",
+            }}
+          >
+            Quick Catalog Controls
+          </h2>
+          <p style={{ fontSize: "0.84rem", color: "rgba(251, 244, 230, 0.78)", marginTop: "0.2rem" }}>
+            Mark categories for the homepage banner or flag poojas as Most
+            Selling.
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => navigate("/admin/pooja-categories")}
+            className="btn-action"
+          >
+            Manage Categories
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/admin/poojas")}
+            className="btn-secondary"
+            style={{ background: "#fffdf8" }}
+          >
+            Manage Poojas
+          </button>
         </div>
       </div>
     </div>

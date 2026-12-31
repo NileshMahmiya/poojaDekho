@@ -1,35 +1,23 @@
-// src/pages/admin/ManageInquiries.jsx
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import { Eye, Mail, Phone, RefreshCw, Search, X } from "lucide-react";
+import apiClient from "../services/apiClient";
 
-const CONTACT_API = "http://localhost:8000/api/v1/contact";
-
-const getStatusBadge = (status) => {
-  const norm = (status || "pending").toLowerCase();
-  if (norm === "completed") {
-    return <span className="status-badge success">✓ RESOLVED</span>;
-  }
-  if (norm === "contacted") {
-    return <span className="status-badge info">⚙️ CONTACTED</span>;
-  }
-  return <span className="status-badge warning">⏳ PENDING</span>;
+const STATUS_CFG = {
+  completed: { cls: "success", label: "Resolved" },
+  contacted: { cls: "info", label: "Contacted" },
+  pending: { cls: "warning", label: "Pending" },
 };
 
 const getStatusOptions = (currentStatus) => {
   const norm = (currentStatus || "pending").toLowerCase();
-  if (norm === "completed") {
-    return ["completed"]; // Locked
-  }
-  if (norm === "contacted") {
-    return ["contacted", "completed"]; // Cannot revert to pending
-  }
+  if (norm === "completed") return ["completed"];
+  if (norm === "contacted") return ["contacted", "completed"];
   return ["pending", "contacted", "completed"];
 };
 
 const ManageInquiries = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-
-  // Data States
   const [inquiries, setInquiries] = useState([]);
   const [pagination, setPagination] = useState({
     currentPage: 1,
@@ -37,117 +25,66 @@ const ManageInquiries = () => {
     totalContacts: 0,
     totalPages: 1,
   });
-
-  // UI Control States
-  const [viewMode, setViewMode] = useState("list"); // "list" or "grid"
   const [searchQuery, setSearchQuery] = useState("");
   const [activeStatus, setActiveStatus] = useState(
-    searchParams.get("status") || ""
+    (searchParams.get("status") || "").toLowerCase()
   );
-  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-
-  // Modal State for Viewing Full Details
   const [selectedInquiry, setSelectedInquiry] = useState(null);
 
-  const token =
-    localStorage.getItem("token") || sessionStorage.getItem("token");
-
-  // Sync activeStatus with URL parameter (from Dashboard overview clicks)
   useEffect(() => {
     const urlStatus = searchParams.get("status");
-    if (urlStatus !== null) {
-      setActiveStatus(urlStatus.toLowerCase());
-    }
+    if (urlStatus !== null) setActiveStatus(urlStatus.toLowerCase());
   }, [searchParams]);
 
-  // 1. FETCH INQUIRIES (GET)
-  const fetchInquiries = useCallback(
-    async (page = 1, search = "", status = "") => {
-      setLoading(true);
-      setErrorMessage("");
-      try {
-        const queryParams = new URLSearchParams({
+  const fetchInquiries = useCallback(async () => {
+    setLoading(true);
+    setErrorMessage("");
+    try {
+      const { data } = await apiClient.get("/contact/fetch-all-inquiry", {
+        params: {
           page,
           limit: 10,
-          search: search.trim(),
-          ...(status ? { status } : {}),
-        });
-
-        const res = await fetch(
-          `${CONTACT_API}/fetch-all-inquiry?${queryParams.toString()}`,
-          {
-            headers: {
-              ...(token ? { Authorization: `Bearer ${token}` } : {}),
-            },
-          }
-        );
-        const data = await res.json();
-
-        if (res.ok && data.status) {
-          const list = data.contacts || [];
-          setInquiries(list);
-          if (data.pagination) {
-            setPagination({
-              currentPage: data.pagination.currentPage || page,
-              limit: data.pagination.limit || 10,
-              totalContacts: data.pagination.totalContacts || list.length,
-              totalPages: data.pagination.totalPages || 1,
-            });
-          }
-        } else {
-          setInquiries([]);
-          setPagination((prev) => ({
-            ...prev,
-            currentPage: 1,
-            totalContacts: 0,
-            totalPages: 1,
-          }));
-        }
-      } catch (err) {
-        setErrorMessage("Could not connect to backend server.");
-      } finally {
-        setLoading(false);
+          search: searchQuery.trim(),
+          ...(activeStatus ? { status: activeStatus } : {}),
+        },
+      });
+      if (data?.status) {
+        setInquiries(data.contacts || []);
+        if (data.pagination) setPagination(data.pagination);
+      } else {
+        setInquiries([]);
       }
-    },
-    [token]
-  );
+    } catch (err) {
+      setErrorMessage(
+        err.response?.data?.message || "Could not load consultation inquiries."
+      );
+      setInquiries([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [page, searchQuery, activeStatus]);
 
   useEffect(() => {
-    fetchInquiries(1, searchQuery, activeStatus);
-  }, [fetchInquiries, searchQuery, activeStatus]);
+    fetchInquiries();
+  }, [fetchInquiries]);
 
-  // Status Filter Tab Change
   const handleStatusFilterChange = (status) => {
     setActiveStatus(status);
-    if (status) {
-      setSearchParams({ status });
-    } else {
-      setSearchParams({});
-    }
+    setPage(1);
+    setSearchParams(status ? { status } : {});
   };
 
-  // Page Change Handler
-  const handlePageChange = (newPage) => {
-    if (
-      newPage >= 1 &&
-      newPage <= pagination.totalPages &&
-      newPage !== pagination.currentPage
-    ) {
-      setPagination((prev) => ({ ...prev, currentPage: newPage }));
-      fetchInquiries(newPage, searchQuery, activeStatus);
-    }
-  };
-
-  // 2. UPDATE INQUIRY STATUS (PUT /update-inquiry/:id)
   const handleUpdateStatus = async (inquiryId, currentStatus, targetStatus) => {
     const normCurrent = (currentStatus || "pending").toLowerCase();
     const normTarget = (targetStatus || "").toLowerCase();
 
     if (normCurrent === "completed") {
-      setErrorMessage("Completed inquiries are locked and cannot be changed.");
+      setErrorMessage("Resolved inquiries are locked.");
       return;
     }
     if (normCurrent === "contacted" && normTarget === "pending") {
@@ -158,396 +95,166 @@ const ManageInquiries = () => {
     setUpdatingId(inquiryId);
     setErrorMessage("");
     setSuccessMessage("");
-
     try {
-      const res = await fetch(`${CONTACT_API}/update-inquiry/${inquiryId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ status: normTarget }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok && data.status) {
-        setSuccessMessage("Inquiry status updated successfully!");
+      const { data } = await apiClient.put(
+        `/contact/update-inquiry/${inquiryId}`,
+        { status: normTarget }
+      );
+      if (data?.contact) {
+        setSuccessMessage("Inquiry status updated.");
         setInquiries((prev) =>
-          prev.map((item) =>
-            item._id === inquiryId ? { ...item, status: normTarget } : item
-          )
+          prev.map((row) => (row._id === inquiryId ? data.contact : row))
         );
-
-        if (selectedInquiry && selectedInquiry._id === inquiryId) {
-          setSelectedInquiry((prev) => ({ ...prev, status: normTarget }));
-        }
-      } else {
-        setErrorMessage(data.message || "Failed to update inquiry status.");
+        if (selectedInquiry?._id === inquiryId) setSelectedInquiry(data.contact);
       }
     } catch (err) {
-      setErrorMessage("Network error during status update.");
+      setErrorMessage(
+        err.response?.data?.message || "Could not update inquiry status."
+      );
     } finally {
       setUpdatingId(null);
     }
   };
 
   return (
-    <div style={{ padding: "1rem 0" }}>
-      <style>{`
-        .status-badge {
-          padding: 0.35rem 0.8rem;
-          border-radius: 20px;
-          font-size: 0.75rem;
-          font-weight: 800;
-          display: inline-block;
-        }
-        .status-badge.success { background: rgba(74, 222, 128, 0.18); color: #2f6b48; border: 1px solid #2f6b48; }
-        .status-badge.info { background: rgba(96, 165, 250, 0.18); color: #c46a24; border: 1px solid #c46a24; }
-        .status-badge.warning { background: rgba(251, 191, 36, 0.18); color: #c46a24; border: 1px solid #c46a24; }
-
-        .filter-btn {
-          padding: 0.45rem 1rem;
-          background: #fffdf7;
-          border: 1px solid rgba(212, 175, 55, 0.3);
-          color: var(--text-gold);
-          border-radius: 20px;
-          font-size: 0.82rem;
-          cursor: pointer;
-          transition: all 0.2s ease;
-          text-transform: capitalize;
-        }
-        .filter-btn.active, .filter-btn:hover {
-          background: linear-gradient(135deg, var(--saffron-gold) 0%, #c46a24 100%);
-          border-color: var(--gold-bright);
-          color: #f8eed8;
-          font-weight: 700;
-        }
-        .status-select {
-          padding: 0.35rem 0.6rem;
-          background: #fffdf7;
-          border: 1px solid var(--gold-border);
-          color: var(--gold-bright);
-          border-radius: 6px;
-          font-size: 0.8rem;
-          outline: none;
-          cursor: pointer;
-        }
-        .query-badge {
-          background: rgba(212, 175, 55, 0.15);
-          border: 1px solid var(--gold-border);
-          color: var(--gold-bright);
-          padding: 0.2rem 0.6rem;
-          border-radius: 4px;
-          font-size: 0.78rem;
-          font-weight: 600;
-          display: inline-block;
-        }
-      `}</style>
-
-      {/* ---------------- TOOLBAR ---------------- */}
-      <div style={{ marginBottom: "1.5rem" }}>
-        <div
-          className="panel-header"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "1rem",
-            marginBottom: "1rem",
-          }}
-        >
-          <div>
-            <h1
-              style={{
-                fontFamily: "Cormorant Garamond, Georgia, serif",
-                color: "var(--gold-bright)",
-                fontSize: "1.8rem",
-              }}
-            >
-              📞 Devotee Inquiries & Contact Requests
-            </h1>
-            <p
-              style={{
-                color: "var(--text-gold)",
-                fontSize: "0.85rem",
-                marginTop: "0.2rem",
-              }}
-            >
-              Review customer questions, prayer requests, and manage follow-up status.
-            </p>
-          </div>
+    <div>
+      <div className="page-title-bar">
+        <div>
+          <p className="page-eyebrow">Consultations</p>
+          <h1>Consult Inquiries</h1>
+          <p className="page-subtitle">
+            Requests submitted from the Consult a Panditji page.
+          </p>
         </div>
+        <button type="button" onClick={fetchInquiries} className="btn-secondary">
+          <RefreshCw size={14} />
+          <span>Refresh</span>
+        </button>
+      </div>
 
-        {/* Filter Controls & Search */}
-        <div
-          className="toolbar-row"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "1rem",
-            background: "rgba(31, 2, 6, 0.85)",
-            border: "1px solid var(--gold-border)",
-            borderRadius: "14px",
-            padding: "1rem 1.2rem",
-          }}
-        >
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      {errorMessage && <div className="alert-banner error">{errorMessage}</div>}
+      {successMessage && <div className="alert-banner success">{successMessage}</div>}
+
+      <div className="panel-card">
+        <div className="toolbar-row">
+          <div className="search-box">
+            <span className="search-icon">
+              <Search size={16} />
+            </span>
+            <input
+              type="text"
+              placeholder="Search name, email, or mobile..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+
+          <div className="filter-tabs">
             {[
-              { label: "All", value: "" },
-              { label: "Pending", value: "pending" },
-              { label: "Contacted", value: "contacted" },
-              { label: "Completed", value: "completed" },
+              { key: "", label: "All" },
+              { key: "pending", label: "Pending" },
+              { key: "contacted", label: "Contacted" },
+              { key: "completed", label: "Resolved" },
             ].map((tab) => (
               <button
-                key={tab.value}
-                className={`filter-btn ${activeStatus === tab.value ? "active" : ""}`}
-                onClick={() => handleStatusFilterChange(tab.value)}
+                key={tab.key || "all"}
+                type="button"
+                className={`filter-tab ${activeStatus === tab.key ? "active" : ""}`}
+                onClick={() => handleStatusFilterChange(tab.key)}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-
-          <div
-            className="search-box"
-            style={{ flex: 1, minWidth: "220px", maxWidth: "340px" }}
-          >
-            <span className="search-icon">🔍</span>
-            <input
-              type="text"
-              placeholder="Search name, email, mobile..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <span style={{ fontSize: "0.85rem", color: "var(--text-gold)" }}>
-              Total:{" "}
-              <strong style={{ color: "var(--gold-bright)" }}>
-                {pagination.totalContacts || inquiries.length}
-              </strong>{" "}
-              inquiries
-            </span>
-
-            {/* List / Grid Toggle */}
-            <div
-              style={{
-                display: "flex",
-                background: "#fffdf7",
-                border: "1px solid var(--gold-border)",
-                borderRadius: "8px",
-                overflow: "hidden",
-              }}
-            >
-              <button
-                onClick={() => setViewMode("list")}
-                style={{
-                  padding: "0.4rem 0.9rem",
-                  background: viewMode === "list" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "list" ? "#f8eed8" : "var(--text-gold)",
-                  border: "none",
-                  fontWeight: "600",
-                  fontSize: "0.82rem",
-                  cursor: "pointer",
-                }}
-              >
-                ☰ List
-              </button>
-              <button
-                onClick={() => setViewMode("grid")}
-                style={{
-                  padding: "0.4rem 0.9rem",
-                  background: viewMode === "grid" ? "var(--saffron-gold)" : "transparent",
-                  color: viewMode === "grid" ? "#f8eed8" : "var(--text-gold)",
-                  border: "none",
-                  fontWeight: "600",
-                  fontSize: "0.82rem",
-                  cursor: "pointer",
-                }}
-              >
-                ☷ Grid
-              </button>
-            </div>
-          </div>
         </div>
-      </div>
 
-      {/* Alerts */}
-      {successMessage && (
-        <div
-          style={{
-            background: "rgba(74, 222, 128, 0.15)",
-            color: "#2f6b48",
-            border: "1px solid #2f6b48",
-            padding: "0.8rem 1.2rem",
-            borderRadius: "8px",
-            marginBottom: "1.2rem",
-          }}
-        >
-          ✓ {successMessage}
-        </div>
-      )}
-      {errorMessage && (
-        <div
-          style={{
-            background: "rgba(220, 38, 38, 0.2)",
-            border: "1px solid var(--danger-red)",
-            color: "#9b2c2c",
-            padding: "0.8rem 1.2rem",
-            borderRadius: "8px",
-            marginBottom: "1.2rem",
-          }}
-        >
-          ⚠️ {errorMessage}
-        </div>
-      )}
-
-      {/* ---------------- MAIN CONTENT ---------------- */}
-      <div className="panel-card" style={{ minHeight: "400px" }}>
         {loading && inquiries.length === 0 ? (
-          <div
-            style={{
-              textAlign: "center",
-              padding: "4rem 0",
-              color: "var(--gold-bright)",
-            }}
-          >
-            <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>⌛</div>
-            Loading contact inquiries...
+          <div style={{ textAlign: "center", padding: "3rem", color: "#5d5146" }}>
+            Loading inquiries...
           </div>
         ) : inquiries.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "4rem 1rem" }}>
-            <div style={{ fontSize: "3.5rem", marginBottom: "0.8rem" }}>📞</div>
-            <h3
-              style={{
-                fontFamily: "Cormorant Garamond, Georgia, serif",
-                color: "var(--gold-bright)",
-                fontSize: "1.4rem",
-                marginBottom: "0.4rem",
-              }}
-            >
-              No Inquiries Found
-            </h3>
-            <p
-              style={{
-                color: "var(--text-gold)",
-                fontSize: "0.9rem",
-                marginBottom: "1.5rem",
-              }}
-            >
-              No customer inquiries match the current filter or search criteria.
-            </p>
+          <div style={{ textAlign: "center", padding: "3rem", color: "#5d5146" }}>
+            No consultation inquiries found.
           </div>
-        ) : viewMode === "list" ? (
-          /* LIST VIEW (TABLE) */
+        ) : (
           <div className="table-responsive">
             <table className="custom-table">
               <thead>
                 <tr>
-                  <th style={{ width: "60px", textAlign: "center" }}>S.No</th>
-                  <th>Devotee Name</th>
-                  <th>Contact Details</th>
-                  <th>Query Type</th>
-                  <th>Message Preview</th>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Topic</th>
                   <th>Status</th>
-                  <th style={{ width: "160px" }}>Update / View</th>
+                  <th>Update</th>
+                  <th>Details</th>
                 </tr>
               </thead>
               <tbody>
-                {inquiries.map((item, idx) => {
-                  const serialNo =
-                    (pagination.currentPage - 1) * pagination.limit + idx + 1;
-                  const currentNorm = (item.status || "pending").toLowerCase();
-                  const allowedOptions = getStatusOptions(currentNorm);
-                  const isLocked = currentNorm === "completed";
+                {inquiries.map((row) => {
+                  const cfg = STATUS_CFG[row.status] || STATUS_CFG.pending;
+                  const options = getStatusOptions(row.status);
+                  const isLocked = options.length === 1;
 
                   return (
-                    <tr key={item._id}>
-                      <td
-                        style={{
-                          textAlign: "center",
-                          fontWeight: "600",
-                          color: "var(--gold-bright)",
-                        }}
-                      >
-                        {serialNo}
+                    <tr key={row._id}>
+                      <td style={{ fontWeight: 600, color: "#241d18" }}>
+                        {row.fullName}
                       </td>
-                      <td style={{ fontWeight: 600, color: "var(--gold-bright)" }}>
-                        {item.fullName}
-                      </td>
-                      <td style={{ fontSize: "0.85rem" }}>
-                        <div>📞 {item.mobile}</div>
-                        <div style={{ color: "var(--text-gold)", fontSize: "0.8rem" }}>
-                          ✉️ {item.email}
+                      <td>
+                        <div style={{ fontSize: "0.82rem" }}>{row.email}</div>
+                        <div style={{ fontSize: "0.75rem", color: "#5d5146" }}>
+                          {row.mobile}
                         </div>
                       </td>
                       <td>
-                        <span className="query-badge">{item.queryType}</span>
+                        <span className="status-badge gold">
+                          {row.queryType || "Consultation"}
+                        </span>
                       </td>
-                      <td
-                        style={{
-                          maxWidth: "240px",
-                          fontSize: "0.85rem",
-                          color: "#472d22",
-                          whiteSpace: "nowrap",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                        }}
-                      >
-                        "{item.message}"
-                      </td>
-                      <td>{getStatusBadge(item.status)}</td>
                       <td>
-                        <div
+                        <span className={`status-badge ${cfg.cls}`}>
+                          {cfg.label}
+                        </span>
+                      </td>
+                      <td>
+                        <select
+                          value={row.status || "pending"}
+                          disabled={isLocked || updatingId === row._id}
+                          onChange={(e) =>
+                            handleUpdateStatus(row._id, row.status, e.target.value)
+                          }
                           style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.5rem",
+                            minHeight: "34px",
+                            padding: "0.25rem 0.65rem",
+                            borderRadius: "999px",
+                            border: "1px solid rgba(198,154,82,0.45)",
+                            background: "#fffdf8",
+                            fontSize: "0.78rem",
+                            fontWeight: 600,
+                            cursor: isLocked ? "not-allowed" : "pointer",
                           }}
                         >
-                          {isLocked ? (
-                            <span
-                              style={{
-                                fontSize: "0.75rem",
-                                color: "#7c5e4e",
-                                fontStyle: "italic",
-                              }}
-                            >
-                              🔒 Locked
-                            </span>
-                          ) : (
-                            <select
-                              className="status-select"
-                              value={currentNorm}
-                              disabled={updatingId === item._id}
-                              onChange={(e) =>
-                                handleUpdateStatus(
-                                  item._id,
-                                  currentNorm,
-                                  e.target.value
-                                )
-                              }
-                            >
-                              {allowedOptions.map((st) => (
-                                <option key={st} value={st}>
-                                  {st.charAt(0).toUpperCase() + st.slice(1)}
-                                </option>
-                              ))}
-                            </select>
-                          )}
-
-                          <button
-                            className="btn-sm-edit"
-                            onClick={() => setSelectedInquiry(item)}
-                          >
-                            View
-                          </button>
-                        </div>
+                          {options.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt === "completed"
+                                ? "Resolved"
+                                : opt.charAt(0).toUpperCase() + opt.slice(1)}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="btn-sm-view"
+                          onClick={() => setSelectedInquiry(row)}
+                        >
+                          <Eye size={13} />
+                          <span>View</span>
+                        </button>
                       </td>
                     </tr>
                   );
@@ -555,216 +262,26 @@ const ManageInquiries = () => {
               </tbody>
             </table>
           </div>
-        ) : (
-          /* GRID VIEW (CARDS) */
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-              gap: "1.5rem",
-              padding: "0.5rem 0",
-            }}
-          >
-            {inquiries.map((item) => {
-              const currentNorm = (item.status || "pending").toLowerCase();
-              const allowedOptions = getStatusOptions(currentNorm);
-              const isLocked = currentNorm === "completed";
-
-              return (
-                <div
-                  key={item._id}
-                  style={{
-                    background: "var(--card-bg)",
-                    border: "1.5px solid var(--gold-border)",
-                    borderRadius: "14px",
-                    padding: "1.3rem",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    boxShadow: "0 8px 20px rgba(0, 0, 0, 0.4)",
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "flex-start",
-                        marginBottom: "0.6rem",
-                      }}
-                    >
-                      <h3
-                        style={{
-                          fontFamily: "Cormorant Garamond, Georgia, serif",
-                          color: "var(--gold-bright)",
-                          fontSize: "1.1rem",
-                          margin: 0,
-                        }}
-                      >
-                        {item.fullName}
-                      </h3>
-                      {getStatusBadge(item.status)}
-                    </div>
-
-                    <div style={{ marginBottom: "0.8rem" }}>
-                      <span className="query-badge">{item.queryType}</span>
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: "0.82rem",
-                        color: "var(--text-gold)",
-                        marginBottom: "0.8rem",
-                      }}
-                    >
-                      <div>📞 {item.mobile}</div>
-                      <div>✉️ {item.email}</div>
-                    </div>
-
-                    <div
-                      style={{
-                        background: "#fffdf7",
-                        padding: "0.8rem",
-                        borderRadius: "8px",
-                        fontSize: "0.85rem",
-                        lineHeight: "1.5",
-                        color: "#472d22",
-                        maxHeight: "90px",
-                        overflowY: "auto",
-                      }}
-                    >
-                      "{item.message}"
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      borderTop: "1px dashed rgba(212, 175, 55, 0.3)",
-                      paddingTop: "0.8rem",
-                      marginTop: "1rem",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    {isLocked ? (
-                      <span style={{ fontSize: "0.75rem", color: "#7c5e4e" }}>
-                        🔒 Resolved
-                      </span>
-                    ) : (
-                      <select
-                        className="status-select"
-                        value={currentNorm}
-                        disabled={updatingId === item._id}
-                        onChange={(e) =>
-                          handleUpdateStatus(
-                            item._id,
-                            currentNorm,
-                            e.target.value
-                          )
-                        }
-                      >
-                        {allowedOptions.map((st) => (
-                          <option key={st} value={st}>
-                            {st.charAt(0).toUpperCase() + st.slice(1)}
-                          </option>
-                        ))}
-                      </select>
-                    )}
-
-                    <button
-                      className="btn-sm-edit"
-                      onClick={() => setSelectedInquiry(item)}
-                    >
-                      Full Details →
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         )}
 
-        {/* PAGINATION CONTROLS */}
         {pagination.totalPages > 1 && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "0.5rem",
-              marginTop: "2rem",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="pagination-bar">
             <button
-              onClick={() => handlePageChange(pagination.currentPage - 1)}
-              disabled={pagination.currentPage === 1}
-              style={{
-                padding: "0.5rem 1rem",
-                borderRadius: "6px",
-                border: "1px solid var(--gold-border)",
-                background:
-                  pagination.currentPage === 1
-                    ? "rgba(255,255,255,0.05)"
-                    : "#fffdf7",
-                color:
-                  pagination.currentPage === 1 ? "#666" : "var(--gold-bright)",
-                cursor: pagination.currentPage === 1 ? "not-allowed" : "pointer",
-                fontSize: "0.85rem",
-              }}
+              type="button"
+              className="page-btn"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
             >
               Previous
             </button>
-
-            {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map(
-              (p) => (
-                <button
-                  key={p}
-                  onClick={() => handlePageChange(p)}
-                  style={{
-                    padding: "0.5rem 0.9rem",
-                    borderRadius: "6px",
-                    border: "1px solid var(--gold-border)",
-                    background:
-                      p === pagination.currentPage
-                        ? "var(--gold-bright)"
-                        : "#fffdf7",
-                    color:
-                      p === pagination.currentPage
-                        ? "#f8eed8"
-                        : "var(--text-gold)",
-                    fontWeight: p === pagination.currentPage ? "700" : "500",
-                    cursor: "pointer",
-                    fontSize: "0.85rem",
-                  }}
-                >
-                  {p}
-                </button>
-              )
-            )}
-
+            <span style={{ fontSize: "0.82rem", color: "#5d5146" }}>
+              Page {page} of {pagination.totalPages}
+            </span>
             <button
-              onClick={() => handlePageChange(pagination.currentPage + 1)}
-              disabled={pagination.currentPage === pagination.totalPages}
-              style={{
-                padding: "0.5rem 1rem",
-                borderRadius: "6px",
-                border: "1px solid var(--gold-border)",
-                background:
-                  pagination.currentPage === pagination.totalPages
-                    ? "rgba(255,255,255,0.05)"
-                    : "#fffdf7",
-                color:
-                  pagination.currentPage === pagination.totalPages
-                    ? "#666"
-                    : "var(--gold-bright)",
-                cursor:
-                  pagination.currentPage === pagination.totalPages
-                    ? "not-allowed"
-                    : "pointer",
-                fontSize: "0.85rem",
-              }}
+              type="button"
+              className="page-btn"
+              disabled={page >= pagination.totalPages}
+              onClick={() => setPage((p) => p + 1)}
             >
               Next
             </button>
@@ -772,203 +289,37 @@ const ManageInquiries = () => {
         )}
       </div>
 
-      {/* ---------------- FULL DETAILS POPUP MODAL ---------------- */}
       {selectedInquiry && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "rgba(71, 45, 34, 0.42)",
-            backdropFilter: "blur(5px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 3000,
-            padding: "1rem",
-          }}
-          onClick={() => setSelectedInquiry(null)}
-        >
-          <div
-            style={{
-              background: "var(--card-bg)",
-              border: "2px solid var(--gold-border)",
-              borderRadius: "16px",
-              width: "100%",
-              maxWidth: "560px",
-              padding: "2rem",
-              boxShadow: "0 20px 50px rgba(71, 45, 34, 0.42)",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: "1.2rem",
-                borderBottom: "1px solid rgba(212, 175, 55, 0.3)",
-                paddingBottom: "0.8rem",
-              }}
-            >
+        <div className="modal-overlay" onClick={() => setSelectedInquiry(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="panel-header" style={{ borderBottom: "1px solid #eadbc2", paddingBottom: "0.85rem" }}>
               <div>
-                <h2
-                  style={{
-                    fontFamily: "Cormorant Garamond, Georgia, serif",
-                    color: "var(--gold-bright)",
-                    fontSize: "1.3rem",
-                    margin: 0,
-                  }}
-                >
-                  {selectedInquiry.fullName}
-                </h2>
-                <span className="query-badge" style={{ marginTop: "0.4rem" }}>
-                  Query: {selectedInquiry.queryType}
-                </span>
+                <p className="page-eyebrow">{selectedInquiry.queryType || "Consultation"}</p>
+                <h2>{selectedInquiry.fullName}</h2>
               </div>
-              <div>{getStatusBadge(selectedInquiry.status)}</div>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "0.8rem",
-                marginBottom: "1.2rem",
-                background: "#fffdf7",
-                padding: "1rem",
-                borderRadius: "10px",
-                border: "1px solid rgba(212, 175, 55, 0.2)",
-              }}
-            >
-              <div>
-                <div style={{ fontSize: "0.75rem", color: "var(--text-gold)" }}>
-                  Phone Number
-                </div>
-                <a
-                  href={`tel:${selectedInquiry.mobile}`}
-                  style={{
-                    color: "#2f6b48",
-                    fontWeight: "600",
-                    textDecoration: "none",
-                    fontSize: "0.95rem",
-                  }}
-                >
-                  📞 {selectedInquiry.mobile}
-                </a>
-              </div>
-
-              <div>
-                <div style={{ fontSize: "0.75rem", color: "var(--text-gold)" }}>
-                  Email Address
-                </div>
-                <a
-                  href={`mailto:${selectedInquiry.email}`}
-                  style={{
-                    color: "var(--gold-bright)",
-                    fontWeight: "600",
-                    textDecoration: "none",
-                    fontSize: "0.95rem",
-                    wordBreak: "break-all",
-                  }}
-                >
-                  ✉️ {selectedInquiry.email}
-                </a>
-              </div>
-
-              {selectedInquiry.createdAt && (
-                <div style={{ gridColumn: "1 / -1" }}>
-                  <div style={{ fontSize: "0.75rem", color: "var(--text-gold)" }}>
-                    Received Date
-                  </div>
-                  <div style={{ color: "#472d22", fontSize: "0.88rem" }}>
-                    🗓️{" "}
-                    {new Date(selectedInquiry.createdAt).toLocaleString("en-IN", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div style={{ marginBottom: "1.5rem" }}>
-              <div
-                style={{
-                  fontSize: "0.8rem",
-                  color: "var(--gold-bright)",
-                  fontWeight: "700",
-                  marginBottom: "0.4rem",
-                }}
-              >
-                Inquiry Message:
-              </div>
-              <div
-                style={{
-                  background: "#fffdf7",
-                  border: "1px solid var(--gold-border)",
-                  borderRadius: "8px",
-                  padding: "1rem",
-                  color: "#472d22",
-                  lineHeight: "1.6",
-                  fontSize: "0.92rem",
-                  maxHeight: "180px",
-                  overflowY: "auto",
-                }}
-              >
-                {selectedInquiry.message}
-              </div>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <div style={{ display: "flex", gap: "0.5rem" }}>
-                <a
-                  href={`tel:${selectedInquiry.mobile}`}
-                  style={{
-                    padding: "0.5rem 1rem",
-                    background: "rgba(74, 222, 128, 0.2)",
-                    border: "1px solid #2f6b48",
-                    color: "#2f6b48",
-                    borderRadius: "6px",
-                    textDecoration: "none",
-                    fontSize: "0.85rem",
-                    fontWeight: "600",
-                  }}
-                >
-                  📞 Call
-                </a>
-                <a
-                  href={`mailto:${selectedInquiry.email}`}
-                  style={{
-                    padding: "0.5rem 1rem",
-                    background: "rgba(251, 191, 36, 0.2)",
-                    border: "1px solid var(--gold-border)",
-                    color: "var(--gold-bright)",
-                    borderRadius: "6px",
-                    textDecoration: "none",
-                    fontSize: "0.85rem",
-                    fontWeight: "600",
-                  }}
-                >
-                  ✉️ Email
-                </a>
-              </div>
-
               <button
-                className="btn-sm-delete"
+                type="button"
+                className="icon-btn"
                 onClick={() => setSelectedInquiry(null)}
-                style={{ padding: "0.6rem 1.4rem" }}
+                aria-label="Close"
               >
-                Close
+                <X size={17} />
               </button>
+            </div>
+
+            <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+              <a href={`mailto:${selectedInquiry.email}`} className="btn-secondary">
+                <Mail size={14} />
+                <span>{selectedInquiry.email}</span>
+              </a>
+              <a href={`tel:${selectedInquiry.mobile}`} className="btn-secondary">
+                <Phone size={14} />
+                <span>{selectedInquiry.mobile}</span>
+              </a>
+            </div>
+
+            <div style={{ padding: "1rem", borderRadius: "16px", background: "#fbf4e6", fontSize: "0.9rem", lineHeight: 1.6, whiteSpace: "pre-line" }}>
+              {selectedInquiry.message}
             </div>
           </div>
         </div>
